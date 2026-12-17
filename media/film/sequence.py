@@ -13,11 +13,17 @@ shots=[
  ('engineer',2370,2550,''),('solo',2820,3000,''),
  ('shelf',3000,3150,''),('front',3150,3300,'guide'),
  ('powerboard',3300,3405,''),('power',3405,3480,''),
- ('amp',3750,3900,''),('rack',3900,4050,''),
+ ('rear',3480,3750,'live'),('amp',3750,3900,''),('rack',3900,4050,''),
  ('listening',4050,4170,''),('desk',4170,4320,'closing')]
 def shoot(scene,frames,shot,still=False):
-    opts=['--width','3840','--samples','48','--folder','stills','--quality','OPENIMAGEDENOISE'] if still else ['--width','1920','--samples','12','--folder','film']
+    board=scene in ('coreboard','board','powerboard')
+    if still:
+        folder='stills' if board else 'u-stills'
+        opts=['--width','3840','--samples','48','--folder',folder,'--quality','OPENIMAGEDENOISE']
+    else:
+        folder='film' if board else 'moving'
+        opts=['--width','1920','--samples','12' if board else '10','--folder',folder]
     if shot:opts+=['--shot',shot]
-    sp.run([sys.executable,'studio.py','--set',scene,'--frames',frames,*opts],check=True)
+    sp.run([sys.executable,Path(__file__).with_name('studio.py'),'--set',scene,'--frames',frames,*opts],check=True)
 for scene,i,shot in stills:shoot(scene,str(i),shot,True)
 for scene,a,b,shot in shots:shoot(scene,f'{a}:{b}',shot)

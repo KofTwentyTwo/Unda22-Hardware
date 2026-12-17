@@ -1,10 +1,10 @@
 # Unda22 hardware · first design review
 
-All eight products are concepts. Specifications, prices, release dates and production files remain open.
+Start with Core and headphones. Add one meter or all three. [See the rear dock close](../assets/rear-dock.mp4) over the connections for the full system. These notes cover what still needs verification before manufacturing.
 
 ## Revision A
 
-[Hardware repository](https://git.kof22.com/KofTwentyTwo/Unda22-Hardware) · project access required during review. Initial electronic designs exist for the Core analog stage, VU and 12 V Power distributor. All three need physical verification. The USB DAC, control sequencer and production enclosures remain in development.
+The hardware repository requires project access during review. Initial electronic designs exist for the Core analog stage, VU and 12 V Power distributor. All three need physical verification. The USB DAC, control sequencer and production enclosures remain in development.
 
 The 24.62 mm K01 dial, 10.56 mm B01 button, both end panels and the internal carriers are printed. The stock U-Case 1 has extruded aluminum rails and sheet covers. The 6.35 mm headphone jack passes through a 3 mm web. [Download the fit kit](../downloads/Unda22-stock-case.zip) and try the two rail gauges before printing a full carrier.
 
@@ -26,22 +26,28 @@ Prototype Core and VU together. Either should work with an existing system, inde
 
 - **Core** starts with USB playback, DAC and headphone amplifier. Decide later on recording inputs. Prototype a variable output for Amp and an independent fixed-level meter feed. Check audio quality with all meters attached.
 - **Meters** start with line inputs. Scope needs two time-aligned waveforms. Test an analog or digital feed before specifying the common connector.
-- **Player** runs a proposed Linux host on a single-board computer. The Windows desktop shell stays on PC. The module needs a conventional line output. For Core, compare a USB host on Player with an extra input on Core. Check who controls volume when changing outputs.
-- **Power** starts with individual adapters. Prototype an external supply feeding a low-voltage distribution board with one lead per module and a keyed output for Amp. Verify grounding, protection and fault behavior before sharing a build.
+- **Player** creates the music locally. The dock routes its stereo signal to Core. Check who controls volume when changing outputs.
+- **Power** starts with individual adapters. Prototype an external supply feeding the distribution board. The dock carries one DC branch per module, including a separate pair for Amp. Verify grounding, protection and fault behavior before sharing a build.
+
+## Behind the stack
+
+In the [rear view](../assets/gallery/connected.jpg), the left and right speaker cables leave at the outside edges of Amp. The third cable feeds Power. Using a computer adds a USB cable to Core. [Remove the cover](../assets/gallery/open-dock.jpg) to reach each row separately. DC branches run beside separate audio lines. Power supplies Amp on a dedicated pair.
+
+Each visual module uses the same rear plate. Turn it half a turn for the opposite column. For a single meter, the [standalone adapter](../assets/gallery/adapter.jpg) replaces the dock and takes a stereo source and power. The [fit samples](../downloads/Unda22-dock.zip) reserve space for these connectors. Pin assignments, keying, current capacity, signal isolation, retention and clearances still need validation. The layout planner checks space. The dock files cover the paired desk layout and a three-row rack cover. Four columns need a second dock and a link between the two.
 
 ## Check the fit at full scale
 
 Leave 5 mm at the sides and 6.6 mm above and below the primary display on each 108 × 44.2 mm bay. Player, Spectrum and Scope have a 98 × 31 mm outer bezel with a 1 mm lip and 1.2 mm outside corner radius. The two VU bezels are each 47 × 31 mm with a central 4 mm bridge. Their outside edges coincide with the screens above and below. The corresponding glass areas are 96 × 29 mm and 45 × 29 mm. These numbers describe the visible fronts. Choose parts and verify mechanical tolerances before specifying cutouts.
 
-The Player's left bay follows the same rule as a single case. In its right bay, the controls sit 13, 32, 54.5 and 87 mm from the bay origin at a common height of 20.5 mm. This puts both knobs on the same vertical line, 197 mm from the left of the desk stack. Use **Check alignment** on the cover to inspect the front elevation.
+The Player's left bay follows the same rule as a single case. In its right bay, the controls sit 13, 32, 54.5 and 87 mm from the bay origin at a common height of 22.1 mm above the case bottom. This puts both knobs on the same vertical line, 197 mm from the left of the desk stack. Use **Check alignment** on the cover to inspect the front elevation.
 
-Use a 110 × 44.45 mm grid. The stock rails are 44.2 mm high and 160 mm long. The 108 and 218 mm bodies measure 169.6 mm over the printed ends. A single rack unit leaves 0.25 mm for variation. Verify with hardware before specifying a rack. Add clearance for cables, controls, feet, mounts and airflow.
+Reserve a 110 mm column per bay. The [rear dock](../downloads/Unda22-dock.zip) aligns the connector openings along the center seam. Its desk carriers repeat every 47.65 mm with the 3.45 mm pads. The rack uses a separate 44.45 mm pitch. The stock rails are 44.2 mm high and 160 mm long. The 108 and 218 mm bodies measure 169.6 mm over the printed ends. A single rack unit leaves 0.25 mm for variation. Verify with hardware before specifying a rack. Add clearance for cables, controls, feet, mounts and airflow.
 
 | Arrangement | Grid | Use |
 | --- | --- | --- |
-| Single row | 4 × 1 · 440 × 44.45 mm | Four single modules, two doubles or one double and two singles |
-| Desk tower | 2 × 5 · 220 × 222.25 mm | Player / VU + Scope / Spectrum + Core / Amp / Power |
-| Low console or rack | 4 × 3 · 440 × 133.35 mm | Player + VU + Scope / vented blank + Spectrum + Core / Amp + Power |
+| Single row | 4 × 1 · 440 × 47.65 mm with pads | Four single modules, two doubles or one double and two singles |
+| Desk tower | 2 × 5 · 220 × 238.25 mm with pads | Player / VU + Scope / Spectrum + Core / Amp / Power |
+| Rack | 4 × 3 · 440 × 133.35 mm | Player + VU + Scope / vented blank + Spectrum + Core / Amp + Power |
 
 Try removable desktop cheeks and a metal carrier spanning 482.6 mm with ears. Test deflection, fit and ventilation with two spare bays above Amp. Monitor sits separately on stands.
 

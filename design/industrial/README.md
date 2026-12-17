@@ -4,6 +4,10 @@ The [stock U-Case study](../../manufacturing/u-case/README.md) is the current me
 
 On the U-Case the centerline is 22.1 mm above the case bottom. The display outline is 5 mm in from the sides and 6.6 mm from top and bottom. The end plate is 3 mm thick, with a 1.8 mm raised lip. Screw holes are on 101 × 37.2 mm centers per 108 mm kit. The U-Case study takes precedence over the earlier body dimensions below. Keep the through openings free of paint until the fit has been checked.
 
+## Rear panels
+
+The [dock register](dock.json) sets inward-facing port centers 17 mm either side of the two-bay centerline. Use one reversible meter panel, a row carrier and a removable central cover. Keep the external power input, USB-C port and speaker posts clear of the cover. The snap-on meter adapter occupies the dock port during standalone use. The [fit study](../../manufacturing/dock/README.md) explains the two pitches, reserved port envelopes and retention details still to resolve.
+
 ## Earlier Series A envelope
 
 A listener should find the same resistance, fingertip radius and actuation point every time they reach for a control. One shared dial and one shared pushbutton serve the whole system. Change the legend to give a control another job. Do not scale, recolor, relight or substitute the physical part on a single module.

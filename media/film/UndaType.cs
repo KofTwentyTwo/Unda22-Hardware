@@ -104,48 +104,30 @@ internal static class UndaType
             g.DrawLine(p,x,y,x+(a-x)*Sat(v),y+(b-y)*Sat(v));
         }
     }
-    static void Route(float start,float end,bool power){
-        float a=Phase(start,start+.33f)*(1-Phase(end-.32f,end));
-        Color signal=power?amber:Color.FromArgb(129,222,192);
-        float u=Phase(start+.14f,start+1.2f);
-        Type(power?"12 V DC":"STEREO",semibold,33,4,122,236,signal,a);
-        Type(power?"One external supply":"One performance",semibold,63,-1,123,340,white,a);
-        Type(power?"Power":"Core",semibold,82,-2,125,563,white,a);
-        Type(power?"DC distribution":"Audio interface",display,40,0,127,625,silver,a);
-        string[] lines=power?new[]{"Core","Player","VU   ·   Spectrum   ·   Scope","Amp"}:new[]{"Headphones","Amp   ›   Monitor","VU   ·   Spectrum   ·   Scope"};
-        string[] subs=power?new[]{"","","Three individual leads","Dedicated branch"}:new[]{"Front jack","Variable level","Fixed meter feed"};
-
-        float dy=power?159:190, first=power?232:304;
-        Rule(488,538,754,538,signal,u*a);
-        for(int i=0;i<lines.Length;i++){
-            float b=Phase(start+.23f+.15f*i,start+1.09f+.15f*i);
-            float y=first+dy*i;
-            Rule(754,538,754,y,signal,u*a);
-            Rule(754,y,928,y,signal,b*a);
-            using (var dot=new SolidBrush(Fade(signal,b*a))) g.FillEllipse(dot,921,y-7,14,14);
-            Type(lines[i],semibold,52,-.6f,966,y+14,white,b*a);
-            if(subs[i]!="")Type(subs[i],display,37,0,968,y+67,signal,b*a);
-        }
+    static void Dock(string title,float start,float end) {
+        bool open=start<96;
+        Shade(-1,-1,973,-1,Fade(ink,.955f),Fade(ink,0));
+        string[] body=open?new[]{"Power and audio follow","separate paths inside."}:
+            new[]{"One lead for power.","One for each speaker."};
+        RequireFit(title,semibold,55,-1,765);
+        Line(title,semibold,55,-1,102,476,white,start,end);
+        for(int i=0;i<2;i++)Line(body[i],display,43,-.5f,104,559+i*56,silver,start+.27f+i*.08f,end);
     }
     static void Overlay(){
         if(t>81&&t<86){
             float a=Phase(81.15f,81.86f)*(1-Phase(85,85.65f));
-            // Front elevation is 90 mm at 650 mm. Mark shared x datums without crossing the glass.
-            float px=1456f*90f/(36f*650f);
+            // The 90 mm lens at 740 mm is conformed to a 1456 px image.
+            float px=1456f*90f/(36f*740f);
             foreach(float mm in new[]{-104f,-6f,88f}){
                 float x=960+mm*px;
-                Rule(x,100,x,830,amber,a,1.94f);
+                foreach(float y in new[]{86f,355f,590f,808f})
+                    Rule(x,y-26,x,y+24,amber,a,2.7f);
             }
         }
-        if(t>=115)return;
-        string tag=t<3.5f?"VU":t<8?"":t<11?"DORM ROOM":t<18?"CORE   /   6.35 MM":t<22?"CORE   /   OUTPUT BOARD":t<29?"VU   /   DRIVER BOARD":t<35?"VU   /   ASSEMBLY":t<40.5f?"CORE   +   VU":t<45?"24 BANDS":t<50?"SPECTRUM":t<55?"OSCILLOSCOPE   +   VECTORSCOPE":t<61?"ENGINEERING DESK":t<70?"BLUE HOUR":t<76?"PLAYER":t<81?"PLAYER   +   AMP":t<86?"SERIES A":t<92?"POWER":t<101?"PROPOSED CONNECTIONS":t<106?"AMP   +   MONITOR":t<111?"RACK   /   3U":"LISTENING ROOM";
-        string prefix=(t>=61&&t<70)?"UNDA22 SOFTWARE":"HARDWARE CONCEPT";
-        Shade(-1,-1,-1,156,Fade(ink,.82f),Fade(ink,0));
-        Type(prefix,semibold,27,3,84,73,white,.95f);
-        if(tag!=""){
-            var p=Lettering(tag,semibold,27,2);
-            Type(tag,semibold,27,2,W-84-p.GetBounds().Width,73,amber,1);
-        }
+        if(t>=115 || (t>=3.5f && t<8) || (t>=61 && t<70))return;
+        string tag=t<3.5f?"VU":t<18?"CORE":t<22?"CORE   /   HEADPHONE DRIVER":t<29?"VU   /   DRIVER BOARD":t<35?"VU   /   ASSEMBLY":t<40.5f?"CORE   +   VU":t<45?"24 BANDS":t<50?"SPECTRUM":t<55?"OSCILLOSCOPE   +   VECTORSCOPE":t<61?"ENGINEERING DESK":t<76?"PLAYER":t<81?"PLAYER   +   AMP":t<86?"FRONT VIEW":t<92?"POWER":t<101?"REAR VIEW":t<106?"AMP   +   MONITOR":t<111?"RACK   /   3U":"LISTENING ROOM";
+        Shade(-1,-1,-1,164,Fade(ink,.78f),Fade(ink,0));
+        Type(tag,semibold,28,2,91,76,amber,.98f);
     }
     static void Draw(string[] cue) {
         float start=float.Parse(cue[0],CultureInfo.InvariantCulture);
@@ -171,7 +153,7 @@ internal static class UndaType
             Line("James Maes  ·  KofTwentyTwo",display,31,.4f,443,826,silver,start+.62f,end+.65f,true);
         } else {
             bool two=kind=="pair";
-            if(kind=="routing")Route(start,end,start<96);
+            if(kind=="routing"){Dock(txt,start,end);return;}
             float em=txt.Length>43?54:59;
             float yy=(t>=81&&t<86)?955:895;
             if(t>=35&&t<40.5f)yy=937;
@@ -179,7 +161,6 @@ internal static class UndaType
             if(t>=45&&t<55)yy=923;
             if(t>=101&&t<111)yy=917;
             if(kind=="detail")yy=895;
-            if(kind=="routing")yy=928;
             Shade(-1,two?578:yy-233,-1,yy-40,Fade(ink,0),Fade(ink,.84f*opacity));
             Shade(-1,yy-40,-1,1082,Fade(ink,.84f*opacity),Fade(ink,.94f*opacity));
             RequireFit(txt,semibold,em,-.84f,1740);

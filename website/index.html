@@ -13,6 +13,7 @@
 <script defer src="catalog.js"></script>
 <script defer src="series-a.js"></script>
 <script defer src="u-case.js"></script>
+<script defer src="dock.js"></script>
 <script defer src="gallery.js"></script>
 <script defer src="instruments.js"></script>
 <script defer src="player.js"></script>
@@ -43,7 +44,7 @@
       <div class="folio"><span>System manual</span><span>Edition 01</span></div>
       <h1 id="home-title">Unda22</h1>
       <p class="subtitle">Open-source software <br>and modular hi-fi</p>
-      <p class="lead">Unda22 writes progressive house on your PC as you listen. The first hardware designs bring the player, its meters and a headphone amplifier to the desk.</p>
+      <p class="lead">Unda22 writes progressive house on your PC as you listen. Start with a pair of headphones. Add a meter, a standalone player or speakers when you’re ready.</p>
       <div class="sample">
         <button data-play id="hero-play" aria-label="Play Blue Hour"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
         <div class="sample-label"><b>Blue Hour</b><span>Listening study</span></div>
@@ -52,9 +53,9 @@
       </div>
     </div>
     <figure class="hardware-fig">
-      <div id="coverdiagram" role="img" aria-label="Oblique line drawing of five proposed Unda22 modules in three rows. Single cases are 108 mm wide and doubles are 218 mm. The side rails are 44.2 mm tall and 160 mm long."></div>
+      <div id="coverdiagram" role="img" aria-label="Oblique line drawing of five Unda22 modules in three rows. Single cases are 108 mm wide and doubles are 218 mm. The side rails are 44.2 mm tall and 160 mm long."></div>
       <figcaption><a href="#planner" id="pictured"><b>Fig. 1</b> &nbsp; Five modules in a desktop stack <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><button id="elevation" aria-controls="coverdiagram" aria-pressed="false">Check alignment</button></figcaption>
-      <p id="alignment-note" hidden>Proposed dimensions. The Player, VU pair, Spectrum and Scope share a 98 × 31 mm surround with 5 mm side margins and 6.6 mm above and below. The two level knobs share a centerline.</p>
+      <p id="alignment-note" hidden>The Player, VU pair, Spectrum and Scope share a 98 × 31 mm surround with 5 mm side margins and 6.6 mm above and below. The two level knobs share a centerline.</p>
     </figure>
   </section>
 
@@ -66,12 +67,13 @@
         <p>A few plucked notes repeat over a steady kick. Leave the player running and those notes grow into a melody. Each new session takes a different path.</p>
         <p>The player generates music offline. Select <strong>Stay here</strong> to keep a groove going, or <strong>Move on</strong> to change direction at the next musical turn.</p>
         <p>Blue Hour is our first composition. This three-minute recording lets you try the three displays.</p>
-        <p class="status">Available from source under the MIT license. The first signed installer is in development.</p>
-        <button class="text-link" data-app>See the Windows interface <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <div class="actions"><a class="btn dark-btn" href="https://git.kof22.com/KofTwentyTwo/Unda22/releases" target="_blank" rel="noopener">Windows downloads <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
+          <button class="text-link" data-app>See the Windows interface <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        <p class="status">Coming soon to Mac, iOS and Android.</p>
       </div>
       <div class="listen">
         <div data-unda-player></div>
-        <div class="listen-meta"><span>Stereo recording &nbsp; / &nbsp; 44.1 kHz</span><a href="downloads/blue-hour-24bit.flac" download="Unda22 - Blue Hour.flac"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> 24-bit FLAC</a></div>
+        <div class="listen-meta"><span>Stereo recording &nbsp; / &nbsp; 44.1 kHz</span><a href="downloads/blue-hour-24bit.flac" target="_blank" rel="noopener" download="Unda22 - Blue Hour.flac"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> 24-bit FLAC</a></div>
       </div>
     </div>
     <div class="notes" aria-label="Listening notes">
@@ -80,32 +82,35 @@
       </section>
 
   <section class="wrap chapter" id="hardware" aria-labelledby="hwtitle">
-    <div class="chapter-head"><span>02</span><h2 id="hwtitle">Hardware</h2><span>Design study</span></div>
+    <div class="chapter-head"><span>02</span><h2 id="hwtitle">Hardware</h2><span>Eight products</span></div>
     <div class="section-info">
-      <div><h3>Module index</h3>
-        <button class="text-link" id="watch-film" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Earlier concept film &nbsp; 2:00</button>
+      <div><h3>Build your system</h3>
+        <button class="text-link" id="watch-film" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Watch the film &nbsp; 2:00</button>
       </div>
-      <p>Start with headphones or a meter for the stereo you already own. The current study uses <a href="https://lincolnbinns.com/u-case-1.html" target="_blank" rel="noopener">Lincoln Binns U-Case 1</a> rails, printed ends and a sliding tray. <a download href="downloads/Unda22-stock-case.zip">Download the fit kit and sourcing guide</a>.</p>
+      <p>Start with one piece. When you add more, <a id="visit-dock" href="#rear-dock">the rear dock</a> carries power and audio between modules. A full system with Player and two passive speakers needs just three external leads.</p>
     </div>
+    <div id="rear-dock">
+    <div class="filters" id="photo-sets" role="group" aria-label="Choose a set of views"></div>
     <figure class="photostudy">
-      <div class="photo-main"><a id="photo-full" href="assets/gallery/fit-core.jpg" target="_blank" rel="noopener" aria-label="Open full-resolution render"><img id="photo" loading="lazy" src="assets/gallery/fit-core.jpg" width="3200" height="1800" alt="Core front, rear, controls, rail gauge and tray rendered from the print files"></a>
-        <figcaption><span>U-Case 1 &nbsp; / &nbsp; STL studies</span><span id="photo-copy" aria-live="polite"></span></figcaption>
+      <div class="photo-main"><a id="photo-full" href="assets/gallery/stack.jpg" target="_blank" rel="noopener" aria-label="Open full-resolution render"><img id="photo" loading="lazy" src="assets/gallery/stack.jpg" width="3200" height="1800" alt="Player above VU, Scope, Spectrum and Core"></a>
+        <figcaption><span id="photo-label">System / Stack</span><span id="photo-copy" aria-live="polite"></span></figcaption>
       </div>
       <nav id="photo-nav" aria-label="Product views"></nav>
     </figure>
+    </div>
     <div class="filters" role="group" aria-label="Filter the module index">
       <button data-filter="all" aria-pressed="true">All eight</button><button data-filter="play">Playback</button><button data-filter="meters">Meters</button><button data-filter="system">Speakers &amp; power</button>
     </div>
     <div class="product-grid" id="catalog" aria-live="polite"></div>
-    <aside class="linux-note">
-      <h4>Unda22 Player</h4><p>The standalone Player will use a single-board computer running Linux. Its front panel will control the music engine directly. The Windows app stays on your PC.</p>
-    </aside>
+    <div class="player-note">
+      <h4>Unda22 Player</h4><p>Leave the laptop closed. Press Play and the music begins right here. Stay keeps the groove going. Move brings in the next phrase.</p>
+    </div>
   </section>
 
   <section class="wrap chapter" id="planner" aria-labelledby="ptitle">
-    <div class="chapter-head"><span>03</span><h2 id="ptitle">Layouts</h2><span>110 × 44.45 mm grid</span></div>
+    <div class="chapter-head"><span>03</span><h2 id="ptitle">Layouts</h2><span>110 mm bays</span></div>
     <div class="section-info">
-      <h3>Plan a system</h3><p>Choose the pieces you want and compare their footprint on the desk and in a 19-inch rack. The dimensions below describe the space reserved for each module.</p>
+      <h3>Plan a system</h3><p>Compare the same pieces on a desk or in a 19-inch rack. Desk heights include the pads under each row. Rack heights use 44.45 mm per unit.</p>
     </div>
     <div class="planner-grid">
         <div class="selection">
@@ -120,7 +125,7 @@
         </div>
         <div class="bench">
           <div class="layout" role="group" aria-label="Frame layout"><button data-frame="desk" aria-pressed="true">Stack</button><button data-frame="wide" aria-pressed="false">Wide desk</button><button data-frame="rack" aria-pressed="false">19″ rack</button></div>
-          <div class="drawing" id="drawing"></div>
+          <div class="drawing" id="drawing" role="img"></div>
           <div class="readout" id="readout" aria-live="polite"></div>
         </div>
       </div>
@@ -130,8 +135,8 @@
       </div>
       <details class="fit">
         <summary>Dimensions and fit <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-        <p>Each bay has a nominal pitch of 110 × 44.45 mm. The 108 and 218 mm layouts use 44.2 mm high rails, 160 mm long. Printed ends bring the depth to 169.6 mm. Rack fit still needs testing. Allow extra space for feet, knobs, rails, airflow and cables. A four-bay carrier spans 440 mm before the rack ears. Monitor speakers sit outside the grid and are shown at a reduced scale.</p>
-        <a href="downloads/Unda22-fit-study.pdf" target="_blank" class="text-link">Earlier 41 mm study (PDF) <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
+        <p>Each rack bay measures 110 × 44.45 mm. On a desk, each row stands 47.65 mm high with 3.45 mm pads. The 108 and 218 mm layouts use 44.2 mm high rails, 160 mm long. Printed ends bring the depth to 169.6 mm. Allow another 20.3 mm for the dock before plugs and cables. Rack fit still needs testing. Allow extra space for feet, knobs, rails, airflow and cables. A four-bay carrier spans 440 mm before the rack ears. Monitor speakers sit outside the grid and are shown at a reduced scale.</p>
+
       </details>
   </section>
 
@@ -139,29 +144,42 @@
     <div class="chapter-head"><span>04</span><h2 id="buildtitle">Build files</h2><span>Workshop</span></div>
     <div class="section-info">
       <h3>Build at your own pace</h3>
-      <p>The plan is to offer the same hardware as finished equipment and open designs. Buy an assembled Core, make your own VU, or have the boards fabricated by a shop such as PCBWay.</p>
+      <p>Choose a finished module or make one yourself. Print the front, back and tray at home. Send the board design to a fabricator such as PCBWay, then slide the assembly into the aluminum rails.</p>
     </div>
     <div class="work">
       <figure><div id="fitdiagram" role="img" aria-label="Front elevation of one 218 mm case above two 108 mm cases with a 2 mm gap."></div>
-        <figcaption><b>Fig. 2</b>&nbsp; Common panel widths, in millimeters</figcaption></figure>
+        <figcaption><b>Fig. 2</b>&nbsp; Nominal case dimensions, in millimeters</figcaption></figure>
       <div class="resources">
 
-        <details open><summary>Build the Windows player <span>Source available</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <div><p>Unda22 runs on Windows 11 x64. Its native music engine and Windows app are open source under the MIT license. The build guide covers the compiler, SDK and tests.</p>
-            <a class="text-link" href="https://git.kof22.com/KofTwentyTwo/Unda22/src/branch/main/BUILDING.md" target="_blank" rel="noopener">Build guide <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
+        <details open><summary>Get the Windows player <span>Windows 11 x64</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div><p>Find the latest Windows download on the releases page. The app and its music engine are open source under the MIT license.</p>
+            <a class="text-link" href="https://git.kof22.com/KofTwentyTwo/Unda22/releases" target="_blank" rel="noopener">Windows releases <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
+            <a class="text-link" href="https://git.kof22.com/KofTwentyTwo/Unda22/src/branch/main/BUILDING.md" target="_blank" rel="noopener">Build from source <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
             <a class="text-link" href="downloads/Unda22-LICENSE.txt" target="_blank">MIT license <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
           </div>
         </details>
-        <details open><summary>Print a carrier <span>Fit study</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <div><p>Start with one <a href="https://kgaenclosures.com/lincolnbinns/u-case1enclosures.php" target="_blank" rel="noopener">U1S-108X160</a> kit. Try both 99.3 mm test strips in the rails before printing a tray. For an outsourced trial, request the same three samples in black PA12 from PCBWay or JLC3DP.</p>
+        <details open><summary>Print a carrier <span>U-Case 1</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div><p>Start with one <a href="https://lincolnbinns.com/u-case-1.html" target="_blank" rel="noopener">Lincoln Binns U-Case 1</a> kit, <a href="https://kgaenclosures.com/lincolnbinns/u-case1enclosures.php" target="_blank" rel="noopener">U1S-108X160</a>. Try both rail gauges and the control strip before printing a full tray. Print in PETG or compare PA12 quotes from <a href="https://www.pcbway.com/rapid-prototyping/3d-printing/" target="_blank" rel="noopener">PCBWay</a> and <a href="https://jlc3dp.com/capabilities/3d-printing-service/multi-jet-fusion" target="_blank" rel="noopener">JLC3DP</a>. Keep the fit test unpowered.</p>
             <a class="text-link" href="downloads/Unda22-print-samples.zip" download>Three sample STLs <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
             <a class="text-link" href="downloads/Unda22-stock-case.zip" download>Printable parts, STEP files &amp; sourcing guide <svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></a>
-            <a class="text-link" href="downloads/Unda22-panels.zip" download>Panel blanks &amp; outlines <svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></a>
+
+          </div>
+        </details>
+        <details><summary>Fit the rear dock <span>Thirteen parts</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div><p>One reversible plate fits VU, Spectrum and Scope. Select a cover for one to five desk rows, or the three-row rack study. The connector openings are for unpowered fit checks. The dock package supersedes the rear blanks for this layout.</p>
+            <a class="text-link" href="downloads/Unda22-dock.zip" download>Dock plates, carriers and covers <svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></a>
           </div>
         </details>
         <details><summary>Inspect the boards <span>Rev A</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <div><p>Core’s analog output stage, the VU driver and the 12 V distribution board have passed initial KiCad checks. All three are unbuilt. Use dummy loads for Core. Board files, open hardware licensing and the electrical interfaces are under review.</p>
-            <a class="text-link" href="https://git.kof22.com/KofTwentyTwo/Unda22-Hardware/src/branch/main/hardware/boards" target="_blank" rel="noopener">Review KiCad files · project access required <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div><p>Core’s headphone stage, the VU driver and the 12 V distribution board have passed initial layout checks. These bare-board designs still need bench testing. Core Rev A takes stereo line input. USB audio, three buffered meter outputs and the volume-controlled speaker feed are separate development work.</p>
+            <a class="text-link" href="notes/hardware.md" target="_blank" rel="noopener">Read the hardware notes <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
+          </div>
+        </details>
+        <details><summary>Design archive <span>Earlier 41 mm cases</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div><p>These earlier drawings use 41 mm cases and different mounting points. Use the current rail kit above for a new build.</p>
+            <a class="text-link" href="downloads/Unda22-manual.pdf" target="_blank" rel="noopener">Earlier manual</a>
+            <a class="text-link" href="downloads/Unda22-fit-study.pdf" target="_blank" rel="noopener">Earlier full-size outlines</a>
+            <a class="text-link" href="downloads/Unda22-panels.zip" download>Earlier panel blanks</a>
           </div>
         </details>
       </div>
@@ -171,36 +189,37 @@
 <footer><div class="wrap foot">
   <a class="logo" href="#home"><svg aria-hidden="true" viewBox="84 80 344 344"><path fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M130 253A126 126 0 1 1 382 253M109 288C193 288 214 232 284 253C326 267 340 288 403 288M165 337C249 337 263 295 347 330M221 379L291 365"/></svg>Unda22</a>
   <span>© 2026 James Maes · KofTwentyTwo</span>
-  <a class="text-link" href="downloads/Unda22-manual.pdf" target="_blank">Earlier concept manual <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a>
+  <a class="text-link" href="#build">Build files <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </div></footer>
 <dialog id="film" aria-labelledby="film-title">
-  <div class="film-head"><h2 id="film-title">Earlier metal-face concept</h2>
+  <div class="film-head"><h2 id="film-title">Unda22 · One piece at a time</h2>
     <button class="close" data-close aria-label="Close film"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
   <video id="concept-film" width="1920" height="1080" preload="none" controls playsinline
-    src="assets/hardware.mp4" poster="assets/hardware-poster.jpg" aria-label="Unda22 hardware concepts set to Blue Hour">
-    <track kind="captions" label="English" srclang="en" src="data:text/vtt;base64,V0VCVlRUDQoNCjAwOjAwOjAwLjAwMCAtLT4gMDA6MDA6MDMuNTAwIGxpbmU6MTAlDQpbQmx1ZSBIb3VyIMK3IHN0ZWFkeSBraWNrXQ0KVGhlIFZVIG5lZWRsZXMgZm9sbG93IHRoZSBraWNrLg0KDQowMDowMDowMy41MDAgLS0+IDAwOjAwOjA4LjAwMCBsaW5lOjc3JQ0KVW5kYTIyIMK3IEEgbW9kdWxhciBoaS1maSBjb25jZXB0DQoNCjAwOjAwOjA4LjAwMCAtLT4gMDA6MDA6MTEuMDAwIGxpbmU6MTAlDQpBIGRvcm0gZGVzayBhbmQgYSBwYWlyIG9mIGhlYWRwaG9uZXMuDQoNCjAwOjAwOjExLjAwMCAtLT4gMDA6MDA6MTMuNTAwIGxpbmU6MTAlDQpDb3JlIMK3IFVTQiBpbnB1dCBhbmQgwrwtaW5jaCBqYWNrDQoNCjAwOjAwOjEzLjUwMCAtLT4gMDA6MDA6MTguMDAwIGxpbmU6MTAlDQpDb3JlIMK3IFVTQiBoZWFkcGhvbmUgaW50ZXJmYWNlIGNvbmNlcHQNCg0KMDA6MDA6MTguMDAwIC0tPiAwMDowMDoyMi4wMDAgbGluZToxMCUNCkNvcmUgwrcgSGVhZHBob25lIGRyaXZlciBwcm90b3R5cGUNCg0KMDA6MDA6MjIuMDAwIC0tPiAwMDowMDoyNi4wMDAgbGluZToxMCUNClBsYW5zIGluY2x1ZGUgb3Blbi1zb3VyY2UgaGFyZHdhcmUgZmlsZXMuDQoNCjAwOjAwOjI2LjAwMCAtLT4gMDA6MDA6MjkuMDAwIGxpbmU6MTAlDQpQbGFubmVkIG9wZW4gaGFyZHdhcmUgwrcgRElZIGFzc2VtYmx5DQoNCjAwOjAwOjI5LjAwMCAtLT4gMDA6MDA6MzUuMDAwIGxpbmU6MTAlDQpBIHByaW50ZWQgc2xlZCBmaXRzIHRoZSBhbHVtaW51bSBzbGVldmUuDQoNCjAwOjAwOjM1LjAwMCAtLT4gMDA6MDA6NDAuNTAwIGxpbmU6MTAlDQpWVSBmb2xsb3dzIGEgc2VwYXJhdGUgZml4ZWQtbGV2ZWwgZmVlZC4NCg0KMDA6MDA6NDAuNTAwIC0tPiAwMDowMDo0NS4wMDAgbGluZToxMCUNCk9wZW4tc291cmNlIG1ldGVyIGZpcm13YXJlIGlzIHBsYW5uZWQuDQoNCjAwOjAwOjQ1LjAwMCAtLT4gMDA6MDA6NTAuMDAwIGxpbmU6MTAlDQpTcGVjdHJ1bSDCtyBCYXNzIG9uIHRoZSBsZWZ0LCBoaWdocyBvbiB0aGUgcmlnaHQNCg0KMDA6MDA6NTAuMDAwIC0tPiAwMDowMDo1NS4wMDAgbGluZToxMCUNClNjb3BlIMK3IFdhdmVmb3JtcyBhbmQgc3RlcmVvIHZlY3RvcnNjb3BlDQoNCjAwOjAwOjU1LjAwMCAtLT4gMDA6MDE6MDEuMDAwIGxpbmU6MTAlDQpBbGwgdGhyZWUgbWV0ZXJzIGZvbGxvdyB0aGUgc2FtZSBtdXNpYy4NCg0KMDA6MDE6MDEuMDAwIC0tPiAwMDowMTowNi41MDAgbGluZToxMCUNCkJsdWUgSG91ciDCtyBPcGVuLXNvdXJjZSBtdXNpYyBlbmdpbmUNCg0KMDA6MDE6MDYuNTAwIC0tPiAwMDowMToxMC4wMDAgbGluZToxMCUNCktlZXAgbGlzdGVuaW5nIHdpdGggdGhlIGxhcHRvcCBjbG9zZWQuDQoNCjAwOjAxOjEwLjAwMCAtLT4gMDA6MDE6MTYuMDAwIGxpbmU6MTAlDQpQbGF5ZXIgwrcgU3RhbmRhbG9uZSBMaW51eCBjb25jZXB0DQoNCjAwOjAxOjE2LjAwMCAtLT4gMDA6MDE6MjEuMDAwIGxpbmU6MTAlDQpBbXAgwrcgU3RlcmVvIHBvd2VyIGFtcGxpZmllciBjb25jZXB0DQoNCjAwOjAxOjIxLjAwMCAtLT4gMDA6MDE6MjYuMDAwIGxpbmU6MTAlDQpCb3RoIGRpYWxzIGFuZCBhbGwgdGhlIGJlemVscyBhbGlnbi4NCg0KMDA6MDE6MjYuMDAwIC0tPiAwMDowMToyOS41MDAgbGluZToxMCUNClBvd2VyIMK3IDEyIFYgZGlzdHJpYnV0aW9uIHByb3RvdHlwZQ0KDQowMDowMToyOS41MDAgLS0+IDAwOjAxOjMyLjAwMCBsaW5lOjEwJQ0KT25lIGFkYXB0ZXIgZmVlZHMgUG93ZXIuDQoNCjAwOjAxOjMyLjAwMCAtLT4gMDA6MDE6MzYuNTAwIGxpbmU6MTAlDQpQb3dlciDCtyBPbmUgbGVhZCBwZXIgbW9kdWxlDQoNCjAwOjAxOjM2LjUwMCAtLT4gMDA6MDE6NDEuMDAwIGxpbmU6MTAlDQpDb3JlIHNlbmRzIGEgZml4ZWQgZmVlZCB0byB0aGUgbWV0ZXJzLg0KDQowMDowMTo0MS4wMDAgLS0+IDAwOjAxOjQ2LjAwMCBsaW5lOjEwJQ0KTW9uaXRvciDCtyBUd28gcGFzc2l2ZSBzcGVha2Vycw0KDQowMDowMTo0Ni4wMDAgLS0+IDAwOjAxOjUxLjAwMCBsaW5lOjEwJQ0KUHJvcG9zZWQgMTktaW5jaCByYWNrIGNhcnJpZXINCg0KMDA6MDE6NTEuMDAwIC0tPiAwMDowMTo1NS4wMDAgbGluZToxMCUNCkNvcmUgc3RheXMgYXQgdGhlIGNlbnRlciBvZiB0aGUgc3lzdGVtLg0KDQowMDowMTo1NS4wMDAgLS0+IDAwOjAyOjAwLjAwMCBsaW5lOjc3JQ0KVW5kYTIyIMK3IEV4cGxvcmUgdGhlIG9wZW4tc291cmNlIGVuZ2luZS4NCg==">
+    src="assets/hardware.mp4" poster="assets/hardware-poster.jpg" aria-label="Unda22 modular hi-fi set to Blue Hour">
+    <track kind="captions" label="English" srclang="en" src="data:text/vtt;base64,V0VCVlRUDQoNCjAwOjAwOjAwLjAwMCAtLT4gMDA6MDA6MDMuNTAwIGxpbmU6MTAlDQpbQmx1ZSBIb3VyIMK3IHN0ZWFkeSBraWNrXQ0KVHdvIG5lZWRsZXMgbW92ZSB3aXRoIHRoZSBraWNrLg0KDQowMDowMDowMy41MDAgLS0+IDAwOjAwOjA4LjAwMCBsaW5lOjc3JQ0KVW5kYTIyIMK3IEhpLWZpLCBvbmUgcGllY2UgYXQgYSB0aW1lLg0KDQowMDowMDowOC4wMDAgLS0+IDAwOjAwOjExLjAwMCBsaW5lOjEwJQ0KQ29yZSBmaXRzIGJldHdlZW4gYSBsYXB0b3AgYW5kIGEgcGFpciBvZiBoZWFkcGhvbmVzLg0KDQowMDowMDoxMS4wMDAgLS0+IDAwOjAwOjEzLjUwMCBsaW5lOjEwJQ0KQ29yZSDCtyBRdWFydGVyLWluY2ggaGVhZHBob25lIGphY2sNCg0KMDA6MDA6MTMuNTAwIC0tPiAwMDowMDoxOC4wMDAgbGluZToxMCUNCkNvcmXigJlzIHJpYmJlZCBkaWFsIGJyaW5ncyB0aGUgbGV2ZWwgZnJvbSDiiJIyNCB0byDiiJIxOCBkQi4NCg0KMDA6MDA6MTguMDAwIC0tPiAwMDowMDoyMi4wMDAgbGluZToxMCUNCkNvcmUgwrcgVGhlIGhlYWRwaG9uZSBvdXRwdXQgYm9hcmQNCg0KMDA6MDA6MjIuMDAwIC0tPiAwMDowMDoyNi4wMDAgbGluZToxMCUNCk9wZW4gaGFyZHdhcmUgZGVzaWducyDCtyBWVSBkcml2ZXIgYm9hcmQNCg0KMDA6MDA6MjYuMDAwIC0tPiAwMDowMDoyOS4wMDAgbGluZToxMCUNCkJhcmUgYW5kIHBvcHVsYXRlZCBWVSBkcml2ZXIgYm9hcmRzDQoNCjAwOjAwOjI5LjAwMCAtLT4gMDA6MDA6MzUuMDAwIGxpbmU6MTAlDQpWVSDCtyBUaGUgdHJheSBzbGlkZXMgYmV0d2VlbiB0d28gZXh0cnVkZWQgcmFpbHMuDQoNCjAwOjAwOjM1LjAwMCAtLT4gMDA6MDA6NDAuNTAwIGxpbmU6MTAlDQpWVSBmb2xsb3dzIHRoZSBzb3VyY2UgYmVmb3JlIHRoZSB2b2x1bWUgY29udHJvbC4NCg0KMDA6MDA6NDAuNTAwIC0tPiAwMDowMDo0NS4wMDAgbGluZToxMCUNClRoZSBzYW1lIG11c2ljIGRyaXZlcyB0aGUgZGlnaXRhbCBtZXRlcnMuDQoNCjAwOjAwOjQ1LjAwMCAtLT4gMDA6MDA6NTAuMDAwIGxpbmU6MTAlDQpTcGVjdHJ1bSDCtyAyNCBiYW5kcyBmcm9tIGJhc3MgdG8gdHJlYmxlDQoNCjAwOjAwOjUwLjAwMCAtLT4gMDA6MDA6NTUuMDAwIGxpbmU6MTAlDQpTY29wZSDCtyBUd28gd2F2ZWZvcm1zIGFuZCBhIHN0ZXJlbyB2ZWN0b3JzY29wZQ0KDQowMDowMDo1NS4wMDAgLS0+IDAwOjAxOjAxLjAwMCBsaW5lOjEwJQ0KVlUsIFNwZWN0cnVtIGFuZCBTY29wZSBzaGFyZSBvbmUgc291cmNlLg0KDQowMDowMTowMS4wMDAgLS0+IDAwOjAxOjA2LjUwMCBsaW5lOjEwJQ0KVW5kYTIyIMK3IFRoZSBvcGVuLXNvdXJjZSBlbmdpbmUgbWFrZXMgdGhlIG11c2ljIGFzIGl0IHBsYXlzLg0KDQowMDowMTowNi41MDAgLS0+IDAwOjAxOjEwLjAwMCBsaW5lOjEwJQ0KTW92ZSB0aGUgbXVzaWMgb2ZmIHRoZSBjb21wdXRlci4NCg0KMDA6MDE6MTAuMDAwIC0tPiAwMDowMToxNi4wMDAgbGluZToxMCUNClBsYXllciDCtyBQbGF5LCBTdGF5IGFuZCBNb3ZlIG9uIHRoZSBmcm9udCBwYW5lbA0KDQowMDowMToxNi4wMDAgLS0+IDAwOjAxOjIxLjAwMCBsaW5lOjEwJQ0KUGxheWVyIGZlZWRzIEFtcCBvbiBhIGJvb2tzaGVsZi4NCg0KMDA6MDE6MjEuMDAwIC0tPiAwMDowMToyNi4wMDAgbGluZToxMCUNCkJvdGggZGlhbHMgYW5kIHRoZSBsZWZ0IGVkZ2VzIG9mIHRoZSBkaXNwbGF5cyBsaW5lIHVwLg0KDQowMDowMToyNi4wMDAgLS0+IDAwOjAxOjI5LjUwMCBsaW5lOjEwJQ0KUG93ZXIgwrcgTG93LXZvbHRhZ2UgZGlzdHJpYnV0aW9uIGJvYXJkDQoNCjAwOjAxOjI5LjUwMCAtLT4gMDA6MDE6MzIuMDAwIGxpbmU6MTAlDQpQb3dlciDCtyBPbmUgaW5wdXQsIHNpeCBmZWVkcw0KDQowMDowMTozMi4wMDAgLS0+IDAwOjAxOjM2LjUwMCBsaW5lOjEwJQ0KU2VwYXJhdGUgcGF0aHMgY2FycnkgREMgcG93ZXIgYW5kIHN0ZXJlbyBhdWRpby4NCg0KMDA6MDE6MzYuNTAwIC0tPiAwMDowMTo0MS4wMDAgbGluZToxMCUNCk9uZSBzdXBwbHkgbGVhZCBhbmQgb25lIGNhYmxlIHBlciBzcGVha2VyLg0KDQowMDowMTo0MS4wMDAgLS0+IDAwOjAxOjQ2LjAwMCBsaW5lOjEwJQ0KQW1wIHBvd2VycyB0aGUgbGVmdCBhbmQgcmlnaHQgTW9uaXRvciBzcGVha2Vycy4NCg0KMDA6MDE6NDYuMDAwIC0tPiAwMDowMTo1MS4wMDAgbGluZToxMCUNCkEgdGhyZWUtcm93IHJhY2sgd2l0aCBzcGFjZSBhYm92ZSBBbXAuDQoNCjAwOjAxOjUxLjAwMCAtLT4gMDA6MDE6NTUuMDAwIGxpbmU6MTAlDQpUaGUgZnVsbCBzdGFjayBpbiBhIGxpc3RlbmluZyByb29tLg0KDQowMDowMTo1NS4wMDAgLS0+IDAwOjAyOjAwLjAwMCBsaW5lOjc3JQ0KVW5kYTIyIMK3IEphbWVzIE1hZXMgwrcgS29mVHdlbnR5VHdvDQo=">
   </video>
-  <div class="film-bottom"><span>Unda22 &nbsp;/&nbsp; Blue Hour</span><a class="text-link" href="assets/hardware.mp4" download="Unda22-hardware.mp4">Save film <svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></a></div>
+  <div class="film-bottom"><span>Unda22 &nbsp;/&nbsp; Blue Hour</span><a class="text-link" href="assets/hardware.mp4" target="_blank" rel="noopener" download="Unda22-hardware.mp4">Save film <svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></a></div>
 </dialog>
 <dialog id="product" aria-labelledby="product-title">
   <button class="close" data-close aria-label="Close product details"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
   <div id="product-body"></div>
 </dialog>
 <dialog id="windows" aria-labelledby="win-title">
-  <button class="close" data-close aria-label="Close Windows preview"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <button class="close" data-close aria-label="Close Windows player details"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
   <div class="win-top">
-    <div class="eyebrow"><span class="rule"></span>01 &nbsp; / &nbsp; Windows preview</div>
+    <div class="eyebrow"><span class="rule"></span>01 &nbsp; / &nbsp; Windows player</div>
     <h2 id="win-title">Unda22 for Windows</h2>
     <p>A few notes grow into an endless set of instrumental progressive house. The player creates the music as you listen. No account or connection required.</p>
+    <div class="actions"><a class="btn dark-btn" href="https://git.kof22.com/KofTwentyTwo/Unda22/releases" target="_blank" rel="noopener">Windows downloads <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a></div>
+    <p class="status">Windows 11 x64 &nbsp;·&nbsp; Open source under MIT<br>Coming soon to Mac, iOS and Android.</p>
     <img src="assets/windows.png" alt="The Unda22 Windows app showing the Blue Hour scene, DJ notes, transport and a 96 kHz source.">
     <ul class="win-guide">
       <li><b>Stay here</b><span>Keep the current groove developing. Choose Release when you want to let it go.</span></li>
       <li><b>Move on</b><span>Ask for a change at the next musical turn so the beat stays in time.</span></li>
       <li><b>Visuals</b><span>Follow the eclipse, a 24-band spectrum or twin VU meters on a second display.</span></li>
     </ul>
-    <p class="minor">Windows 11 x64 · MIT license · First signed release in development</p>
-    <div class="actions"><a class="btn bright" href="https://git.kof22.com/KofTwentyTwo/Unda22" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-source"/></svg> View source</a><a class="text-link" href="https://git.kof22.com/KofTwentyTwo/Unda22/src/branch/main/docs/Windows-player.md" target="_blank" rel="noopener">Player guide <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a><a class="text-link" href="https://git.kof22.com/KofTwentyTwo/Unda22/releases" target="_blank" rel="noopener">Releases <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a></div>
+    <div class="actions"><a class="btn bright" href="https://git.kof22.com/KofTwentyTwo/Unda22" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-source"/></svg> View source</a><a class="text-link" href="https://git.kof22.com/KofTwentyTwo/Unda22/src/branch/main/docs/Windows-player.md" target="_blank" rel="noopener">Player guide <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a></div>
   </div>
 </dialog>
 </body>

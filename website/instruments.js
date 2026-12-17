@@ -78,7 +78,7 @@
         rep(4,i=>line('M'+(39+i*3)+' '+(28.5+1.5*i)+'h'+(30-i*6),.35))+
         g(pitch,0,rep(3,i=>g(controls[i],axis,button(['PLAY','STAY','MOVE'][i])))+dial(controls[3],axis,iso));break;
       case 'amp':fig=type(12,22,'STEREO POWER AMPLIFIER',3.75,'start')+rep(2,i=>type(77+13*i,16,i?'R':'L',3.4)+c(77+13*i,axis,1.5))+rep(27,i=>box(104.1+i*3.8,11,1.8,19,.8,ink));break;
-      case 'power':fig=g(controls[0],axis,button('POWER'))+rep(6,i=>c(84+i*10,axis,1.5)+type(84+i*10,28,i+1,2.5))+type(64,21.8,'DC',3.5)+box(159,13,45,15,1)+type(181,22.4,'POWER',4.8);break;
+      case 'power':fig=g(controls[0],axis,button('POWER'))+rep(6,i=>c(84+i*10,axis,1.5)+type(84+i*10,28,i+1,2.5))+type(64,21.8,'DC',3.5)+type(178,21.7,'DC DISTRIBUTION',3.12);break;
       default:fig=rep(k==='vent'?52:24,i=>box(8+i*3.94,12,1.5,16,.65));break;
     }
     const {sideMargin:s,topMargin:t,rim,screwOffset:d,screwThrough:bore}=ends;
@@ -101,18 +101,26 @@
     return wrap('unit','-1 -1 '+(w(k)+2)+' '+(height+2),front(k));
   }
   function frame(rows,n,rack){
-    const width=n*110, height=rows.length*44.45, ear=rack?21.3:2;
-    let art=box(0,0,width+2*ear,height,1.25,'stroke-width="1"');
-    if(rack)art+=[0,width+ear].map((sx,j)=>g(sx,0,box(0,0,ear,height,1)+rep(rows.length*2,i=>{
-      const h=44.45*Math.floor(i/2)+(i%2?38.1:6.35),x=j?12.55:8.75;
+    const rowHeight=rack?rackPitch:window.UNDA_DOCK.deskStep;
+    const width=n*pitch, frameHeight=rows.length*rowHeight, ear=rack?21.3:2;
+    // A rack centers the case in one U. On the desk the pads sit below each row.
+    const rowInset=rack?(rowHeight-height)/2:0, gap=pitch-single;
+    let art=rack?box(0,0,width+2*ear,frameHeight,1.25,'stroke-width="1"'):'';
+    if(rack)art+=[0,width+ear].map((sx,j)=>g(sx,0,box(0,0,ear,frameHeight,1)+rep(rows.length*2,i=>{
+      const h=rackPitch*Math.floor(i/2)+(i%2?38.1:6.35),x=j?12.55:8.75;
       return box(x-6,h-4,12,8,3)+c(x,h,3.65)+line('M'+x+' '+(h-2)+'v4m-2 -2h4',.7);
     }))).join('');
-    else art+=box(11,height,18,3.5,.5,ink)+box(width-25,height,18,3.5,.5,ink);
+
     rows.forEach((row,i)=>{
-      let x=ear;
-      for(const k of row){art+=g(x+1,(rackPitch-height)/2+i*rackPitch,front(k));x+=w(k)+2}
+      let x=ear+gap/2;
+      const y=i*rowHeight+rowInset;
+      for(const k of row){
+        art+=g(x,y,front(k));
+        if(!rack)for(const pad of [19,w(k)-19])art+=box(x+pad-7.6,y+height,15.2,rowHeight-height,.45,ink);
+        x+=w(k)+gap;
+      }
     });
-    return wrap('frame','-1 -1 '+(width+2*ear+2)+' '+(height+6),art,'style="width:'+((width+2*ear)*2.1)+'px"');
+    return wrap('frame','-1 -1 '+(width+2*ear+2)+' '+(frameHeight+2),art,'style="width:'+((width+2*ear)*2.1)+'px"');
   }
   // Cabinet projection has a shortened depth axis. Dimension labels refer to the case.
   function cover(){

@@ -1,6 +1,6 @@
 # Unda22 · First review
 
-Extract the folder and open [index.html](index.html) in a modern browser. The website, audio, fonts, drawings and desk planner work locally. No server or installation is required. Follow the source links online to see the app repository.
+Extract the folder and open [index.html](index.html) in a modern browser. The website, audio, fonts, drawings and desk planner work locally. No server or installation is required. [Windows downloads](https://git.kof22.com/KofTwentyTwo/Unda22/releases) go through Releases. Mac, iOS and Android are coming soon.
 
 ## Listen
 
@@ -8,9 +8,9 @@ Play the 3:12 **Blue Hour** study, jump between listening notes and switch among
 
 ## Try a layout
 
-Select **Check alignment** below the cover drawing to see the shared bezel edges. In **Hardware**, open the [U-Case fit study](downloads/Unda22-stock-case.zip) for the current design and supplier notes. Use [these three samples](downloads/Unda22-print-samples.zip) for a PA12 quote. The [original film](assets/hardware.mp4) shows a superseded metal-front design.
+Select **Check alignment** below the cover drawing to see the shared bezel edges. In **Hardware**, open the [U-Case fit study](downloads/Unda22-stock-case.zip) for the current design and supplier notes. Open the [dock kit](downloads/Unda22-dock.zip) to see the back plates and row carriers. Use [these three samples](downloads/Unda22-print-samples.zip) for a PA12 quote. [Watch the two-minute system film](assets/hardware.mp4) to see how the pieces fit together.
 
-Start with Core, add VU and compare desktop and rack arrangements. The grid uses a proposed 110 mm horizontal pitch and 44.45 mm vertical pitch. Module cases are slightly smaller to leave clearance. Monitor is a pair of passive speakers that sits outside the frame.
+Start with Core, add VU and compare desktop and rack arrangements. Each bay is 110 mm wide. Desk rows include 3.45 mm pads for a 47.65 mm pitch. The rack uses 44.45 mm rows. Monitor is a pair of passive speakers that sits outside the frame.
 
 - [Earlier equipment manual](downloads/Unda22-manual.pdf)
 - [Earlier 41 mm outlines](downloads/Unda22-fit-study.pdf) · Print at 100% and verify the reference scale.
@@ -20,11 +20,11 @@ Start with Core, add VU and compare desktop and rack arrangements. The grid uses
 
 ## Design status
 
-All eight hardware products are proposals. Core starts with USB playback and headphone listening. The standalone Player would run the engine on a Linux single-board computer with its own controls and audio output. Windows is the desktop app platform. The analog Core driver, VU and Power boards have initial KiCad layouts and simulation checks. The [printed fit kit](downloads/Unda22-stock-case.zip) includes editable dimensions, CAD sources and STL files. All are unbuilt. The rear panel blanks, cable clearance, heat and attachment details need physical samples. The printed outlines and panel blanks are for evaluating size and spacing only.
+All eight hardware products are proposals. Core starts with USB playback and headphone listening. The standalone Player runs the engine locally with its own controls and audio output. Windows is the desktop app platform. The analog Core driver, VU and Power boards have initial KiCad layouts and simulation checks. The [printed fit kit](downloads/Unda22-stock-case.zip) includes editable dimensions, CAD sources and STL files. All are unbuilt. The [rear dock models](downloads/Unda22-dock.zip), cable clearance, heat and attachment details need physical samples. The printed outlines and panel blanks are for evaluating size and spacing only.
 
 ### Product pictures
 
-The five current views are renders of the printable STL parts. Open a view to see the full resolution. [Film credits](notes/film.md) refer to earlier concept imagery.
+Choose [Rear dock](index.html#rear-dock) in the gallery to see the external connections, bare plates and adapter. [Fit the cover](assets/rear-dock.mp4) plays a nine-second silent close-up. The assembled views use the printed part geometry. Open a view to inspect the full resolution. See [film credits](notes/film.md) for visual sources and the engineering scope.
 
 ## App references and credits
 

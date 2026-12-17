@@ -20,23 +20,23 @@ The kick lands twice a second. Listen to the bass swell back into the gap. At 0:
 
 Blue Hour is our first composition for Unda22, an open-source Windows player for long stretches of work. The player makes the music locally. Choose **Stay here** to let a groove develop, or **Move on** to hear a new direction at the next musical turn. You can close the window and keep listening.
 
-The three-minute study is a recording. Listen today, download the 24-bit master or explore the source while we prepare the first signed Windows release.
+The three-minute study is a recording. Listen here, save the 24-bit master or visit [Windows releases](https://git.kof22.com/KofTwentyTwo/Unda22/releases). Mac, iOS and Android are coming soon.
 
-**Play the recording** &nbsp; **Download FLAC** &nbsp; **View source**
+**Play the recording** &nbsp; **Download FLAC** &nbsp; **Windows downloads**
 
 ## Hardware announcement
 
 ### The meters are moving off the screen
 
-We’re designing a family of audio equipment you can put together over time. Start with Core, a USB audio interface and headphone amplifier. Add two moving needles if you miss the meters on an old receiver. Leave room for a speaker amp if you think you’ll want one later.
+Start with Core, a USB audio interface and headphone amplifier. Add two moving needles if you miss the meters on an old receiver. Leave room for a speaker amp if you think you’ll want one later.
 
-We want you to be able to buy Core assembled, build the VU meter yourself and use them together. Our plan is to publish the board designs, parts lists, enclosure files and firmware alongside finished equipment. The first designs are concepts. We’re sharing the proposed layouts before we build the prototypes.
+Pick a finished Core and build VU yourself. The meters follow the music even when you turn the headphones down. Add Power and the dock puts the connections behind one removable cover.
 
 **Explore the modules** &nbsp; **Plan a desk**
 
 ## One name, two ways to get a module
 
-Use **Unda22** as one word with the 22 at full size. The digits carry the KofTwentyTwo signature. **Blue Hour** is the composition. **Unda22 for Windows** is the app. **Unda22 Player** is the proposed standalone device. Credit **James Maes · KofTwentyTwo** in the footer.
+Use **Unda22** as one word with the 22 at full size. The digits carry the KofTwentyTwo signature. **Blue Hour** is the composition. **Unda22 for Windows** is the app. **Unda22 Player** is the standalone device. Credit **James Maes · KofTwentyTwo** in the footer.
 
 | Product | First description |
 |---|---|
@@ -44,7 +44,7 @@ Use **Unda22** as one word with the 22 at full size. The digits carry the KofTwe
 | Unda22 VU | Two analog meters for the left and right channels |
 | Unda22 Spectrum | A digital display for the balance of bass, mids and treble |
 | Unda22 Scope | Oscilloscope and stereo vectorscope |
-| Unda22 Player | A Linux single-board computer that makes music locally |
+| Unda22 Player | A standalone player that makes music locally |
 | Unda22 Amp | Stereo amplifier for passive speakers |
 | Unda22 Power | Shared power supply for a growing system |
 | Unda22 Monitor | Passive speakers for the desk |
@@ -63,10 +63,10 @@ Keep one product page and one revision history per module. When both routes exis
 | Today | Hold for evidence |
 |---|---|
 | A 3:12 recording in MP3 and 24-bit FLAC, both 44.1 kHz stereo | A signed Windows download and a firm release date |
-| MIT-licensed software, an offline Windows 11 x64 player in development and a local composition engine | AI features, saved performances, mobile versions and productivity gains |
-| Proposed modules, layouts and build choices | Hardware licenses, download packs, prices, measured performance, compatibility and shipping dates |
+| MIT-licensed software, a Windows 11 x64 releases page and a local composition engine | AI features, saved performances, mobile release dates and productivity gains |
+| Module renders, printable fit samples, board layouts and the desk planner | Hardware licenses, prices, measured performance, compatibility and shipping dates |
 
-Use **Concept** on hardware drawings. Change the label to **Prototype** once a physical unit exists. Offer **Build files** only with a tested revision and explicit license. The software license alone says nothing about future hardware.
+Describe how the equipment fits into a listening setup. Keep test status with the drawings and downloads. Identify renderings in production credits and mark unpowered samples in the build notes. Reserve **Prototype** for a physical unit. The software license applies to the software.
 
 ## Editorial references
 

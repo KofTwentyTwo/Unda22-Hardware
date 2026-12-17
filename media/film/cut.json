@@ -1,7 +1,7 @@
 {
-  "title": "Unda22 · Hi-fi you can build over time",
+  "title": "Unda22 · Hi-fi, one piece at a time",
   "source": "clean.mkv",
-  "poster": 5.7,
+  "poster": 5.9,
   "master": true,
   "music": "Blue Hour · steady kick",
   "cues": [
@@ -9,192 +9,192 @@
       "start": 0,
       "end": 3.5,
       "style": "line",
-      "text": "Hear that kick? Watch the needles.",
-      "caption": "The VU needles follow the kick."
+      "text": "Hear the kick?",
+      "caption": "Two needles move with the kick."
     },
     {
       "start": 3.5,
       "end": 8,
       "style": "open",
-      "text": "Hi-fi you can build over time.",
-      "caption": "Unda22 · A modular hi-fi concept"
+      "text": "Hi-fi, one piece at a time.",
+      "caption": "Unda22 · Hi-fi, one piece at a time."
     },
     {
       "start": 8,
       "end": 11,
       "style": "line",
       "text": "When the room is shared, start with headphones.",
-      "caption": "A dorm desk and a pair of headphones."
+      "caption": "Core fits between a laptop and a pair of headphones."
     },
     {
       "start": 11,
       "end": 13.5,
       "style": "detail",
-      "text": "USB in. Headphones out.",
-      "caption": "Core · USB input and ¼-inch jack"
+      "text": "Plug in the pair you love.",
+      "caption": "Core · Quarter-inch headphone jack"
     },
     {
       "start": 13.5,
       "end": 18,
       "style": "line",
-      "text": "A knurled aluminum dial sets the volume.",
-      "caption": "Core · USB headphone interface concept"
+      "text": "Find the volume by feel.",
+      "caption": "Core’s ribbed dial brings the level from −24 to −18 dB."
     },
     {
       "start": 18,
       "end": 22,
       "style": "line",
-      "text": "You could order a finished module.",
-      "caption": "Core · Headphone driver prototype"
+      "text": "Choose a finished Core for your desk.",
+      "caption": "Core · The headphone output board"
     },
     {
       "start": 22,
       "end": 26,
       "style": "line",
-      "text": "Or build it yourself from open-source designs.",
-      "caption": "Plans include open-source hardware files."
+      "text": "Or build your own from open hardware files.",
+      "caption": "Open hardware designs · VU driver board"
     },
     {
       "start": 26,
       "end": 29,
       "style": "line",
       "text": "Order the board. Solder the parts.",
-      "caption": "Planned open hardware · DIY assembly"
+      "caption": "Bare and populated VU driver boards"
     },
     {
       "start": 29,
       "end": 35,
       "style": "line",
-      "text": "Print the sled. Slide it into an aluminum extrusion.",
-      "caption": "A printed sled fits the aluminum sleeve."
+      "text": "Print the tray. Slide it into the aluminum rails.",
+      "caption": "VU · The tray slides between two extruded rails."
     },
     {
       "start": 35,
       "end": 40.5,
       "style": "line",
-      "text": "VU follows the source at any listening volume.",
-      "caption": "VU follows a separate fixed-level feed."
+      "text": "Turn the volume down. The needles keep moving.",
+      "caption": "VU follows the source before the volume control."
     },
     {
       "start": 40.5,
       "end": 45,
       "style": "line",
-      "text": "The plan includes open-source meter firmware.",
-      "caption": "Open-source meter firmware is planned."
+      "text": "Shape the display with open-source firmware.",
+      "caption": "The same music drives the digital meters."
     },
     {
       "start": 45,
       "end": 50,
       "style": "line",
-      "text": "Spectrum splits the music into 24 bands.",
-      "caption": "Spectrum · Bass on the left, highs on the right"
+      "text": "Hear the bass. Find it on the left.",
+      "caption": "Spectrum · 24 bands from bass to treble"
     },
     {
       "start": 50,
       "end": 55,
       "style": "line",
-      "text": "Scope pairs two waveforms with a stereo vectorscope.",
-      "caption": "Scope · Waveforms and stereo vectorscope"
+      "text": "See how wide the stereo image is.",
+      "caption": "Scope · Two waveforms and a stereo vectorscope"
     },
     {
       "start": 55,
       "end": 61,
       "style": "line",
-      "text": "Choose one view or feed all three from Core.",
-      "caption": "All three meters follow the same music."
+      "text": "Pick one view or follow all three.",
+      "caption": "VU, Spectrum and Scope share one source."
     },
     {
       "start": 61,
       "end": 66.5,
       "style": "pair",
-      "text": "You’re hearing “Blue Hour.”",
-      "detail": "Unda22’s open-source engine composes it as it plays.",
-      "caption": "Blue Hour · Open-source music engine"
+      "text": "This is Blue Hour.",
+      "detail": "Our open-source engine writes it as you listen.",
+      "caption": "Unda22 · The open-source engine makes the music as it plays."
     },
     {
       "start": 66.5,
       "end": 70,
       "style": "line",
-      "text": "What if you could close the laptop?",
-      "caption": "Keep listening with the laptop closed."
+      "text": "Now leave the laptop closed.",
+      "caption": "Move the music off the computer."
     },
     {
       "start": 70,
       "end": 76,
       "style": "line",
-      "text": "Player would run Unda22 on its own Linux board.",
-      "caption": "Player · Standalone Linux concept"
+      "text": "Player makes the music right here.",
+      "caption": "Player · Play, Stay and Move on the front panel"
     },
     {
       "start": 76,
       "end": 81,
       "style": "line",
-      "text": "Add Amp for the bookshelf speakers you already own.",
-      "caption": "Amp · Stereo power amplifier concept"
+      "text": "Add Amp for the speakers you already own.",
+      "caption": "Player feeds Amp on a bookshelf."
     },
     {
       "start": 81,
       "end": 86,
       "style": "line",
-      "text": "One set of metal controls. A 5 mm border.",
-      "caption": "Both dials and all the bezels align."
+      "text": "Every screen lines up. So do the dials.",
+      "caption": "Both dials and the left edges of the displays line up."
     },
     {
       "start": 86,
       "end": 89.5,
       "style": "line",
-      "text": "Each module could start with its own adapter.",
-      "caption": "Power · 12 V distribution prototype"
+      "text": "Start with a single adapter.",
+      "caption": "Power · Low-voltage distribution board"
     },
     {
       "start": 89.5,
       "end": 92,
       "style": "line",
-      "text": "Power could replace the adapters.",
-      "caption": "One adapter feeds Power."
+      "text": "Power takes the place of six adapters.",
+      "caption": "Power · One input, six feeds"
     },
     {
       "start": 92,
       "end": 96.5,
       "style": "routing",
-      "text": "One DC cable per module. A separate branch for Amp.",
-      "caption": "Power · One lead per module"
+      "text": "One removable dock.",
+      "caption": "Separate paths carry DC power and stereo audio."
     },
     {
       "start": 96.5,
       "end": 101,
       "style": "routing",
-      "text": "Audio runs separately, with a fixed feed for meters.",
-      "caption": "Core sends a fixed feed to the meters."
+      "text": "Three leads leave the stack.",
+      "caption": "One supply lead and one cable per speaker."
     },
     {
       "start": 101,
       "end": 106,
       "style": "line",
-      "text": "Amp drives a pair of passive Monitor speakers.",
-      "caption": "Monitor · Two passive speakers"
+      "text": "Meet Monitor, our passive stereo pair.",
+      "caption": "Amp powers the left and right Monitor speakers."
     },
     {
       "start": 106,
       "end": 111,
       "style": "line",
-      "text": "Those same modules could fit a 19-inch rack.",
-      "caption": "Proposed 19-inch rack carrier"
+      "text": "Four bays across a 19-inch rack.",
+      "caption": "A three-row rack with space above Amp."
     },
     {
       "start": 111,
       "end": 115,
       "style": "line",
-      "text": "And keep the Core you started with.",
-      "caption": "Core stays at the center of the system."
+      "text": "Still listening through the Core you started with.",
+      "caption": "The full stack in a listening room."
     },
     {
       "start": 115,
       "end": 120,
       "style": "end",
-      "text": "Explore the open-source music engine.",
+      "text": "Start with the music.",
       "detail": "git.kof22.com/KofTwentyTwo/Unda22",
-      "caption": "Unda22 · Explore the open-source engine."
+      "caption": "Unda22 · James Maes · KofTwentyTwo"
     }
   ]
 }

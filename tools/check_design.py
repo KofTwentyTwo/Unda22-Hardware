@@ -4,6 +4,9 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 
+def require(test,why):
+    if not test:raise ValueError(why)
+
 def check(reg):
     p=reg['panel']
     g=reg['glass']
@@ -11,8 +14,6 @@ def check(reg):
     b=reg['button']
     j=reg['phones']
     h=reg['housing']
-    def require(test,why):
-        if not test:raise ValueError(why)
     require(reg['units']=='mm' and reg['revision']=='A','Wrong dimension register')
     require((p['width'],p['height'],p['depth'],p['pitch'],p['rise'],p['axis'])==(108,41,150,110,44.45,20.5),'Grid')
     require(p['controlX']==[13,32,54.5,87] and p['controlX'][-1]+p['pitch']==197,'Shared columns')
@@ -42,6 +43,11 @@ if __name__=='__main__':
     stock=json.loads((ROOT/'design/industrial/u-case-1.json').read_text())
     ui=(ROOT/'website/u-case.js').read_text(encoding='utf8').strip().removesuffix(';')
     if json.loads(ui.split('=',1)[1])!=stock:raise ValueError('Website rail drawing differs')
+    dock=json.loads((ROOT/'design/industrial/dock.json').read_text(encoding='utf8'))
+    view=(ROOT/'website/dock.js').read_text(encoding='utf8').strip().removesuffix(';')
+    if json.loads(view.split('=',1)[1])!=dock:raise ValueError('Website dock differs')
+    require(dock['caseHeight']==stock['height'] and dock['pitch']==stock['pitch'],'Dock pitch')
+    require(abs(stock['height']+dock['pad']-dock['deskStep'])<1e-6,'Desktop spacing')
     if stock['width']!=reg['panel']['width'] or stock['pitch']!=reg['panel']['pitch']:
         raise ValueError('Stock rail pitch no longer matches control positions')
     for key,field,bad in [('button','diameter',8),('glass','reveal',6),('dial','indexWidth',0),('controls','power',['B02 POWER']),('panel','axis',21)]:

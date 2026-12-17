@@ -24,16 +24,24 @@
     button.setAttribute('aria-expanded',String(show));
     button.setAttribute('aria-label',show?'Close menu':'Open menu');
     button.innerHTML=icon(show?'close':'menu');
+    if(show)nav.querySelector('a').focus();
   }
   button.onclick=()=>menu(!nav.classList.contains('visible'));
   document.addEventListener('click',e=>{ if(!e.composedPath().includes(button)&&nav.classList.contains('visible')) menu(false) });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape' && nav.classList.contains('visible')){menu(false);button.focus()} });
+  document.addEventListener('focusin',e=>{
+    if(nav.classList.contains('visible')&&!nav.contains(e.target)&&e.target!==button) menu(false);
+  });
   const sections=all('main > section');
   function highlight(){
-    const current=sections.filter(s=>s.getBoundingClientRect().top<155).at(-1);
+    const bottom=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
+    const current=bottom?sections.at(-1):sections.filter(s=>s.getBoundingClientRect().top<155).at(-1);
     all('#nav a').forEach(a=>a.hash==='#'+current?.id?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
   }
-  addEventListener('scroll',highlight,{passive:true});highlight();
+  addEventListener('scroll',highlight,{passive:true});
+  addEventListener('resize',highlight);
+  new ResizeObserver(highlight).observe(document.body);
+  highlight();
 
   // The three transports share one recording. A click is always needed for the first play.
   const deck=window.undaPlayer, track=deck?.audio;
@@ -62,14 +70,28 @@
     ['play','pause','ended','timeupdate','seeked'].forEach(ev=>track.addEventListener(ev,transport));
     all('[data-play]').forEach(b=>b.onclick=()=>track.paused?deck.play():deck.pause());
     cues.forEach(b=>b.onclick=()=>{deck.seek(Number(b.dataset.cue));deck.play()});
+    track.addEventListener('error',()=>{
+      $('#duration').textContent='Audio unavailable';
+      hero.disabled=true;
+      hero.setAttribute('aria-label','Recording unavailable');
+    });
     transport();
   } else {
     all('[data-play],[data-cue]').forEach(b=>b.onclick=()=>{location.href='assets/blue-hour.mp3'});
   }
   all('[data-app]').forEach(b=>b.onclick=()=>$('#windows').showModal());
+  if(location.protocol==='file:'){
+    for(const [url,label] of [['.flac','Open 24-bit FLAC'],['.mp4','Open film file']]){
+      const a=document.querySelector('a[download][href$="'+url+'"]');
+      a.removeAttribute('download');
+      for(const text of a.childNodes)if(text.nodeType===3&&text.textContent.trim())text.textContent=' '+label+' ';
+    }
+  }
   const film=$('#film'), movie=$('#concept-film');
   $('#watch-film').onclick=()=>{
     deck?.pause();
+    $('#dock-clip')?.pause();
+    if(track){movie.muted=track.muted;movie.volume=track.volume}
     film.showModal();
     movie.play().catch(()=>{}); // Native controls remain available when autoplay is restricted.
   };
@@ -96,16 +118,17 @@
   all('[data-filter]').forEach(b=>b.onclick=()=>catalog(b.dataset.filter));
   $('#catalog').onclick=event=>{const b=event.target.closest('[data-open]');if(b) details(find(b.dataset.open))};
   catalog('all');
+  const productImages={"core":"headphones","vu":"vu-rails","scope":"scope-rails","spectrum":"spectrum-rails","player":"player-rails","amp":"amp-rails","power":"power-rails","monitor":"listening"};
   function details(p){
     const d=$('#product');
     const fold=(label,body,isOpen=false)=>'<details'+(isOpen?' open':'')+'><summary>'+label+icon('plus')+'</summary>'+body+'</details>';
-    $('#product-body').innerHTML='<div class="large-visual">'+draw.portrait(p.id)+'</div>'+
-      '<div class="product-info"><div class="eyebrow">Concept &nbsp;/&nbsp; '+p.category+'</div>'+
+    $('#product-body').innerHTML='<a class="large-visual" href="assets/gallery/'+productImages[p.id]+'.jpg" target="_blank" rel="noopener"><img alt="Unda22 '+p.name+' — open full size" width="3200" height="1800" src="assets/gallery/'+productImages[p.id]+'.jpg"></a>'+
+      '<div class="product-info"><div class="eyebrow">'+p.category+'</div>'+
       '<h2 id="product-title">Unda22 '+p.name+'</h2><p>'+p.description+'</p>'+
       '<div class="features">'+p.controls.map(t=>'<span>'+t+'</span>').join('')+'</div>'+
+      '<div class="actions"><button id="add-module" class="btn dark-btn">'+(selected.has(p.id)?'View in my system':'Add to my system')+icon('arrow')+'</button><button id="browse" class="text-link">Keep exploring</button></div>'+
       fold('Using it on its own','<p>'+p.standalone+'</p>',true)+fold('Adding it to a system','<p>'+p.expands+'</p>')+
-      fold('Proposed DIY build','<p>'+p.build+'</p>')+fold('Open design questions','<ul>'+p.decisions.map(q=>'<li>'+q+'</li>').join('')+'</ul>')+
-      '<div class="actions"><button id="add-module" class="btn dark-btn">'+(selected.has(p.id)?'View in my system':'Add to my system')+icon('arrow')+'</button><button id="browse" class="text-link">Keep exploring</button></div></div>';
+      fold('Building your own','<p>'+p.build+'</p>')+fold('Engineering checks','<ul>'+p.decisions.map(q=>'<li>'+q+'</li>').join('')+'</ul>')+'</div>';
     $('#add-module').onclick=()=>{selected.add(p.id);d.close();plan();location.hash='planner';$('#planner').scrollIntoView()};
     $('#browse').onclick=()=>d.close();
     d.showModal();d.scrollTop=0;
@@ -137,33 +160,44 @@
     all('#parts input').forEach(c=>c.checked=has(c.value));
     all('[data-frame]').forEach(b=>b.setAttribute('aria-pressed',String(view===b.dataset.frame)));
     const rack=view==='rack', columns=view==='desk'?Math.min(2,Math.max(1,n)):4;
-    const rows=makeRows(ids,columns), height=Number((rows.length*44.45).toFixed(2));
+    const {pitch,rackPitch}=window.UNDA_U_CASE;
+    const rows=makeRows(ids,columns), height=Number((rows.length*(rack?rackPitch:window.UNDA_DOCK.deskStep)).toFixed(2));
     const sp=has('monitor')?draw.portrait('monitor',false):'';
     $('#drawing').innerHTML=selected.size?sp+(rows.length?draw.frame(rows,columns,rack):'')+sp:'Select a module to start.';
-    const dimensions=n?(rack?'19″ rack  ·  '+rows.length+'U  ·  482.6 mm across ears':columns*110+' × '+height+' mm grid'):'';
+    const dimensions=n?(rack?'19″ rack  ·  '+rows.length+'U  ·  482.6 mm across ears':columns*pitch+' × '+height+' mm with pads'):'';
     const what=n?[n+' of '+rows.length*columns+' bays used',has('monitor')?'speaker pair beside the frame':''].filter(Boolean).join(' · '):has('monitor')?'Speaker pair · outside the frame':'';
     $('#readout').innerHTML='<span>'+dimensions+'</span>'+what;
+    const layout=rows.map((row,i)=>'Row '+(i+1)+'   '+row.map(id=>find(id)?.name||'Vented blank').join('  |  '));
+    $('#drawing').setAttribute('aria-label',[...layout,has('monitor')?'Left and right Monitor speakers':''].filter(Boolean).join('. ')||'Empty frame');
     const notes=[];
     if(has('monitor')&&!has('amp')) notes.push('Monitor needs a stereo power amp. Add Amp or use your own.');
-    if(has('amp')&&!has('core')&&!has('player'))notes.push('Use a volume-controlled source with Amp.');
-    if(has('core')&&!has('player'))notes.push('Connect a computer to Core over USB for headphone listening.');
-    if(has('player'))notes.push('Player would run the music engine offline.'+(has('core')?' Core adds the headphone output.':' Use a compatible stereo amplifier or powered speakers.'));
-    if(['vu','scope','spectrum'].some(has))notes.push(has('core')?'The meters would follow Core’s separate meter feed.':'The meters need a stereo line feed from a source.');
-    if(has('power'))notes.push(ids.length===1?'Power distributes DC to other modules. Add a listening device to use it.':'Shared power is proposed. Output capacity and connector compatibility still need testing.');
+    if(has('player'))notes.push(has('core')?'Player sends stereo audio to Core through the dock.':'Player makes the music offline.');
+    if(has('core')&&!has('player'))notes.push('Connect your computer to Core over USB.');
+    if(has('amp')){
+      notes.push(has('core')?'Connect Core’s variable output to Amp.':has('player')?'Connect Player’s volume-controlled output to Amp.':'Use a volume-controlled source with Amp.');
+      notes.push(has('monitor')?'Run a speaker cable from each channel of Amp to its Monitor.':'Connect Amp to your passive speakers.');
+    }else if(has('player')&&!has('core'))notes.push('Connect powered speakers or a hi-fi amplifier.');
+    const meters=['vu','spectrum','scope'].filter(has);
+    if(meters.length){
+      const feed=meters.length>1?'one fixed output per meter':'a fixed output';
+      notes.push(has('core')?(has('power')?'The dock carries '+feed+' from Core. ':'Use '+feed+' on Core. ')+'Turning down the headphones leaves the meter level unchanged.':
+        meters.length>1?'Use a buffered stereo feed for each meter.':'Connect a stereo line feed to the meter.');
+    }
+    if(has('power'))notes.push(ids.length===1?'Power distributes DC to the other modules.':'One external supply feeds Power. The dock carries separate DC feeds.'+(has('amp')?' Amp has its own branch.':''));
     else if(n)notes.push('Use individual adapters or add Power later.');
-    if(n&&view!=='desk')notes.push('The layout shows fit only. Allow for mounting hardware and ventilation.');
+    if(view==='desk'&&has('power')&&has('amp')&&has('player'))notes.push('Three cables leave the stack. One supplies Power and one goes to each speaker.');
+    if(n&&view==='rack')notes.push('Allow for a rack carrier, clearances and ventilation.');
+    if(n&&columns===4&&has('power'))notes.push('Two pairs of bays need a separate link between docks.');
     $('#connections').textContent=notes.join(' ')||'Select any combination to see the space it would need.';
     $('#save').disabled=!selected.size;
     const names=products.filter(p=>has(p.id)).map(p=>'Unda22 '+p.name+' — '+p.category);
-    const layout=rows.map((row,i)=>'Row '+(i+1)+'   '+row.map(id=>find(id)?.name||'Vented blank').join('  |  '));
-    summary=['Unda22     /     Concept system',view==='desk'?'Desk stack':view==='wide'?'Wide desk':'19-inch rack',dimensions,what,'',...names,'',...layout,'',...notes,'','Case depth 169.6 mm over printed ends. Rack fit needs testing. Allow extra space for controls, cables, feet and airflow. Confirm actual dimensions and electrical compatibility before a build.'].join('\r\n');
+    summary=['Unda22     /     Listening system',!n?'Monitor pair':view==='desk'?'Desk stack':view==='wide'?'Wide desk':'19-inch rack',dimensions,what,'',...names,'',...layout,'',...notes,'',n?'Case depth 169.6 mm over printed ends. The dock adds 20.3 mm. Rack fit needs testing. Allow extra space for controls, cables, feet and airflow. Confirm actual dimensions and electrical compatibility before a build.':'Allow for speaker placement and cable clearance.'].join('\r\n');
   }
   function choose(key){
     selected=new Set(presets[key]||[]);
     view=key==='full'?'rack':'desk';plan();
   }
   $('#preset').onchange=e=>choose(e.target.value);
-  $('#pictured').addEventListener('click',()=>choose('desk'));
   $('#parts').onchange=e=>{const c=e.target;if(c.checked)selected.add(c.value);else selected.delete(c.value);plan()};
   all('[data-frame]').forEach(b=>b.onclick=()=>{view=b.dataset.frame;plan()});
   $('#save').onclick=()=>{

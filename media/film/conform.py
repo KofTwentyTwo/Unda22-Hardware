@@ -1,11 +1,12 @@
 """Conform 30 fps source renders to the 120 second Blue Hour film."""
 from pathlib import Path
 import subprocess as sp
-import json, sys
-base=Path(__file__).resolve().parent
-source=base/'film'
-edit=base/'cuts'
-edit.mkdir(exist_ok=True)
+import os, sys
+base=Path(os.environ.get('UNDA_RENDER_WORK',Path(__file__).resolve().parent)).resolve()
+source=base/'moving'
+master=base/'rail-edit'
+edit=master/'sections'
+edit.mkdir(exist_ok=True,parents=True)
 args=['ffmpeg','-nostdin','-v','error','-y']
 def command(cmd):
     sp.run(args+list(map(str,cmd)),check=True)
@@ -14,28 +15,28 @@ cuts=[(720,'desk.png'),(825,'desk.jpg'),(960,'dorm'),(1050,'core.jpg'),(1260,'co
       (1380,'bare'),(1440,'board.jpg'),(1590,'assembly.jpg'),(1770,'meter.jpg'),(1935,'spectrum'),
       (2070,'spectrum.jpg'),(2220,'scope.jpg'),(2370,'engineer.jpg'),(2550,'stage'),
       (2820,'solo.jpg'),(3000,'shelf.jpg'),(3150,'front.jpg'),(3300,'powerboard.jpg'),
-      (3405,'power.jpg'),(3480,'paper'),(3750,'amp.jpg'),(3900,'rack.jpg'),
+      (3405,'power.jpg'),(3480,'rear.jpg'),(3750,'amp.jpg'),(3900,'rack.jpg'),
       (4050,'listening.jpg'),(4170,'desk.jpg'),(4320,'finish')]
 files=[]
 for (start,key),(end,_) in zip(cuts,cuts[1:]):
     dur=end-start
     filename=edit/f'{start:04d}.mp4'
     files.append("file '"+filename.name+"'")
-    if '--partial' in sys.argv and start in (1590,3150,3405,3750):continue
-    if filename.is_file() and '--redo' not in sys.argv:continue
+    if filename.is_file() and '--redo' not in sys.argv:
+        old=sp.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=nb_frames',
+                   '-of','csv=p=0',filename],capture_output=True,text=True)
+        if old.returncode==0 and old.stdout.strip()==str(dur):continue
     w='1920:1080';flt='scale='+w+':out_color_matrix=bt709:out_range=limited:flags=lanczos'
     if '.' in key:
         kind,suffix=key.split('.')
-        if not all((source/f'{kind}-{i:04d}.{suffix}').is_file() for i in range(start,end)):
+        footage=base/'film' if kind in ('coreboard','board','powerboard') else source
+        if not all((footage/f'{kind}-{i:04d}.{suffix}').is_file() for i in range(start,end)):
             print('Awaiting',key,start,flush=True);continue
-        inputs=['-f','image2','-framerate','30','-start_number',start,'-i',source/f'{kind}-%04d.{suffix}']
+        inputs=['-f','image2','-framerate','30','-start_number',start,'-i',footage/f'{kind}-%04d.{suffix}']
     elif key in ('dorm','bare'):
-        img=base/'stills'/('dorm-1020.png' if key=='dorm' else 'board-1410.png')
+        img=base/'u-stills'/'dorm-1020.png' if key=='dorm' else base/'stills'/'board-1410.png'
         if not img.is_file():continue
-        inputs=['-i',img];flt+=',loop=loop=-1:size=1:start=0,setpts=N/(30*TB),fps=30'
-        inputs=['-framerate','30','-i',img]
-    elif key=='paper':
-        inputs=['-f','lavfi','-i','color=0x0a0d12:s=1920x1080:r=30'];flt='null'
+        inputs=['-loop','1','-framerate','30','-i',img]
     else:
         inputs=['-ss',f'{start/30:.6f}','-i',base/'long'/(key+'.mp4')]
         if key=='spectrum':
@@ -47,8 +48,9 @@ for (start,key),(end,_) in zip(cuts,cuts[1:]):
     frames=int(sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=nb_frames','-of','csv=p=0',filename]))
     assert frames==dur,(frames,dur)
     print('Conformed',start,key,dur,flush=True)
-if any(not (edit/f'{start:04d}.mp4').exists() for start,_ in cuts[:-1]):sys.exit(0)
+if any(not (edit/f'{start:04d}.mp4').exists() for start,_ in cuts[:-1]):
+    sys.exit(0 if '--partial' in sys.argv else 'Missing source pictures')
 (edit/'cut.txt').write_text('\n'.join(files)+'\n')
 command(['-f','concat','-safe','0','-i',edit/'cut.txt','-ss','24','-t','120','-i',base/'long/audio.wav',
- '-map','0:v:0','-map','1:a:0','-t','120','-c:v','copy','-c:a','flac','-sample_fmt','s32','-map_metadata','-1',base/'clean.mkv'])
+ '-map','0:v:0','-map','1:a:0','-t','120','-c:v','copy','-c:a','flac','-sample_fmt','s32','-map_metadata','-1',master/'clean.mkv'])
 print('Cut complete')

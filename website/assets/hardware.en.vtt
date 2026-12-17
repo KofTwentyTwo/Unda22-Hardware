@@ -2,82 +2,82 @@ WEBVTT
 
 00:00:00.000 --> 00:00:03.500 line:10%
 [Blue Hour · steady kick]
-The VU needles follow the kick.
+Two needles move with the kick.
 
 00:00:03.500 --> 00:00:08.000 line:77%
-Unda22 · A modular hi-fi concept
+Unda22 · Hi-fi, one piece at a time.
 
 00:00:08.000 --> 00:00:11.000 line:10%
-A dorm desk and a pair of headphones.
+Core fits between a laptop and a pair of headphones.
 
 00:00:11.000 --> 00:00:13.500 line:10%
-Core · USB input and ¼-inch jack
+Core · Quarter-inch headphone jack
 
 00:00:13.500 --> 00:00:18.000 line:10%
-Core · USB headphone interface concept
+Core’s ribbed dial brings the level from −24 to −18 dB.
 
 00:00:18.000 --> 00:00:22.000 line:10%
-Core · Headphone driver prototype
+Core · The headphone output board
 
 00:00:22.000 --> 00:00:26.000 line:10%
-Plans include open-source hardware files.
+Open hardware designs · VU driver board
 
 00:00:26.000 --> 00:00:29.000 line:10%
-Planned open hardware · DIY assembly
+Bare and populated VU driver boards
 
 00:00:29.000 --> 00:00:35.000 line:10%
-A printed sled fits the aluminum sleeve.
+VU · The tray slides between two extruded rails.
 
 00:00:35.000 --> 00:00:40.500 line:10%
-VU follows a separate fixed-level feed.
+VU follows the source before the volume control.
 
 00:00:40.500 --> 00:00:45.000 line:10%
-Open-source meter firmware is planned.
+The same music drives the digital meters.
 
 00:00:45.000 --> 00:00:50.000 line:10%
-Spectrum · Bass on the left, highs on the right
+Spectrum · 24 bands from bass to treble
 
 00:00:50.000 --> 00:00:55.000 line:10%
-Scope · Waveforms and stereo vectorscope
+Scope · Two waveforms and a stereo vectorscope
 
 00:00:55.000 --> 00:01:01.000 line:10%
-All three meters follow the same music.
+VU, Spectrum and Scope share one source.
 
 00:01:01.000 --> 00:01:06.500 line:10%
-Blue Hour · Open-source music engine
+Unda22 · The open-source engine makes the music as it plays.
 
 00:01:06.500 --> 00:01:10.000 line:10%
-Keep listening with the laptop closed.
+Move the music off the computer.
 
 00:01:10.000 --> 00:01:16.000 line:10%
-Player · Standalone Linux concept
+Player · Play, Stay and Move on the front panel
 
 00:01:16.000 --> 00:01:21.000 line:10%
-Amp · Stereo power amplifier concept
+Player feeds Amp on a bookshelf.
 
 00:01:21.000 --> 00:01:26.000 line:10%
-Both dials and all the bezels align.
+Both dials and the left edges of the displays line up.
 
 00:01:26.000 --> 00:01:29.500 line:10%
-Power · 12 V distribution prototype
+Power · Low-voltage distribution board
 
 00:01:29.500 --> 00:01:32.000 line:10%
-One adapter feeds Power.
+Power · One input, six feeds
 
 00:01:32.000 --> 00:01:36.500 line:10%
-Power · One lead per module
+Separate paths carry DC power and stereo audio.
 
 00:01:36.500 --> 00:01:41.000 line:10%
-Core sends a fixed feed to the meters.
+One supply lead and one cable per speaker.
 
 00:01:41.000 --> 00:01:46.000 line:10%
-Monitor · Two passive speakers
+Amp powers the left and right Monitor speakers.
 
 00:01:46.000 --> 00:01:51.000 line:10%
-Proposed 19-inch rack carrier
+A three-row rack with space above Amp.
 
 00:01:51.000 --> 00:01:55.000 line:10%
-Core stays at the center of the system.
+The full stack in a listening room.
 
 00:01:55.000 --> 00:02:00.000 line:77%
-Unda22 · Explore the open-source engine.
+Unda22 · James Maes · KofTwentyTwo

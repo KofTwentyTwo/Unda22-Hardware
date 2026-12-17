@@ -1,4 +1,3 @@
-# Historical smooth-tube scenes. For the U-Case design use mechanical/cad/render_fit.py.
 """Unda22 studio: dimensions in mm, real scale, camera facing +Y."""
 from pathlib import Path
 import json
@@ -7,10 +6,19 @@ import numpy as np
 from math import pi,cos,sin,radians
 from mathutils import Vector
 import mapbox_earcut as ec
-root=Path(__file__).resolve().parent
-assets=root/'assets'
-standard=root.parent.parent/'design'/'industrial'/'series-a.json'
-id22=json.loads(standard.read_text())
+media=Path(__file__).resolve().parent
+project=media.parents[1]
+root=Path(os.getenv('UNDA_RENDER_WORK',str(media))).resolve()
+assets=media/'assets'
+standard=project/'design/industrial/series-a.json'
+uc=json.loads((standard.parent/'u-case-1.json').read_text(encoding='utf-8'))
+parts=project/'manufacturing/u-case'
+H,D=uc['height'],uc['depth']
+E=uc['ends']
+axis=20.5
+floor=axis-H/2
+assert H==44.2 and D==160 and E['thickness']==3 and E['recess']==1.8
+id22=json.loads(standard.read_text(encoding='utf-8'))
 P=id22["panel"];K=id22["dial"];B=id22["button"];J=id22['phones'];G=id22['glass']
 centers=P['controlX'];pitch=P['pitch']
 btnR=B['diameter']/2;btnhole=B['pocketDiameter']/2;kr=K['gripDiameter']/2
@@ -47,7 +55,7 @@ S.render.resolution_x=args.width;S.render.resolution_y=round(args.width*9/16);S.
 S.render.fps=30;S.frame_start=1;S.frame_end=4320
 S.render.image_settings.file_format='PNG';S.render.image_settings.compression=10;S.render.image_settings.color_mode='RGB'
 S.render.film_transparent=False
-if args.folder in ('film','revfilm') and args.shot!='vu':S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=99
+if Path(args.folder).name in ('film','revfilm','moving') and args.shot!='vu':S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=99
 S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast'
 S.view_settings.exposure=0
 S.render.filter_size=1.12
@@ -122,11 +130,31 @@ def coverglass():
     wire(t,tr.outputs[0],mix.inputs[1]);wire(t,bs.outputs[0],mix.inputs[2])
     wire(t,mix.outputs[0],t.nodes['Material Output'].inputs['Surface'])
     return m
-cap_print=matte('Printed PETG controls',(.035,.038,.04),0,.55)
-lid=brushed('Graphite shell',(.103,.105,.114),.309,.065,(47,10450,10360),.16)
-extrusion=brushed('6060 · longitudinal satin',(.239,.251,.271),.315,.131,(12100,29,11590),.27)
-collar=matte('Printed PETG front and rear',(.586,.57,.524),0,.56)
-nylon=matte('Printed graphite nylon',(.056,.061,.068),0,.571)
+def powder(name,color,rough=.55):
+    mat,t,b=init_surface(name,color,0,rough)
+    coord=n(t,'TexCoord')
+    grain=n(t,'TexNoise')
+    grain.inputs['Scale'].default_value=9200
+    grain.inputs['Detail'].default_value=2.4
+    wire(t,coord.outputs['Object'],grain.inputs['Vector'])
+    relief=n(t,'Bump')
+    relief.inputs['Distance'].default_value=.000025
+    relief.inputs['Strength'].default_value=.245
+    wire(t,grain.outputs['Fac'],relief.inputs['Height'])
+    wire(t,relief.outputs['Normal'],b.inputs['Normal'])
+    gain=n(t,'MapRange')
+    gain.inputs['To Min'].default_value=rough-.10
+    gain.inputs['To Max'].default_value=rough+.09
+    wire(t,grain.outputs['Fac'],gain.inputs[0])
+    wire(t,gain.outputs[0],b.inputs['Roughness'])
+    return mat
+
+cap_print=powder('K01 and B01 | graphite PA12',(.025,.028,.031),.48)
+lid=brushed('Graphite support',(.103,.105,.114),.309,.065,(47,10450,10360),.16)
+extrusion=brushed('6063 T6 | satin anodized rail',(.50,.513,.536),.32,.083,(12100,29,11590),.27)
+cover=brushed('Cover sheet | satin',(.48,.495,.51),.338,.069,(13500,40,11093),.24)
+collar=powder('Printed limestone PA12',(.527,.515,.476),.55)
+nylon=powder('Printed graphite PA12',(.057,.059,.062),.59)
 black=brushed('Black anodized',(.046,.045,.047),.294,.10,(11240,45,11300),.18)
 gun=matte('Black nickel',(.097,.099,.108),1,.223)
 brass=matte('Jack gold',(.93,.47,.12),1,.205)
@@ -229,17 +257,6 @@ def label(txt,x,y,z,sz,m=printBlack,face='segoeuib',space=1.04,angle=0):
 def taper(name,x,z,y,w,h,d,mat=shadow):
     p=[(x-w/2,z),(x+w/2,z),(x+d/2,z+h),(x-d/2,z+h)]
     return mesh(name,[(px-x,0,pz-z) for px,pz in p],[(0,1,2,3)],mat,(x,y,z))
-def dialskin():
-    m,t,b=init_surface('Diamond turned aluminium',(.073,.074,.084),1,.25)
-    ns=n(t,'Tangent');ns.direction_type='RADIAL';ns.axis='Y'
-    wire(t,ns.outputs[0],b.inputs['Tangent'])
-    b.inputs['Anisotropic'].default_value=.91;b.inputs['Anisotropic Rotation'].default_value=.25
-    tc=n(t,'TexCoord');wave=n(t,'TexWave');wave.wave_type='RINGS';wave.rings_direction='Y';wave.inputs['Scale'].default_value=3460
-    wire(t,tc.outputs['Object'],wave.inputs[0])
-    rg=n(t,'MapRange');rg.inputs[1].default_value=0;rg.inputs[2].default_value=1;rg.inputs[3].default_value=.155;rg.inputs[4].default_value=.256
-    wire(t,wave.outputs['Fac'],rg.inputs[0]);wire(t,rg.outputs[0],b.inputs['Roughness'])
-    return m
-turn=dialskin()
 def backlit():
     m,t,b=init_surface('Illuminated ivory scales',(.045,.031,.012),0,.77)
     uv=n(t,'TexCoord')
@@ -291,18 +308,15 @@ def displayRim(x,w,src=None):
 def knob(x):
     global barmark
     z=P['axis']
-    grip=fit_mesh('Printed K01','K01.stl',x,0,z,cap_print,0)
+    grip=printed('Printed K01','controls/K01',x,-K['backClearance'],z,cap_print)
     grip.rotation_euler.y=.74
-    for i in range(K['marks']):
-        a=radians(K['startDegrees']+i*K['stepDegrees']);si=sin(a);co=cos(a);d=15.57 if not i%3 else 14.85
-        line(x+13.86*si,z+13.86*co,x+d*si,z+d*co,-.012,.205 if i%3==0 else .11,printBlack)
-    barmark=tube('Inlaid index',[(0,0,K['markFrom']),(0,0,K['markTo'])],K['indexWidth'],led,True);barmark.location=V((x,-13.1,z));barmark.rotation_euler.y=.74
+    barmark=tube('Inlaid index',[(0,0,K['markFrom']),(0,0,K['markTo'])],K['indexWidth']*.81,ivory,True);barmark.location=V((x,-12.72,z));barmark.rotation_euler.y=.74
     label("LEVEL",x,-.018,3.49,1.74,space=1.08)
 def push(x,icon):
     assert icon in B['legends']
     r=btnR;z=P['axis']
     cyl('Push recess',x,.52,z,btnhole,1.08,shadow,.16)
-    fit_mesh('Printed B01','B01.stl',x,0,z,cap_print,0)
+    printed('Printed B01','controls/B01',x,E['thickness']+B['flangeThickness'],z,cap_print)
     if icon=='PLAY':
         cap('Play triangle',[(x-1.04,z-1.49),(x+1.58,z),(x-1.04,z+1.49)],-2.26,ivory)
     if icon=='STAY':
@@ -321,7 +335,7 @@ nickel=matte('Satin nickel',(.648,.62,.586),1,.215)
 nickelB=matte('Broached nickel',(.548,.535,.513),1,.28)
 chromed=matte('Chamfer highlight',(.776,.755,.732),1,.155)
 def jack(x=13,z=20.5):
-    # REAN NYS230. 3/8-32 x 7 threaded barrel, Ø6.4 bore. 2.50 local panel.
+    # REAN NYS230. 3/8-32 x 7 threaded barrel, Ø6.4 bore. 3 mm printed panel.
     revol('NYS230 • steel washer',x,z,[(.025,7.61),(-.06,7.75),(-.43,7.75),(-.55,7.63),(-.55,4.95),(-.5,4.86),(.025,4.86)],nickel,168)
     revol('Dished washer edge',x,z,[(-.525,7.70),(-.565,7.55),(-.565,7.39)],chromed,144)
     # Hexagonal locking nut, planar wrench flats, circular threaded bore.
@@ -353,55 +367,88 @@ def cable(x=13,z=20.5):
     for i in range(6):cyl('Strain relief',x,-33-i*1.5,z,3.47-i*.19,1.27,rubber,.19)
     tube('Headphone cable',[(x,-27,z),(x,-51,z-.06),(x-7,-79,11),(x-50,-117,-1.31),(x-164,-140,-1.31),(x-269,-98,-1.31),(x-352,-77,5)],4.19,rubber)
 fit_meshes={}
-def fit_mesh(key,file,x,y,z,material,edge=.083):
-    # Copies the actual solids from the fit studies. Their X origin is the body center.
+def printed(key,file,x,y,z,m,flat=False):
+    # The published STLs sit flat, with minima at (0,0,0). Center in the bed
+    # plane, then fold about X. The part's bed side is its mounting datum.
     if file not in fit_meshes:
-        bpy.ops.wm.stl_import(filepath=str(assets/file),global_scale=.001)
-        imported=bpy.context.object
-        # Apply import scale explicitly before bevel widths are specified in meters.
-        imported.data.transform(imported.matrix_world)
-        data=imported.data
-        bpy.data.objects.remove(imported,do_unlink=True)
-        data.materials.append(material)
+        bpy.ops.wm.stl_import(filepath=str(parts/(file+'.stl')),global_scale=.001)
+        obj=bpy.context.object
+        data=obj.data
+        data.transform(obj.matrix_world)
+        points=np.empty(len(data.vertices)*3,dtype=np.float32)
+        data.vertices.foreach_get("co",points)
+        dims=points.reshape(-1,3).max(axis=0)*1000
+        data.transform(__import__('mathutils').Matrix.Translation(V((-dims[0]/2,-dims[1]/2,0))))
+        bpy.data.objects.remove(obj,do_unlink=True)
+        data.materials.append(m)
         fit_meshes[file]=data
-    o=link(key,fit_meshes[file],(x,y,z))
-    o.material_slots[0].link='OBJECT'
-    o.material_slots[0].material=material
-    return chamfer(o,edge,3)
+    obj=link(key,fit_meshes[file],(x,y,z))
+    if not flat:obj.rotation_euler.x=pi/2
+    return obj
 
-def retention(w,code):
-    spec=id22['housing']['stock'][code]
-    top=(P['height']+spec['outerHeight'])/2
-    offset=(spec['outerWidth']-2*spec['wall'])*.325
-    for x in (w/2-offset,w/2+offset):
-        for y in (42,140):
-            cyl('Sleeve screw',x,y,top+.43,2.22,.88,gun,.2,True,48)
-            cyl('Sleeve socket',x,y,top+.875,.86,.016,shadow,0,True,6)
+def rails(w,base=0,open_top=False):
+    # A visual reconstruction of LB drawing 231. Undimensioned flanks and
+    # screw channel details are illustrative. Never machine from this model.
+    low=[(0,3.5),(.10,2.68),(.46,1.79),(1.02,1.02),(1.8,.44),(2.72,.10),(3.5,0),
+         (5.23,1.35),(6.9,1.35),(8.3,0),(11,0),(11,.85),(8.38,.85),(8.38,3.03),
+         (16.5,3.03),(16.5,4.10),(7.85,4.10),(7.1,3.05),(5.6,3.05),(5.6,5.6),
+         (3.55,5.6),(3.55,7.45),(5.6,7.45),(5.6,8.45),(3.55,8.45),(3.55,10.45),
+         (5.6,10.45),(5.6,11.55),(3.55,11.55),(3.55,14.55)]
+    for i in range(3):
+        z=14.55+i*3.10
+        low.extend([(1.56,z),(1.56,z+2),(3.55,z+2),(3.55,z+3.1)])
+    # The middle slot bridges the two symmetrical halves.
+    low=low[:-3]
+    ext=[(0,3.5),(0,6.4),(.43,6.4),(1.43,5.4),(2,5.4),(2,13.6),(1.43,13.6),(.43,12.6),(0,12.6)]
+    path=low+[(x,H-z) for x,z in reversed(low)]+[(x,H-z) for x,z in ext[1:]]+ext[:0:-1]
+    for sign,origin in ((1,base),(-1,base+w)):
+        def transform(points):
+            return [(origin+sign*x,floor+z) for x,z in (points if sign>0 else points[::-1])]
+        panel('U-Case 1 | 160 mm side extrusion',transform(path),3,D,extrusion,
+            [transform(circle(3.5,z,1.4,40)) for z in (3.5,H-3.5)],.077)
+    for z in ((1.94,) if open_top else (1.94,H-1.94)):
+        box('Slide-in sheet',base+w/2,3+D/2,floor+z,w-uc['body']['coverReduction'],D,2,cover,.085)
+
+def ends(name,w,rear=False):
+    group='paired' if name=='Player' else '2-bay' if w>108 else '1-bay'
+    if name=='Vent' and not rear:
+        panel('Printed blanking panel',rr(w/2,axis,w-.4,H-.6,2),-1.8,4.8,nylon,
+              [rr(8+j*3.95,axis,1.61,19,.79) for j in range(52)],.125)
+    else:
+        file='rear-blank' if rear else name+'-front'
+        obj=printed(name+' | '+file,group+'/'+file,w/2,3+(D if rear else 0),axis,collar)
+        if rear:obj.rotation_euler.z=pi
+    if rear:return
+    d=E['screwOffset']
+    cols=[d,w-d]+([108-d,pitch+d] if group=='paired' else [])
+    for x in cols:
+        for z in [floor+d,floor+H-d]:
+            # Low-profile metal screw in a raised 6.4 mm printed pad.
+            revol('Black fixing',x,z,[(-1.79,1.65),(-1.83,2.66),(-1.97,2.8),(-2.48,2.76),(-2.83,2.44),(-2.99,1.96),(-3.03,1.15)],gun)
+            cyl('Hex drive',x,-2.98,z,1.21,.08,shadow,0,False,6)
+
+def pads(w):
+    for x in (19,w-19):
+        for y in (21,D-14):
+            cyl('Desk pad',x,y,floor-1.25,7.6,4.4,rubber,.35,True,64)
+            cyl('Pad retainer',x,y,floor+.1,7.66,.72,gun,.12,True,64)
 
 def enclosure(name,w,Zstack):
-    if name=='Vent':
-        panel('Printed filler',rr(w/2,20.5,w,41,1.42),0,4,collar,
-              [rr(8+j*3.95,20.5,1.61,19,.79) for j in range(52)],.125)
-    else:
-        fit_mesh(name+' | printed front',name+'-front.stl',w/2,0,0,collar,0)
+    ends(name,w)
     if args.set=='assembly':return
-    wide=w>P['width']
-    code='D200' if wide else 'S100'
-    prefix='D200-' if wide else ''
-    fit_mesh('One-piece extrusion '+code,prefix+'sleeve.stl',w/2,0,0,extrusion,.11)
-    fit_mesh('End plate '+code,prefix+'rear-blank.stl',w/2,0,0,collar)
-    retention(w,code)
+    if name=='Player':
+        rails(108)
+        rails(108,pitch)
+    else:rails(w)
+    ends(name,w,True)
     if name in ('Amp','Vent'):
-        box('Baffle',w/2,31,20.5,w-6,1.2,34,shadow,.21)
-    if args.set!='rack':
-        for x in (19,w-19):
-            contact=.5 if Zstack>4 else 0.0
-            for y,extra in [(15,0),(129,.5)]:
-                # Front foot pads seat on the full-height collar. Rear pads seat on the tube.
-                cyl('Foot',x,y,(-3.45+extra-(contact if extra else 0))/2,7.45,3.45+extra+(contact if extra else 0),rubber,.31,True,64)
-                cyl('Isolation ring',x,y,extra-.49,7.54,.72,gun,.12,True,64)
+        box('Baffle',w/2,16,axis,w-12,1.2,34,shadow,.21)
+    if args.set!='rack':pads(w)
 def unit(name,X,Z,plug=False):
     global papa
+    if args.set!='rack':
+        row=round((Z-3.45)/uc['rackPitch'])
+        Z=3.45-floor+row*(H+3.45)
     papa=link(name,None,(X,0,Z));w=218 if name in ('Player','Amp','Power','Vent') else 108
     enclosure(name,w,Z)
     if name=='Player':
@@ -422,15 +469,14 @@ def unit(name,X,Z,plug=False):
     if name=='Amp':
         label('STEREO POWER AMPLIFIER',37.5,-.05,20.5,4)
         for x,ch in zip((77,90),'LR'):
-            label(ch,x,-.03,25.6,3.5);cyl('Signal',x,-.01,18,1.77,.35,shadow);cyl('Indicator',x,-.19,18,1.24,.18,led)
+            label(ch,x,-.03,25.6,3.5);cyl('Signal',x,-.01,axis,1.48,.35,shadow);cyl('Indicator',x,-.19,axis,1.24,.18,led)
     if name=='Power':
         push(centers[0],'POWER')
         label("DC",64,-.01,20.5,4.5)
-        for j in range(5):
-            x=86+10*j
+        for j in range(6):
+            x=84+10*j
             cyl('Lamp seat',x,-.03,20.5,1.68,.41,shadow);cyl('DC channel',x,-.265,20.5,1.1,.13,amber);label(str(j+1),x,-.012,13,2.9)
-        box('Power display',181,-.16,20.5,45,.41,15,shadow,.18,1)
-        label("POWER",181,-.42,20.5,5.3,led)
+        label('DC DISTRIBUTION',178,-.04,axis,3.3,space=1.08)
     papa=None
 def screw(x,y,z,rad=1.4):
     cyl('Cap screw',x,y,z,rad,rad*.46,gun,.12,False,48)
@@ -465,8 +511,8 @@ def speaker(x,ang=0):
     papa=None
 def rack():
     global papa
-    box('Frame',0,115,76,482.6,210,134.4,black,1.55,2)
-    box('Frame shadow',0,8,76,442,3.1,133.35,shadow,.55)
+    box('Frame',0,191,76,482.6,48,133.35,black,1.55,2)
+    box('Frame shadow',0,166,76,442,1,133.35,shadow,.55)
     for sign in [-1,1]:
         box('19 inch rack ear',sign*230.76,1.8,76,20.86,4.2,132.4,lid,.52,.91)
         for j in range(3):
@@ -478,7 +524,7 @@ def rack():
         box('Side cheek',sign*248.3,101,76,14,218,138,blackwood,1.4,1.9)
     for key,x,j in [('Player',-219,2),('VU',1,2),('Scope',111,2),('Vent',-219,1),('Spectrum',1,1),('Core',111,1),('Amp',-219,0),('Power',1,0)]:
         unit(key,x,11.05+j*44.45)
-    for j in [-1,1]:box('Shelf',0,76,76+j*22.225,438,149,1.4,lid,.25)
+
 def tower():
     unit('Power',-109,3.45);unit('Amp',-109,47.90)
     unit('Core',1,92.35);unit('Spectrum',-109,92.35);unit('VU',-109,136.8);unit('Scope',1,136.8)
@@ -589,48 +635,47 @@ def boardview():
     papa=link('Assembly',None,(0,0,3.45));circuit();papa=None
 def make_meter():
     global papa
-    init=set(S.objects);unit('VU',-54,3.45)
-
-    items=set(S.objects)-init
-    for name in ['lid','rear','meter','board','fasteners']:
+    unit('VU',-54,3.45)
+    sections['front']=bpy.data.objects['VU']
+    for name in ('bottom','roof','board','tray','rear'):
         sections[name]=link('Assembly / '+name,None)
-    for o in items:
-        if o.name=='VU':continue
-        o.parent=sections['meter']
-    papa=sections['lid']
-    fit_mesh('One-piece extrusion S100','sleeve.stl',54,0,0,extrusion,.109)
+    papa=sections['bottom']
+    rails(108,open_top=True)
+    pads(108)
     papa=sections['rear']
-    fit_mesh('Rear blank','rear-blank.stl',54,0,0,collar)
-    papa=sections['meter']
-    papa=sections['fasteners']
-    retention(108,'S100')
+    ends('VU',108,True)
+    papa=sections['roof']
+    box('Upper cover',54,3+D/2,floor+H-1.94,91,D,2,cover,.085)
+    papa=sections['tray']
+    printed('Printed tray','1-bay/VU-tray',54,83,floor+8.65,nylon,True)
     papa=sections['board']
-    fit_mesh('VU-sled','VU-sled.stl',0,0,0,nylon)
     circuit()
-    if args.set=='assembly':
-        papa=sections['meter']
-        for x in [28.5,79.5]:
-            box('Movement housing',x,13,20.5,46.6,18,30.69,black,.53,1.62)
-            cyl('Movement',x,25.9,20.5,13.29,9.4,gun,.33)
-            for d in [-1,1]:cyl('Terminal',x+5*d,31.1,20.5,1.55,2.43,brass,.1,False,6)
-    papa=None
-    for key,o in sections.items():o.location=V((-54 if key!='board' else 0,0,3.45))
     for obj in sections['board'].children:
         if obj.name.startswith('Spacer'):obj.hide_render=True
-        elif 'sled' not in obj.name.lower():obj.location+=V((0,-3,3.30))
+    papa=sections['front']
+    for x in [28.5,79.5]:
+        box('Movement housing',x,13,axis,46.6,18,30.69,black,.53,1.62)
+        cyl('Movement',x,25.9,axis,13.29,9.4,gun,.33)
+        for d in [-1,1]:cyl('Terminal',x+5*d,31.1,axis,1.55,2.43,brass,.1,False,6)
+    papa=None
+
 def animate_meter(t,ease):
-    if args.set=='assembly':
-        u=ease(29.23,34.74)
-        slide=.119*(1-u)
-        sections['lid'].location.y=slide
-        sections['rear'].location.y=slide+.052*(1-ease(32.25,34.7))
-        sections['fasteners'].location.y=slide
-        for obj in sections['fasteners'].children:obj.hide_render=True
-        position(cam,(303-109*u,-236-51*u,252-147*u),(0,111-59*u,12+6*u),(0,95-66*u,24),35+22*u,18)
-        for c,obj in needles:obj.rotation_euler.y=-.876
-    elif args.set=='board':
-        u=ease(22,30)
-        position(cam,(-42+65*u,-42+24*u,141),(0,75,11),(0,70,13),64,7.2)
+    # Motion along the guide axis. Board rests on 4 mm bosses over 1.6 mm rails.
+    a=ease(29.15,31.55)
+    slide=111*(1-a)
+    coverSlide=141*(1-ease(31.37,33.8))
+    backSlide=169*(1-ease(32.64,34.79))
+    frontSlide=-29*(1-ease(29.6,31.7))
+    z=3.45-floor
+    for key,o in sections.items():
+        if key=='board':
+            o.location=V((0,3.5+uc['tray']['boardRear']-143+slide,z+floor+8.65+5.6-7.6))
+        else:
+            delta={'bottom':0,'front':frontSlide,'roof':coverSlide,'tray':slide,'rear':backSlide}[key]
+            o.location=V((-54,delta,z))
+    v=ease(29.35,34.8)
+    position(cam,(345-171*v,-193-99*v,399-274*v),(0,111-71*v,15+3*v),(0,123-111*v,23),43+13*v,21)
+    for ch,o in needles:o.rotation_euler.y=-.876
 def bookcase():
     # Clothbound books, paper, shelves and open back allow a free-standing amplifier.
     global papa
@@ -660,7 +705,201 @@ def tinystudio():
         unit('Amp',-48,3.45)
         speaker(-157,.02)
 
+dock=json.loads((standard.parent/'dock.json').read_text(encoding='utf-8'))
+ports={}
+def rear_unit(name,X,Z):
+    global papa
+    papa=link('Rear | '+name,None,(X,0,Z))
+    w=218 if name in ('Player','Power','Amp') else 108
+    if name=='Player':
+        rails(108)
+        rails(108,pitch)
+    else:rails(w)
+    model=name if name in dock['panels'] else 'Meter'
+    plate=printed(name+' | rear','../dock/'+model+'-rear',w/2,3,axis,collar)
+    flip=(w==108 and X>0)
+    if flip:plate.rotation_euler.y=pi
+    for cx in dock['panels'][model]:
+        socket(108-cx if flip else cx,axis)
+    for dx in ([w/2-26,w/2+26] if w>108 else [25 if flip else 83]):
+        for shift in (-8.5,8.5):
+            cyl('Captive bush',dx,.28,axis+shift,1.3,.6,gun,.08)
+            cyl('Thread insert',dx,-.02,axis+shift,.91,.16,shadow,.035)
+    if name in ('Scope','VU','Spectrum'):
+        label(name.upper(),70 if flip else 38,-.024,axis,3.31,space=1.24)
+    elif name=='Player':
+        label('PLAYER',38,-.03,axis,3.31,space=1.24)
+        label('UNDA22',180,-.03,axis,3.01,space=1.32)
+    elif name=='Core':label('CORE',55,-.024,axis,3.31,space=1.24)
+    elif name=='Power':label('POWER',58,-.024,axis,3.31,space=1.24)
+    pads(w)
+    group='paired' if name=='Player' else '2-bay' if w>108 else '1-bay'
+    far=printed(name+' | front',group+'/'+name+'-front',w/2,3+D,axis,collar)
+    far.rotation_euler.z=pi
+    d=E['screwOffset']
+    for x in ([d,w-d]+([108-d,pitch+d] if name=='Player' else [])):
+        for z in (floor+d,floor+H-d):
+            screw(x,-2.26,z,2.72)
+    for i,(kind,x,key) in enumerate(dock['external'].get(name,[])):
+        ports[name+'.'+str(i)]=(x+X,Z+axis,kind)
+        z=axis
+        label(key,x,-.02,z+11.8,2.9,space=1.025)
+        if kind=='usb':
+            panel('USB C',rr(x,z,10,4.48,2.0),-.33,3.3,nickel,[rr(x,z,9.1,3.72,1.78)],.067)
+            box('USB C black',x,2.6,z,9.16,1.9,3.8,shadow,.04,1.8)
+            box('USB C tongue',x,.7,z,6.6,1.52,.61,nylon,.065,.22)
+            for k in range(12):box('Contact',x-2.75+k*.5,-.061,z,.19,.06,.3,brass,.02)
+        elif kind in ('pos','neg'):
+            sign=red if kind=='pos' else black
+            cyl('Shoulder washer',x,-1.2,z,6.24,2.5,sign,.21)
+            revol('Post',x,z,[(-1.6,4.3),(-5,4.3),(-5.6,3.75),(-6.2,3.75),(-7,4.4),(-8.2,4.4)],brass)
+            revol('Speaker terminal',x,z,[(-7.9,4.4),(-8.45,5.45),(-15.2,5.45),(-16.3,4.4),(-16.3,3.52)],sign,96,False,.27)
+            revol('4 mm socket',x,z,[(-13.5,3.73),(-16.52,3.64),(-16.7,3.2),(-16.7,2.27),(-16.52,2.01),(-7,2.01)],brass)
+            cyl('Socket interior',x,-9,z,2.04,2.5,shadow,.1)
+        else:
+            bw,bh=13.4,12
+            panel('Polarized socket',rr(x,z,bw+1.52,bh+1.34,1.11),-1.12,2.7,black,[rr(x,z,bw-1.35,bh-1.5,.7)],.136)
+            box('Insert',x,1.54,z,bw,.91,bh,shadow,.11,.83)
+            ncol,nrow=2,2
+            for col in range(ncol):
+                for row in range(nrow):
+                    px=x+(col-(ncol-1)/2)*(2.64 if ncol==4 else 4.68)
+                    pz=z+(row-(nrow-1)/2)*(2.64 if ncol==4 else 4.4)
+                    sz=2.22 if kind=='link' else 4.13
+                    box('Cavity',px,.12,pz,sz,1.9,sz,nylon,.18,.37)
+                    box('Window',px,-.87,pz,sz*.77,.25,sz*.77,shadow,.07,.25)
+                    box('Crimp',px,-1,pz,sz*.26,.32,sz*.26,nickel,.069)
+            box('Latch',x,-.9,z+bh*.5,4.45,1.1,1.2,nylon,.106)
+    papa=None
+
+red=matte('Speaker identification',(.315,.024,.014),.08,.38)
+cord=powder('Cord',(.016,.019,.022),.56)
+spine=powder('Dock | basalt',(.043,.048,.053),.5)
+ash=matte('Warm gray legends',(.525,.516,.482),0,.51)
+tape=powder('Braid',(.115,.117,.12),.53)
+keyline=matte('Signal shield',(.24,.255,.24),.36,.535)
+ribbon=powder('Harness retainer',(.082,.078,.075),.49)
+
+def speaker_lead(side):
+    a,b=(0,1) if side<0 else (2,3)
+    left,z,_=ports['Amp.'+str(a)]
+    right=ports['Amp.'+str(b)][0]
+    mid=(left+right)/2
+    for xx in (left,right):
+        cyl('Twin insulated post',xx,-18.5,z,2,6.9,brass,.046)
+        cyl('Dual plug shoulder',xx,-21.2,z,4.13,4.7,cord,.35)
+    box('Dual banana plug',mid,-27.5,z,29.1,12,12.6,cord,.36,4.3)
+    for e in (-1,1):
+        cyl('Plug end',mid+e*9.5,-33.55,z,2.32,.15,red if e==side else gun,.07)
+    label('L' if side<0 else 'R',mid,-33.59,z,2.95,ash)
+    cyl('Outlet',mid,-27.5,z-8.6,3.66,6.92,black,.52,True)
+    for j in range(3):cyl('Relief',mid,-27.5,z-13-1.66*j,3.34-j*.16,.9,cord,.14,True)
+    tube('Speaker '+str(side),[(mid,-27.5,z-11),(mid,-27.5,36),(mid+4*side,-28,16),
+            (mid+23*side,-30,4.4),(mid+80*side,-38,2.68),
+            (mid+168*side,-61,2.68),(mid+270*side,-116,3.22),(mid+569*side,-178,3.3)],5.2,cord)
+def dc_lead():
+    x,z,_=ports['Power.0']
+    box('Keyed DC input',x,-9,z,13.6,17.9,12.2,cord,.22,1.8)
+    box('Latch',x,-8,z+5.7,5.2,10.5,2.3,nylon,.32)
+    cyl('Strain relief',x,-19,z,4.56,8,cord,.6)
+    tube('Supply',[(x,-21,z),(x,-29,z),(x-1,-46,18),(x-9,-67,6),(x-21,-102,2.98),
+                   (x-46,-225,2.98),(x-54,-332,3.1)],5.78,cord)
+
+def socket(x,z):
+    panel('Shrouded dock port',rr(x,z,11.18,21.95,1.01),-.32,3.1,nylon,
+          [rr(x,z,8.72,19.22,.94)],.064)
+    box('Socket',x,.64,z,8.66,1.13,19.14,black,.11,.75)
+    for i in range(8):
+        for side in (-1,1):
+            box('Contact recess',x+side*1.01,.08,z+(i-3.5)*2,1.44,.58,1.44,shadow,.03,.08)
+            box('Contact',x+side*1.01,-.214,z+(i-3.5)*2,.69,.025,.6,brass,.008)
+    box('Index',x+3.77,-.15,z+6.83,1.96,1.42,3.12,nylon,.08)
+
+def row_carrier(row,z):
+    global papa
+    papa=link('Carrier '+str(row),None,(0,0,z))
+    p=printed('Printed carrier','../dock/carrier',0,-6.6,0,nylon)
+    p.rotation_euler.x=-pi/2
+    for x in (-26,26):
+        for zz in (-8.5,8.5):screw(x,-7.2,zz,2.2)
+    for x in (-17,17):
+        if row==1 and x<0:continue
+        box('Floating receptacle',x,-4.8,0,10.71,11.8,21.3,black,.33,.84)
+        box('Plug lock',x,-11.37,0,11.64,3.88,22.22,nylon,.49,1.45)
+        box('Catch',x,-13.6,0,5.3,2.96,7,gun,.21,.49)
+        for i in (-1,1):
+            box('Grip',x,-13.55,i*7.24,7.8,.7,.98,tape,.14,.28)
+        # Captured pigtails between the plug and the two isolated routing lanes.
+        direction=-1 if x>0 else 1
+        for i in (-1,1):
+            tube('Harness',[(x+direction*3,-10,i*4),(x+direction*6.2,-10,i*4),
+                  (x+direction*8.4,-10,i*7),(x+direction*9.8,-10,i*13)],
+                  2.14,keyline if i<0 else cord)
+    papa=None
+
+def bridge(rows,style):
+    global papa
+    base=3.45+H/2
+    total=(rows-1)*dock['deskStep']
+    center=base+total/2
+    capHeight=dock['height']+total
+    if style=='sockets':return
+    for row in range(rows):row_carrier(row,base+dock['deskStep']*row)
+    for s in (-1,1):
+        for j in range(3):
+            x=s*(3+j*2.19)
+            tube('Signal and power looms',[(x,-10.5,base-11),(x,-10.5,base+total+11)],2.04,
+                 cord if s==-1 else keyline,True)
+        box('End retainer',0,-9.5,center+s*(capHeight/2-4.35),12.5,5.1,5.56,black,.46,1.2)
+    for i in range(rows):
+        for h in (-1,1):
+            box('Retaining clip',0,-11.9,base+i*dock['deskStep']+h*10.48,17,2.9,3.76,ribbon,.52,1)
+    if style=='inside':return
+    papa=link('Dock lid',None,(0,-22.1,center))
+    sections['dock']=papa
+    shell=printed('Spine | printed skin','../dock/desk-'+str(rows),0,0,0,spine)
+    shell.rotation_euler.x=-pi/2
+    for sign in (-1,1):
+        screw(0,.47,sign*(capHeight/2-4.35),2.41)
+    # Official Unda22 horizon mark, printed on the central cover.
+    def etch(coords):
+        tube('Unda22 horizon',[(x*.036,-.09,capHeight/2-25.6-z*.036) for x,z in coords],.795,ash,True)
+    etch([(-126*cos(a),126-126*sin(a)-126) for a in np.linspace(0,pi,56)])
+    for pts in [[(-147,35),(-63,35),(-42,-21),(28,0),(70,14),(84,35),(147,35)],
+                [(-91,84),(-35,84),(-21,42),(84,77)]]:
+        path=[]
+        for k in range(0,len(pts)-1,3):
+            aa,bb,cc,dd=np.array(pts[k:k+4])
+            path.extend((1-q)**3*aa+3*(1-q)**2*q*bb+3*(1-q)*q*q*cc+q**3*dd for q in np.linspace(0,1,22))
+        etch(path)
+    etch([(-35,126),(35,112)])
+    label('Unda22',0,-.03,capHeight/2-35,4.2,ash,space=1.01)
+    papa=None
+
+def rear_scene():
+    if args.shot=='adapter':
+        rear_unit('VU',-54,3.45-floor)
+        z=3.45+H/2
+        adapter=printed('Standalone adapter','../dock/meter-adapter',38,-19.6,z,spine)
+        adapter.rotation_euler.x=-pi/2
+        for dz,r,inner,key in ((7.7,5.51,2.8,'DC'),(-7.7,4.26,1.8,'IN')):
+            panel('Nut',[(r*cos(pi*k/3+.12),r*sin(pi*k/3+.12)) for k in range(6)],-21.16,1.61,
+                  nickel if dz<0 else gun,[circle(0,0,inner+.3,36)],.089,(38,0,z+dz))
+            revol('Bushing',38,z+dz,[(-19.6,r*.77),(-21.62,r*.77),(-21.75,inner+.36),(-21.55,inner),(-19.4,inner)],chromed if dz<0 else gun)
+            cyl('Recess',38,-19.64,z+dz,inner,.1,shadow,0)
+            if dz>0:cyl('Positive',38,-20.6,z+dz,1,1.92,nickel,.07)
+            label(key,28.4,-19.64,z+dz,2.26,ivory)
+        return
+    for name,x,row in dock['stack']:
+        rear_unit(name,x-109,3.45-floor+row*dock['deskStep'])
+    bridge(5,args.shot)
+    if args.shot in ('wired','full','live','terminals'):
+        speaker_lead(-1)
+        speaker_lead(1)
+        dc_lead()
+
 def scene_arrangement():
+    if args.set=='rear':return rear_scene()
     if args.set in ('dorm','engineer','listening'):workplace()
     elif args.set=='assembly':make_meter()
     elif args.set in ('coreboard','board','powerboard'):boardview()
@@ -718,14 +957,28 @@ def position(cam,loc,look,focus,focal,stop):
     cam.data.dof.use_dof=True;cam.data.dof.focus_distance=(cam.location-V(focus)).dot(cam.rotation_euler.to_matrix()@Vector((0,0,1)))
     cam.data.dof.aperture_fstop=stop
 def camera(i):
-    look=(0,10,67)
+    look=(0,10,72)
     t=(i-args.offset)/30
     def ease(a,b):
         u=min(max((t-a)/(b-a),0),1)
         return u*u*u*(10+u*(6*u-15))
-    if args.set=='assembly':animate_meter(t,ease)
-    elif args.shot=='profile':position(cam,(270,-237,194),(0,50,20),(0,43,24),63,16)
-    elif args.shot=='stack':position(cam,(365,-443,275),(0,42,68),(31,34,93),50.5,17)
+    if args.set=='rear':
+        if args.shot=='adapter':position(cam,(78,-236,89),(0,5,24),(0,-6,23),55,14)
+        elif args.shot in ('wired','inside','full'):
+            position(cam,(-167,-782,226),(0,-6,117),(0,-17,112),58,20)
+        elif args.shot=='exploded':
+            sections['dock'].location.y=-.143
+            position(cam,(-498,-712,229),(0,-37,121),(0,-51,123),53,26)
+        elif args.shot=='live':
+            u=ease(91.5,101.5)
+            position(cam,(-568+458*u,-828,209-68*u),(-116,0,119),(0,-12,112),55,24)
+            sections['dock'].location.y=-.0221-.145*(1-ease(94.65,98.6))
+        elif args.shot=='patch':position(cam,(-83,-308,157),(-38,1,120),(-38,1,119),66,16)
+        elif args.shot=='terminals':position(cam,(95,-444,128),(0,-2,50),(0,1,62),66,20)
+        else:position(cam,(0,-807,119),(0,0,119),(0,0,119),63,19)
+    elif args.set=='assembly':animate_meter(t,ease)
+    elif args.shot=='profile':position(cam,(270,-237,194),(0,69,20),(0,43,24),63,18)
+    elif args.shot=='stack':position(cam,(365,-443,275),(0,48,72),(31,34,93),50.5,17)
     elif args.set in ('coreboard','board','powerboard'):
         u=ease(17,29)
         if args.set=='coreboard':position(cam,(-21+79*u,-24,199),(0,100,9),(0,101,18),60,8.2)
@@ -778,7 +1031,7 @@ def camera(i):
         obj=bpy.data.objects['Printed K01'];obj.rotation_euler.y=.15+.59*delta
         readout[0].data.body='−%02d dB'%(24-round(6*delta))
     elif args.set=='core':position(cam,(117,-260,89),(2,-1,21),(24,-6,23),73,7.5)
-    elif args.set=='front':position(cam,(0,-650,67),(0,0,67),(0,0,67),90,14)
+    elif args.set=='front':position(cam,(0,-740,71),(0,0,71),(0,0,71),90,14)
     elif args.set=='rack':
         u=ease(105,112)
         position(cam,(115-109*u,-931-49*u,264-110*u),(0,9,56),(0,16,88),56,12)
@@ -788,7 +1041,7 @@ def update(i):
     for ch,o in needles:o.rotation_euler.y=1.28*(clock[i][int(ch=='R')]-.71)
     camera(i)
 def render(i):
-    update(i);S.render.filepath=str((out/(f'{args.set}-{i:04d}'+('.jpg' if args.folder in ('film','revfilm') and args.shot!='vu' else '.png'))).resolve())
+    update(i);S.render.filepath=str((out/(f'{args.set}-{i:04d}'+('.jpg' if Path(args.folder).name in ('film','revfilm','moving') and args.shot!='vu' else '.png'))).resolve())
     start=time.perf_counter()
     bpy.ops.render.render(write_still=True)
     print('t',i,round(time.perf_counter()-start,2),'total',round(time.time()-t0,1),flush=True)

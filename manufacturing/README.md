@@ -2,6 +2,8 @@
 
 **Current recommendation** — [U-Case 1 sample and printed inserts](u-case/README.md). The [supplier comparison](u-case/sourcing.md) covers stock enclosures, US options, alternative rail systems and fabrication services. Start there. Keep its 160 mm guide set separate from the tubing experiments below.
 
+The [rear dock kit](dock/README.md) replaces the rear blanks for the illustrated two-column stack. Check the single-row fit before printing a full cover. The rack cover has different spacing.
+
 ## Earlier Series A sample purchasing and inspection
 
 Start with one unpowered Core. The [cut list](cut-list.csv) is a set of alternatives for quoting. The stock profiles have separate part files. Do not order every line for one build.

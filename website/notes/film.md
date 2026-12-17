@@ -1,30 +1,31 @@
-# Unda22 · Hi-fi you can build over time
+# Unda22 · Hi-fi, one piece at a time
 
-This film records the earlier metal-front study. The [current manufacturing kit](../downloads/Unda22-stock-case.zip) uses printed ends and controls.
+A kick drum moves two needles. Follow the same track from headphones in a dorm room to a pair of speakers in a listening room. Along the way, see how the boards slide into the rails and what happens behind the stack.
 
-A pair of headphones in a shared room. Two needles on a workbench. The same listening system in a room of its own.
-
-Watch two minutes of “Blue Hour” across a proposed family of modular hi-fi equipment. The [open-source Unda22 engine](https://git.kof22.com/KofTwentyTwo/Unda22) generated the entire performance. The music, needle positions, 24 spectral bands, eclipse and stereo traces share the same clock.
-
-## Where the project stands
-
-The Windows player exists today. Our goal is to publish the designs and firmware and offer finished equipment alongside the build files. The hardware in the film is a design study. No orders are open. The dedicated Player would run locally on a Linux single-board computer.
-
-Core's analog headphone driver, the stereo VU driver and the Power board are initial KiCad designs. The board views use their exported routing, silkscreen, pads and component placements. Library packages and simple envelopes stand in for some part bodies. The renders omit some fasteners, production harnesses and rear connectors. The controls, panel fit and shared 12 V power budget require bench testing. The shots illustrate how the proposed products would work together. The audio is a digital render of the music engine.
+The [Unda22 music engine](https://git.kof22.com/KofTwentyTwo/Unda22) composed the entire performance. The VU needles, 24 bands of Spectrum, eclipse and Scope traces follow the same clock.
 
 ## Chapters
 
 | Time | Scene |
 | --- | --- |
-| 0:00 | A kick moves the stereo needles |
-| 0:08 | Headphones in a dorm room |
-| 0:18 | Buying a module or building one |
-| 0:29 | The printed carrier and aluminum sleeve |
-| 0:35 | VU, Spectrum and Scope on a workbench |
-| 1:01 | Blue Hour and the proposed Linux Player |
-| 1:16 | Bookshelf setup and shared metal controls |
-| 1:26 | Optional DC distribution and separate audio paths |
-| 1:41 | Passive Monitor speakers, rack and listening room |
+| 0:00 | The first beat on VU |
+| 0:08 | A laptop, Core and headphones |
+| 0:18 | The boards inside Core and VU |
+| 0:29 | Fitting the printed tray between the rails |
+| 0:35 | Reading VU, Spectrum and Scope |
+| 0:55 | Three meters on the workbench |
+| 1:01 | Blue Hour on the open-source engine |
+| 1:10 | Player takes over from the computer |
+| 1:16 | Bookshelf listening and shared controls |
+| 1:26 | Power and its six feeds |
+| 1:32 | Behind the dock cover |
+| 1:41 | Amp and the Monitor pair |
+| 1:46 | The rack |
+| 1:51 | The listening room |
+
+## Production notes
+
+The [case files](../downloads/Unda22-stock-case.zip) and [dock parts](../downloads/Unda22-dock.zip) are for unpowered fit checks. The footage uses the printed part models, extruded side rails and sheet covers. Board views come from the Core headphone stage, stereo VU driver and low-voltage distribution layouts in KiCad. Some part bodies use simplified shapes. Connector locations, retention, routing, amplifier loads and the power budget still need physical and electrical verification. The score is a direct digital recording of the engine.
 
 ## Credits
 
