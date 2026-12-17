@@ -1,0 +1,200 @@
+{
+  "title": "Unda22 · Hi-fi you can build over time",
+  "source": "clean.mkv",
+  "poster": 5.7,
+  "master": true,
+  "music": "Blue Hour · steady kick",
+  "cues": [
+    {
+      "start": 0,
+      "end": 3.5,
+      "style": "line",
+      "text": "Hear that kick? Watch the needles.",
+      "caption": "The VU needles follow the kick."
+    },
+    {
+      "start": 3.5,
+      "end": 8,
+      "style": "open",
+      "text": "Hi-fi you can build over time.",
+      "caption": "Unda22 · A modular hi-fi concept"
+    },
+    {
+      "start": 8,
+      "end": 11,
+      "style": "line",
+      "text": "When the room is shared, start with headphones.",
+      "caption": "A dorm desk and a pair of headphones."
+    },
+    {
+      "start": 11,
+      "end": 13.5,
+      "style": "detail",
+      "text": "USB in. Headphones out.",
+      "caption": "Core · USB input and ¼-inch jack"
+    },
+    {
+      "start": 13.5,
+      "end": 18,
+      "style": "line",
+      "text": "A knurled aluminum dial sets the volume.",
+      "caption": "Core · USB headphone interface concept"
+    },
+    {
+      "start": 18,
+      "end": 22,
+      "style": "line",
+      "text": "You could order a finished module.",
+      "caption": "Core · Headphone driver prototype"
+    },
+    {
+      "start": 22,
+      "end": 26,
+      "style": "line",
+      "text": "Or build it yourself from open-source designs.",
+      "caption": "Plans include open-source hardware files."
+    },
+    {
+      "start": 26,
+      "end": 29,
+      "style": "line",
+      "text": "Order the board. Solder the parts.",
+      "caption": "Planned open hardware · DIY assembly"
+    },
+    {
+      "start": 29,
+      "end": 35,
+      "style": "line",
+      "text": "Print the sled. Slide it into an aluminum extrusion.",
+      "caption": "A printed sled fits the aluminum sleeve."
+    },
+    {
+      "start": 35,
+      "end": 40.5,
+      "style": "line",
+      "text": "VU follows the source at any listening volume.",
+      "caption": "VU follows a separate fixed-level feed."
+    },
+    {
+      "start": 40.5,
+      "end": 45,
+      "style": "line",
+      "text": "The plan includes open-source meter firmware.",
+      "caption": "Open-source meter firmware is planned."
+    },
+    {
+      "start": 45,
+      "end": 50,
+      "style": "line",
+      "text": "Spectrum splits the music into 24 bands.",
+      "caption": "Spectrum · Bass on the left, highs on the right"
+    },
+    {
+      "start": 50,
+      "end": 55,
+      "style": "line",
+      "text": "Scope pairs two waveforms with a stereo vectorscope.",
+      "caption": "Scope · Waveforms and stereo vectorscope"
+    },
+    {
+      "start": 55,
+      "end": 61,
+      "style": "line",
+      "text": "Choose one view or feed all three from Core.",
+      "caption": "All three meters follow the same music."
+    },
+    {
+      "start": 61,
+      "end": 66.5,
+      "style": "pair",
+      "text": "You’re hearing “Blue Hour.”",
+      "detail": "Unda22’s open-source engine composes it as it plays.",
+      "caption": "Blue Hour · Open-source music engine"
+    },
+    {
+      "start": 66.5,
+      "end": 70,
+      "style": "line",
+      "text": "What if you could close the laptop?",
+      "caption": "Keep listening with the laptop closed."
+    },
+    {
+      "start": 70,
+      "end": 76,
+      "style": "line",
+      "text": "Player would run Unda22 on its own Linux board.",
+      "caption": "Player · Standalone Linux concept"
+    },
+    {
+      "start": 76,
+      "end": 81,
+      "style": "line",
+      "text": "Add Amp for the bookshelf speakers you already own.",
+      "caption": "Amp · Stereo power amplifier concept"
+    },
+    {
+      "start": 81,
+      "end": 86,
+      "style": "line",
+      "text": "One set of metal controls. A 5 mm border.",
+      "caption": "Both dials and all the bezels align."
+    },
+    {
+      "start": 86,
+      "end": 89.5,
+      "style": "line",
+      "text": "Each module could start with its own adapter.",
+      "caption": "Power · 12 V distribution prototype"
+    },
+    {
+      "start": 89.5,
+      "end": 92,
+      "style": "line",
+      "text": "Power could replace the adapters.",
+      "caption": "One adapter feeds Power."
+    },
+    {
+      "start": 92,
+      "end": 96.5,
+      "style": "routing",
+      "text": "One DC cable per module. A separate branch for Amp.",
+      "caption": "Power · One lead per module"
+    },
+    {
+      "start": 96.5,
+      "end": 101,
+      "style": "routing",
+      "text": "Audio runs separately, with a fixed feed for meters.",
+      "caption": "Core sends a fixed feed to the meters."
+    },
+    {
+      "start": 101,
+      "end": 106,
+      "style": "line",
+      "text": "Amp drives a pair of passive Monitor speakers.",
+      "caption": "Monitor · Two passive speakers"
+    },
+    {
+      "start": 106,
+      "end": 111,
+      "style": "line",
+      "text": "Those same modules could fit a 19-inch rack.",
+      "caption": "Proposed 19-inch rack carrier"
+    },
+    {
+      "start": 111,
+      "end": 115,
+      "style": "line",
+      "text": "And keep the Core you started with.",
+      "caption": "Core stays at the center of the system."
+    },
+    {
+      "start": 115,
+      "end": 120,
+      "style": "end",
+      "text": "Explore the open-source music engine.",
+      "detail": "git.kof22.com/KofTwentyTwo/Unda22",
+      "caption": "Unda22 · Explore the open-source engine."
+    }
+  ]
+}
