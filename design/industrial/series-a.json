@@ -1,0 +1,117 @@
+{
+  "revision": "A",
+  "units": "mm",
+  "panel": {
+    "width": 108,
+    "height": 41,
+    "depth": 150,
+    "thickness": 4,
+    "pitch": 110,
+    "rise": 44.45,
+    "corner": 1.42,
+    "axis": 20.5,
+    "controlX": [
+      13,
+      32,
+      54.5,
+      87
+    ],
+    "labelFromBottom": 9.4,
+    "finish": "satin-aluminium-horizontal"
+  },
+  "glass": {
+    "reveal": 5,
+    "bridge": 4,
+    "lip": 1,
+    "radius": 1.2,
+    "width": 98,
+    "height": 31
+  },
+  "dial": {
+    "id": "K01",
+    "gripDiameter": 24.62,
+    "depth": 13.02,
+    "knurlCount": 118,
+    "knurlDepth": 0.35,
+    "faceDiameter": 22.96,
+    "markFrom": 5.7,
+    "markTo": 10.8,
+    "indexWidth": 0.51,
+    "marks": 25,
+    "startDegrees": -135,
+    "stepDegrees": 11.25,
+    "finish": "black-anodized-radial"
+  },
+  "button": {
+    "id": "B01",
+    "diameter": 10.56,
+    "depth": 2.235,
+    "faceInset": 0.32,
+    "pocketDiameter": 10.96,
+    "finish": "black-anodized",
+    "legends": [
+      "PLAY",
+      "STAY",
+      "MOVE",
+      "MUTE",
+      "POWER"
+    ]
+  },
+  "phones": {
+    "id": "J01",
+    "mpn": "REAN NYS230",
+    "sleeveID": 6.4,
+    "bore": 10.1,
+    "reliefDiameter": 20.7,
+    "localThickness": 2.5,
+    "nutAF": 12.7,
+    "washerDiameter": 15.5
+  },
+  "controls": {
+    "core": [
+      "J01",
+      "B01 MUTE",
+      "readout",
+      "K01"
+    ],
+    "player": [
+      "B01 PLAY",
+      "B01 STAY",
+      "B01 MOVE",
+      "K01"
+    ],
+    "power": [
+      "B01 POWER",
+      null,
+      null,
+      null
+    ]
+  },
+  "touch": {
+    "panelAlloy": "6061-T6",
+    "panelGrain": "horizontal",
+    "controlAlloy": "6061-T6",
+    "surface": "satin anodized",
+    "blackFinish": "satin black",
+    "dialRunningTorque_mNm": [
+      12,
+      18
+    ],
+    "maxBreakaway_mNm": 22,
+    "maxRadialRunout_mm": 0.1,
+    "buttonForce_N": [
+      1.6,
+      2.4
+    ],
+    "buttonTravel_mm": [
+      0.6,
+      0.9
+    ],
+    "minReleaseForce_N": 0.45,
+    "edgeBreak_mm": [
+      0.15,
+      0.25
+    ],
+    "testCycles": 10000
+  }
+}
