@@ -39,6 +39,11 @@ if __name__=='__main__':
     check(reg)
     js=(ROOT/'website/series-a.js').read_text(encoding='utf8').strip().removesuffix(';')
     if json.loads(js.split('=',1)[1])!=reg:raise ValueError('Website design register differs')
+    stock=json.loads((ROOT/'design/industrial/u-case-1.json').read_text())
+    ui=(ROOT/'website/u-case.js').read_text(encoding='utf8').strip().removesuffix(';')
+    if json.loads(ui.split('=',1)[1])!=stock:raise ValueError('Website rail drawing differs')
+    if stock['width']!=reg['panel']['width'] or stock['pitch']!=reg['panel']['pitch']:
+        raise ValueError('Stock rail pitch no longer matches control positions')
     for key,field,bad in [('button','diameter',8),('glass','reveal',6),('dial','indexWidth',0),('controls','power',['B02 POWER']),('panel','axis',21)]:
         modified=json.loads(src.read_text())
         modified[key][field]=bad

@@ -1,64 +1,29 @@
 (() => {
   const photos=[
   [
-    "desk",
-    "Listening desk",
-    "Player, VU, Scope, Spectrum and Core share two columns. The control centers line up across the stack."
+    "fit-core",
+    "Core kit",
+    "The front and rear attach to the stock side rails. Try the thin strip in the guides before printing the 159 mm tray."
   ],
   [
-    "dorm",
-    "Dorm room",
-    "Start with Core, a computer and the headphones you already own."
+    "fit-paired",
+    "Paired Player",
+    "One face spans two 108 mm kits with a 2 mm gap. The inner walls stay in place, so any connection between the two runs behind them."
   ],
   [
-    "jack",
-    "Headphone jack",
-    "The quarter-inch socket takes a nickel-plated washer and hex nut. A relief behind the faceplate makes room for its threaded sleeve."
+    "fit-controls",
+    "Controls",
+    "Every module uses the same button and dial. Check the shaft and button clearances on the small strip first."
   ],
   [
-    "core",
-    "Core driver",
-    "The first board carries the headphone driver, fixed meter feed and mute relay. The USB converter and volume control are separate."
+    "fit-power",
+    "Power tray",
+    "The 152 mm board needs a continuous cavity. A 218 mm body uses standard rails with narrower top and bottom sheets."
   ],
   [
-    "vu",
-    "VU driver",
-    "Two analog channels, two calibration trims and two moving coils. The board layout is ready for a bench prototype."
-  ],
-  [
-    "carrier",
-    "Assembly",
-    "A printed sled carries the board into a cut aluminum sleeve. The front controls sit in their own chamber."
-  ],
-  [
-    "bench",
-    "Engineering desk",
-    "A compact two-by-two setup for comparing levels, frequencies, waveforms and stereo position."
-  ],
-  [
-    "shelf",
-    "Bookshelf",
-    "Player and Amp would drive a pair of passive speakers without keeping a laptop open. Cooling still needs validation."
-  ],
-  [
-    "power",
-    "DC distribution",
-    "One low-voltage input, five module feeds and a separate amplifier branch. This design needs an external supply."
-  ],
-  [
-    "rack",
-    "19-inch rack",
-    "Four bays per row. A vented blank preserves space over Amp. Carrier mounting and clearance still need a physical test."
-  ],
-  [
-    "room",
-    "Listening room",
-    "The five-row stack sits between the proposed passive Monitor speakers. The headphone dial stays where you expect it."
-  ],
-  [
-    "elevation",
-    "Front elevation",
-    "One dial design. One button design. The main display surrounds start 5 mm in from the edges."
+    "fit-fronts",
+    "All fronts",
+    "The 98 mm screen openings line up with the two VU openings and their 4 mm bridge. These are untested models rendered directly from the print files."
   ]
 ];
   const holder=document.querySelector('#photo-nav');

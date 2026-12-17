@@ -14,7 +14,7 @@
     cover.setAttribute('aria-label',straight?'Front elevation. The Player screen, VU pair and Spectrum span the same 98 mm. The level knobs align at 197 mm from the left.':obliqueLabel);
     $('#alignment-note').hidden=!straight;
   };
-  $('#fitdiagram').innerHTML='<svg aria-hidden="true" viewBox="-4 -1 252 140" fill="none" stroke="currentColor" stroke-width=".6"><rect x="0" y="19" width="218" height="41" rx="1"/><rect x="0" y="63.45" width="108" height="41" rx="1"/><rect x="110" y="63.45" width="108" height="41" rx="1"/><path stroke-width=".38" d="M0 1v16M218 1v16M0 8h94m30 0h94M-2 10l4-4m214 4 4-4M0 107v17m108-17v17m2-17v17m108-17v17M0 117h40m28 0h40m2 0h40m28 0h40M-2 119l4-4m104 4 4-4m-2 4 4-4m104 4 4-4M221 19h17m-17 41h17m-6-41v12m0 16v13m-2-39 4-4m-4 45 4-4"/><g font-family="Scale,monospace" font-size="7.1" text-anchor="middle" fill="currentColor" stroke="none"><text x="109" y="10.6">218</text><text x="54" y="119.5">108</text><text x="164" y="119.5">108</text><text x="232" y="42">41</text><text x="109" y="42">Player</text><text x="54" y="86">VU</text><text x="164" y="86">Core</text></g></svg>';
+  $('#fitdiagram').innerHTML='<svg aria-hidden="true" viewBox="-4 -1 252 140" fill="none" stroke="currentColor" stroke-width=".6"><rect x="0" y="19" width="218" height="44.2" rx="1"/><rect x="0" y="63.45" width="108" height="44.2" rx="1"/><rect x="110" y="63.45" width="108" height="44.2" rx="1"/><path stroke-width=".38" d="M0 1v16M218 1v16M0 8h94m30 0h94M-2 10l4-4m214 4 4-4M0 107v17m108-17v17m2-17v17m108-17v17M0 117h40m28 0h40m2 0h40m28 0h40M-2 119l4-4m104 4 4-4m-2 4 4-4m104 4 4-4M221 19h17m-17 44.2h17m-6-44.2v12m0 20v12.2m-2-42.2 4-4m-4 48.2 4-4"/><g font-family="Scale,monospace" font-size="7.1" text-anchor="middle" fill="currentColor" stroke="none"><text x="109" y="10.6">218</text><text x="54" y="119.5">108</text><text x="164" y="119.5">108</text><text x="232" y="43.3">44.2</text><text x="109" y="42">Player</text><text x="54" y="86">VU</text><text x="164" y="86">Core</text></g></svg>';
   // RMS envelope from the first three seconds of the Blue Hour study.
   const envelope=[2,2,2,3,4,3,4,5,5,5,6,7,7,8,6,19,16,15,12,9,10,10,9,9,10,9,9,9,9,7,18,13,15,11,11,11,8,7,8,9,8,8,7,8,6,20,18,11,13,12,9,9,9,10,9,9,10,9,9,7,20,18,14,14,10,10,9,9,9,9,9,10,8,9,6,18,14,16,11,11,12,9,9,8,9,9,8,8,7,6];
   $('.soundline').innerHTML='<svg viewBox="0 0 270 44" preserveAspectRatio="none" stroke="currentColor" stroke-width="1.9">'+envelope.map((amp,i)=>'<path d="M'+(3*i+1)+' '+(22-amp)+'v'+amp*2+'"/>').join('')+'</svg>';
@@ -90,7 +90,7 @@
     all('[data-filter]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.filter===tag));
     $('#catalog').innerHTML=products.map((p,i)=>{
       if(tag!=='all'&&!filters[tag].includes(p.id))return '';
-      return '<button class="product-card" data-open="'+p.id+'" aria-label="Explore Unda22 '+p.name+', '+p.category+'"><span class="product-id">0'+(i+1)+'</span><span class="product-visual '+['pair','one','two'][p.slots]+'">'+draw.portrait(p.id)+'</span><span class="product-desc"><span class="product-name">'+p.name+'</span><span class="product-type">'+p.category+'</span><span class="tag">'+(p.slots?(p.slots===1?'108':'218')+' × 41 × 150 mm':'Passive pair')+'</span></span>'+icon('plus')+'</button>';
+      return '<button class="product-card" data-open="'+p.id+'" aria-label="Explore Unda22 '+p.name+', '+p.category+'"><span class="product-id">0'+(i+1)+'</span><span class="product-visual '+['pair','one','two'][p.slots]+'">'+draw.portrait(p.id)+'</span><span class="product-desc"><span class="product-name">'+p.name+'</span><span class="product-type">'+p.category+'</span><span class="tag">'+(p.slots?(p.slots===1?'108':'218')+' × 44.2 × 169.6 mm':'Passive pair')+'</span></span>'+icon('plus')+'</button>';
     }).join('');
   }
   all('[data-filter]').forEach(b=>b.onclick=()=>catalog(b.dataset.filter));
@@ -156,7 +156,7 @@
     $('#save').disabled=!selected.size;
     const names=products.filter(p=>has(p.id)).map(p=>'Unda22 '+p.name+' — '+p.category);
     const layout=rows.map((row,i)=>'Row '+(i+1)+'   '+row.map(id=>find(id)?.name||'Vented blank').join('  |  '));
-    summary=['Unda22     /     Concept system',view==='desk'?'Desk stack':view==='wide'?'Wide desk':'19-inch rack',dimensions,what,'',...names,'',...layout,'',...notes,'','Provisional case depth 150 mm. Allow extra space for controls, cables, feet and airflow. Confirm actual dimensions and electrical compatibility before a build.'].join('\r\n');
+    summary=['Unda22     /     Concept system',view==='desk'?'Desk stack':view==='wide'?'Wide desk':'19-inch rack',dimensions,what,'',...names,'',...layout,'',...notes,'','Case depth 169.6 mm over printed ends. Rack fit needs testing. Allow extra space for controls, cables, feet and airflow. Confirm actual dimensions and electrical compatibility before a build.'].join('\r\n');
   }
   function choose(key){
     selected=new Set(presets[key]||[]);

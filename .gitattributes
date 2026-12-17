@@ -13,3 +13,4 @@
 *.stl binary
 *.glb binary
 *.hdr binary
+*.dxf binary

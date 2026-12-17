@@ -4,13 +4,17 @@ A modular hi-fi system for headphones, stereo speakers and people who like to se
 
 **Engineering preview.** The hardware is in design. No physical prototype, speaker load or electrical performance has been qualified. The [Unda22 Windows player and music engine](https://git.kof22.com/KofTwentyTwo/Unda22) live in the companion repository.
 
-## Start with the interfaces
+## First build
 
-- [Industrial design](design/industrial/README.md) defines the common metal controls, panel grid and acceptance targets.
-- [Series A dimensions](design/industrial/series-a.json) are the source for the front elevations and product renders.
+Start with one [U-Case 1 rail kit](manufacturing/u-case/README.md) and an unpowered Core. The [supplier comparison](manufacturing/u-case/sourcing.md) includes the exact order code, competing extrusions, sheet suppliers and sample quote requests for PCBWay and JLC3DP. Print the ends, tray, button and dial. Use the [three test pieces](website/downloads/Unda22-print-samples.zip) before committing to a full run.
 
-Each module has its own design history. Keep the schematic, board, component list, assembly instructions and verification evidence for a revision together. Keep the electrical interface and the mechanical grid common across modules.
+- [Download the study](website/downloads/Unda22-stock-case.zip) or browse the [STEP models](mechanical/u-case/), [print files](manufacturing/u-case/) and [assembly notes](manufacturing/u-case/README.md).
+- [Industrial design](design/industrial/README.md) defines shared controls and alignment. The [stock rail dimensions](design/industrial/u-case-1.json) take precedence over earlier tubing experiments in [mechanical](mechanical/README.md).
+- [Hardware](hardware/README.md) includes the Core analog driver, VU and low-voltage Power layouts. [Firmware](firmware/README.md) and the [system planner](software/stack.py) track proposed interfaces.
+- [Review site](website/index.html) includes the current parts gallery. The [original film](media/film/README.md) and its metal fronts document an earlier concept.
 
-## Status
+Spectrum, Scope, Linux SBC Player, Amp and the passive Monitor pair remain concepts. The project aims to publish buildable open designs. Hardware licensing, physical qualification and release are pending.
 
-Core, VU and Power are the first electronic prototypes. Spectrum, Scope, Player, Amp and the passive Monitor pair remain concepts. Linux is the proposed standalone Player platform. The computer application remains a separate project.
+## Verification
+
+Run `python tools/check_design.py` and `python -m unittest discover -s software` from the repository root. For CAD, install [the pinned dependencies](mechanical/cad/requirements.txt) in a Python 3.12 virtual environment and run `python tools/check_u_case.py`. The [assembly notes](manufacturing/u-case/README.md) cover CAD regeneration. Refresh the views and slicer estimates after changing the parts, then run `python tools/package_u_case.py` to rebuild the downloads.

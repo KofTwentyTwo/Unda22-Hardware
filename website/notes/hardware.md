@@ -6,7 +6,7 @@ All eight products are concepts. Specifications, prices, release dates and produ
 
 [Hardware repository](https://git.kof22.com/KofTwentyTwo/Unda22-Hardware) · project access required during review. Initial electronic designs exist for the Core analog stage, VU and 12 V Power distributor. All three need physical verification. The USB DAC, control sequencer and production enclosures remain in development.
 
-The control family uses a 24.62 mm indexed aluminum dial and a 10.56 mm aluminum button for every function. The 6.35 mm jack has a local 2.5 mm panel web. The 4 mm front and 32 mm control chamber leave 110 mm of tube stock plus the 4 mm rear. [Download the fit kit](../downloads/Series-A-fit.zip) and test the gauge before printing a full carrier.
+The 24.62 mm K01 dial, 10.56 mm B01 button, both end panels and the internal carriers are printed. The stock U-Case 1 has extruded aluminum rails and sheet covers. The 6.35 mm headphone jack passes through a 3 mm web. [Download the fit kit](../downloads/Unda22-stock-case.zip) and try the two rail gauges before printing a full carrier.
 
 ## Make one purchase count
 
@@ -31,11 +31,11 @@ Prototype Core and VU together. Either should work with an existing system, inde
 
 ## Check the fit at full scale
 
-Use the same 5 mm reveal on all four sides of the main display area in each 108 × 41 mm bay. Player, Spectrum and Scope have a 98 × 31 mm outer bezel with a 1 mm lip and 1.2 mm outside corner radius. The two VU bezels are each 47 × 31 mm with a central 4 mm bridge. Their outside edges coincide with the screens above and below. The corresponding glass areas are 96 × 29 mm and 45 × 29 mm. These numbers describe the visible fronts. Choose parts and verify mechanical tolerances before specifying cutouts.
+Leave 5 mm at the sides and 6.6 mm above and below the primary display on each 108 × 44.2 mm bay. Player, Spectrum and Scope have a 98 × 31 mm outer bezel with a 1 mm lip and 1.2 mm outside corner radius. The two VU bezels are each 47 × 31 mm with a central 4 mm bridge. Their outside edges coincide with the screens above and below. The corresponding glass areas are 96 × 29 mm and 45 × 29 mm. These numbers describe the visible fronts. Choose parts and verify mechanical tolerances before specifying cutouts.
 
 The Player's left bay follows the same rule as a single case. In its right bay, the controls sit 13, 32, 54.5 and 87 mm from the bay origin at a common height of 20.5 mm. This puts both knobs on the same vertical line, 197 mm from the left of the desk stack. Use **Check alignment** on the cover to inspect the front elevation.
 
-Use a 110 × 44.45 mm grid. Start enclosure studies at 108 or 218 mm wide, 41 mm high and 150 mm deep. Add clearance for cables, controls, feet, mounts and airflow.
+Use a 110 × 44.45 mm grid. The stock rails are 44.2 mm high and 160 mm long. The 108 and 218 mm bodies measure 169.6 mm over the printed ends. A single rack unit leaves 0.25 mm for variation. Verify with hardware before specifying a rack. Add clearance for cables, controls, feet, mounts and airflow.
 
 | Arrangement | Grid | Use |
 | --- | --- | --- |

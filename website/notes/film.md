@@ -1,5 +1,7 @@
 # Unda22 · Hi-fi you can build over time
 
+This film records the earlier metal-front study. The [current manufacturing kit](../downloads/Unda22-stock-case.zip) uses printed ends and controls.
+
 A pair of headphones in a shared room. Two needles on a workbench. The same listening system in a room of its own.
 
 Watch two minutes of “Blue Hour” across a proposed family of modular hi-fi equipment. The [open-source Unda22 engine](https://git.kof22.com/KofTwentyTwo/Unda22) generated the entire performance. The music, needle positions, 24 spectral bands, eclipse and stereo traces share the same clock.

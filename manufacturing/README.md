@@ -1,4 +1,8 @@
-# Series A sample purchasing and inspection
+# Enclosure procurement
+
+**Current recommendation** — [U-Case 1 sample and printed inserts](u-case/README.md). The [supplier comparison](u-case/sourcing.md) covers stock enclosures, US options, alternative rail systems and fabrication services. Start there. Keep its 160 mm guide set separate from the tubing experiments below.
+
+## Earlier Series A sample purchasing and inspection
 
 Start with one unpowered Core. The [cut list](cut-list.csv) is a set of alternatives for quoting. The stock profiles have separate part files. Do not order every line for one build.
 
@@ -9,7 +13,7 @@ Start with one unpowered Core. The [cut list](cut-list.csv) is a set of alternat
 | S100 | Common metric body for Core and VU with more headroom | [Bore gauge](../mechanical/fit-study/S100/gauge-12mm.stl) |
 | D200 | One double-width cavity for the 152 mm Power board | [Bore gauge](../mechanical/fit-study/D200/gauge-12mm.stl) |
 
-For a matched family I would sample S100 and D200 together. Both are 40 mm tall under a 41 mm face, so the shoulder at the top and bottom can be 0.5 mm on every module. The single and double widths leave different side margins. Match the metal finish using physical coupons. Color and grain can vary with mill, alloy, temper and surface preparation. Keep printed fixtures behind the common metal face. The final exposed collar should carry the same finish as the housing.
+For a matched family I would sample S100 and D200 together. Both are 40 mm tall under a 41 mm face, so the shoulder at the top and bottom can be 0.5 mm on every module. The single and double widths leave different side margins. Match the metal finish using physical coupons. Color and grain can vary with mill, alloy, temper and surface preparation. Use a one-piece printed front and collar. The rear, grip and button are printed, too.
 
 ## Request for quotation
 

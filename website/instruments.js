@@ -9,11 +9,13 @@
   const type=(x,y,t,z=3,anchor='middle',opts='')=>'<text x="'+x+'" y="'+y+'" font-family="Scale, monospace" font-size="'+z+'" fill="currentColor" stroke="none" text-anchor="'+anchor+'" '+opts+'>'+t+'</text>';
   const ink='fill="currentColor"',paper='var(--sheet,#f6f4ed)',face='fill="'+paper+'"';
   const std=window.UNDA_SERIES_A;
-  const {pitch,width:single,height}=std.panel;
+  const {pitch,width:single,height,rackPitch,ends}=window.UNDA_U_CASE;
   const {reveal:trim,bridge,lip}=std.glass;
   const K=std.dial,B=std.button,J=std.phones;
-  const screenWidth=single-2*trim, screenHeight=height-2*trim;
-  const meterWidth=(screenWidth-bridge)/2, axis=height/2;
+  const screenWidth=single-2*trim, screenHeight=std.glass.height;
+  const meterWidth=(screenWidth-bridge)/2, axis=std.panel.axis;
+  // Keep the existing face artwork centered on the rail, without scaling the glass or controls.
+  const offset=(height-std.panel.height)/2;
   const controls=std.panel.controlX;
   const w=k=>['player','power','amp','vent'].includes(k)?pitch+single:single;
   // All primary glass openings share two datums, even on the two-bay Player.
@@ -27,11 +29,11 @@
   function dial(x,y,iso){
     const r=K.gripDiameter/2;
     const shift=iso?-2:0;
-    return g(x,y,rep(K.marks,i=>line('M0 -15.6v'+(i%3?1:1.72),.3,'none','transform="rotate('+(i*K.stepDegrees+K.startDegrees)+')"'))+
+    return g(x,y,
       type(0,17.8,'LEVEL',2.12)+c(0,0,r+.35,'stroke-width=".72" '+face)+
       (iso?rep(21,i=>line('M'+(r*Math.cos(i*Math.PI/24))+' '+(r*Math.sin(i*Math.PI/24))+'l-2 1.5',.28)):'')+
       g(shift,iso?1.5:0,c(0,0,r,face+' stroke-width=".72"')+
-      rep(60,i=>line('M0 -'+r+'v1.1',.24,'none','transform="rotate('+i*6+')"'))+
+      rep(K.knurlCount,i=>line('M0 -'+r+'v1.1',.24,'none','transform="rotate('+i*360/K.knurlCount+')"'))+
       c(0,0,r-1.25)+c(0,0,r-1.85,'stroke-width=".25"')+
       line('M3.86 -4.19L7.30 -7.96',.86)));
   }
@@ -75,11 +77,17 @@
         c(54,18,7.5,ink)+c(54,18,8.45,'stroke-width=".27"')+line('M6 19l6-1 8 5 6-3 8 4 7 1 4 1 10 1 12-1 7-2 9-4 5 1 8-6 6 4M6 27h96',.49)+
         rep(4,i=>line('M'+(39+i*3)+' '+(28.5+1.5*i)+'h'+(30-i*6),.35))+
         g(pitch,0,rep(3,i=>g(controls[i],axis,button(['PLAY','STAY','MOVE'][i])))+dial(controls[3],axis,iso));break;
-      case 'amp':fig=type(12,22,'STEREO POWER AMPLIFIER',3.75,'start')+rep(2,i=>type(77+13*i,16,i?'R':'L',3.4)+c(77+13*i,23,1.65))+rep(27,i=>box(105+i*3.8,11,1.6,19,.8,ink));break;
-      case 'power':fig=g(controls[0],axis,button('POWER'))+rep(5,i=>c(86+i*10,20.5,1.6)+type(86+i*10,28,i+1,2.5))+type(64,21.8,'DC',3.5)+box(159,13,45,15,1)+type(181,22.4,'POWER',4.8);break;
+      case 'amp':fig=type(12,22,'STEREO POWER AMPLIFIER',3.75,'start')+rep(2,i=>type(77+13*i,16,i?'R':'L',3.4)+c(77+13*i,axis,1.5))+rep(27,i=>box(104.1+i*3.8,11,1.8,19,.8,ink));break;
+      case 'power':fig=g(controls[0],axis,button('POWER'))+rep(6,i=>c(84+i*10,axis,1.5)+type(84+i*10,28,i+1,2.5))+type(64,21.8,'DC',3.5)+box(159,13,45,15,1)+type(181,22.4,'POWER',4.8);break;
       default:fig=rep(k==='vent'?52:24,i=>box(8+i*3.94,12,1.5,16,.65));break;
     }
-    return box(0,0,w(k),height,1.4,face+' stroke-width=".82"')+box(.83,.83,w(k)-1.66,height-1.66,.74,'stroke-width=".22"')+fig;
+    const {sideMargin:s,topMargin:t,rim,screwOffset:d,screwThrough:bore}=ends;
+    const columns = k==='player' ? [d,single-d,pitch+d,w(k)-d] : [d,w(k)-d];
+    const fixing = columns.map(x=>[d,height-d].map(y=>
+      c(x,y,ends.headKeepout/2,face)+c(x,y,bore/2)).join('')).join('');
+    return box(s,t,w(k)-2*s,height-2*t,ends.corner,face+' stroke-width=".6"')+
+      box(s+rim,t+rim,w(k)-2*(s+rim),height-2*(t+rim),1.1,'stroke-width=".28"')+
+      fixing+g(0,offset,fig);
   }
   function speaker(){
     return box(0,0,175,300,14,face+' stroke-width="2"')+box(8,8,159,284,10,'stroke-width="1.35"')+
@@ -90,7 +98,7 @@
 
   function portrait(k,pair=true){
     if(k==='monitor')return wrap('speaker','-2 -2 '+(pair?385:179)+' 304',speaker()+(pair?g(206,0,speaker()):''));
-    return wrap('unit','-1 -1 '+(w(k)+2)+' 43',front(k));
+    return wrap('unit','-1 -1 '+(w(k)+2)+' '+(height+2),front(k));
   }
   function frame(rows,n,rack){
     const width=n*110, height=rows.length*44.45, ear=rack?21.3:2;
@@ -102,31 +110,30 @@
     else art+=box(11,height,18,3.5,.5,ink)+box(width-25,height,18,3.5,.5,ink);
     rows.forEach((row,i)=>{
       let x=ear;
-      for(const k of row){art+=g(x+1,1.725+i*44.45,front(k));x+=w(k)+2}
+      for(const k of row){art+=g(x+1,(rackPitch-height)/2+i*rackPitch,front(k));x+=w(k)+2}
     });
     return wrap('frame','-1 -1 '+(width+2*ear+2)+' '+(height+6),art,'style="width:'+((width+2*ear)*2.1)+'px"');
   }
   // Cabinet projection has a shortened depth axis. Dimension labels refer to the case.
   function cover(){
-    const side=(y)=>g(0,y,line('M218 0L285.5 -48V-7L218 41Z',.8,paper)+line('M220 -1v40M283 -46v40',.32)+
-      rep(2,i=>rep(2,j=>g(225+i*51,2+j*27-36.25*i,'<ellipse rx="1.35" ry="1.8"/>'+line('M-.65 .4l1.3-.8',.36))))+
-      rep(10,i=>line('M'+(240+i*2.7)+' '+(1.7-i*1.92)+'v9',.65)));
-    let art=box(8,129.9,24,4,1.1,ink)+box(185,129.9,24,4,1.1,ink)+line('M267 92v6l8-5v-6Z',.5,'currentColor');
+    const side=(y)=>g(0,y,line('M218 0L285.5 -48V-3.8L218 44.2Z',.8,paper)+line('M220 -1v43M283 -46v43',.32)+
+      line('M221 10l61 -43.38M221 12l61 -43.38M221 31l61 -43.38M221 33l61 -43.38',.45));
+    let art=box(8,132.9,24,4,1.1,ink)+box(185,132.9,24,4,1.1,ink)+line('M267 92v6l8-5v-6Z',.5,'currentColor');
     const rows=[['player'],['vu','scope'],['spectrum','core']];
     for(let r=2;r>=0;r--){
       const y=44.45*r;
       art+=side(y)+g(0,y,line('M0 0L67.5 -48H285.5L218 0Z',.8,paper)+line('M2 -1.5H220',.3)+
         rows[r].map((k,i)=>g(i*110,0,front(k,true))).join(''));
     }
-    art+=line('M7 -4.8H224M62 -44H279',.32)+rep(36,i=>line('M'+(62.5+i*5.12)+' -35l-17 12',1.55))+
-      rep(2,i=>rep(2,j=>g(24+i*190+j*43,-10-j*30,'<ellipse rx="1.9" ry="1.1"/>'+line('M-1.3 0h2.6',.34))));
+    // Seams of the two stock kits and their 2 mm separation.
+    art+=line('M8.5 0l67.5 -48M99.5 0l67.5 -48M108 0l67.5 -48M110 0l67.5 -48M118.5 0l67.5 -48M209.5 0l67.5 -48',.4);
     // Actual case width and depth, with extension lines kept clear of the outline.
     art+=line('M67.5 -50v-12M285.5 -50v-12M67.5 -58h86M199 -58h86.5M65.5 -56l4-4M283.5 -56l4-4',.36)+
       type(176.5,-56.15,'218 mm',6.2)+
       line('M219 132l9 12M287 83l9 12M226 141l20-14.2M273 107.6l20.5-14.6M226 143.3v-5M293.5 95.3v-5',.36)+
-      g(259.75,117,type(0,1.85,'150 mm',6,'middle','transform="rotate(-35.42)"'))+
-      line('M-3 0h-14M-3 41h-14M-13 0v6M-13 35v6M-15 2l4-4M-15 43l4-4',.36)+
-      g(-13,20.5,type(0,1.7,'41 mm',5.8,'middle','transform="rotate(-90)"'))+
+      g(259.75,117,type(0,1.85,'169.6 mm',5.2,'middle','transform="rotate(-35.42)"'))+
+      line('M-3 0h-14M-3 44.2h-14M-13 0v6M-13 38.2v6M-15 2l4-4M-15 46.2l4-4',.36)+
+      g(-13,22.1,type(0,1.7,'44.2 mm',5.3,'middle','transform="rotate(-90)"'))+
       line('M0 134v14M108 134v14M0 144h35M73 144h35M-2 146l4-4M106 146l4-4',.36)+type(54,146,'108 mm',6.1);
     return wrap('assembly','-21 -66 326 217',art);
   }
@@ -139,7 +146,7 @@
         line('M'+x+' -10V137',.63,'none','stroke-dasharray="2.4 1.1"')).join('')+
       line('M'+trim+' -7h'+screenWidth+' M3 -5l4-4M101 -5l4-4',.5)+'</g>'+
       type(single/2,-11.5,screenWidth+' mm',5.7)+type(dialX,-11.5,'LEVEL',4.4)+
-      type(single/2,144,'5 mm surround',5.1)+type(dialX,144,'197 mm',5.1);
+      type(single/2,144,'5 mm sides',5.1)+type(dialX,144,'197 mm',5.1);
     return wrap('assembly','-6 -20 230 170',art);
   }
   window.UndaDrawing={portrait,frame,cover,elevation};

@@ -1,4 +1,10 @@
-# Cut stock and print the inside
+# Mechanical studies
+
+Start with the [stock U-Case kit](../manufacturing/u-case/README.md) for integral card guides. The [printed parts](../manufacturing/u-case/), [dimension register](../design/industrial/u-case-1.json) and [STEP models](u-case/) form one revision.
+
+The [inset study](inset/) is an alternate concept for a smooth 150 mm long tube with graphite parts recessed 2 mm. Its own [register](../design/industrial/series-b.json), [print files](../manufacturing/inset/) and [generator](cad/inset.py) apply only to that 150 mm length. It requires drilling. The 110 mm tube study below has a printed projecting front.
+
+## Earlier Series A cut stock
 
 Start with an unpowered fit test. The proposal uses stock aluminum box section with a printed internal sled. The section has a smooth bore. The sled rests on the inside floor, and two short tongues enter each end against the roof. This avoids the cost of a dedicated extrusion die while we learn the real tolerances.
 
@@ -24,7 +30,7 @@ The 150 mm body is a 4 mm face, a 32 mm control chamber, a 110 mm sleeve and a 4
 
 1. Measure the cut piece at both ends and in the middle. Check internal corner radii. The CAD uses a provisional 1.4 mm inside radius. Do not assume a square bore. Adjust the profile and regenerate if needed.
 2. Print the corresponding **gauge-12mm.stl** first, standing on its end. The gauge is 12 mm long. It reserves a nominal 0.4 mm gap per side. Test the whole length. Check the opposite end with the same gauge. Prefer a rigid dimensionally stable material for the fit check. Refit after finishing.
-3. Generate or print the correct **sled**, **front-carrier**, **rear-blank** and [face](fit-study/faces/) at 1:1 in millimeters. Lay the bottom of the sled on the bed. Orient the face for its small counterbores. Use supports where required. Recheck shrinkage, elephant foot and hole diameters with the gauge. Face and collar are separate fit samples. Their production fastening method is open.
+3. Generate or print the correct **sled**, **front-carrier**, **rear-blank** and [face](fit-study/faces/) at 1:1 in millimeters. Prefer the combined module front in [bed-oriented files](../manufacturing/print-files/) for the full fit. Use the separate front ring and plate only for testing. Lay the bottom of the sled on the bed. Orient the face for its small counterbores. Use supports where required. Recheck shrinkage, elephant foot and hole diameters with the gauge. The combined front prints the face and returns together.
 4. Fit an unpopulated board or dimensionally equivalent coupon. Use the four 2.5 mm pilots as trial locations for M3 fasteners in the printed bosses. Test thread engagement in scrap first. Check lead clipping, screw lengths, strain relief and exposure of conductive surfaces. Use the measured model for production holes. The supplied rear is deliberately undrilled.
 5. Slide the sled into the tube, then seat the two carriers. The STEP sleeve has two underside pilot locations for the sled and four retention holes over the two carrier tongues, all Ø2.72 mm clearance candidates for M2.5. The printed holes are Ø2.02 mm pilot studies. Keep protruding screw heads out of the 44.45 mm pitch. Check access before drilling. The tube supplier supplies cuts. Secondary holes, milling, finish and venting are separate work.
 
