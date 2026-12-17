@@ -1,0 +1,5 @@
+code,supplier,part,material,width_mm,height_mm,wall_mm,sample_length_mm,target_length_mm,first_print,listing
+H103,DigiKey,Hammond 1455L1201BK,6063 black anodized,103,30.51,,120,110,mechanical/rail-study/slot-gauge-12mm.stl,https://www.digikey.com/en/products/detail/hammond-manufacturing/1455L1201BK/2359817
+S101-US,OnlineMetals,20842,6061-T6,101.60,38.10,3.175,110,110,mechanical/fit-study/S101-US/gauge-12mm.stl,https://www.onlinemetals.com/en/buy/aluminum/1-5-x-4-x-0-125-aluminum-rectangle-tube-6061-t6-extruded/pid/20842
+S100,IBL,afr606010004002,6060,100,40,2,110,110,mechanical/fit-study/S100/gauge-12mm.stl,https://shop.ibl-raimund.de/Alu/Profile/Rechteckrohr-AlMgSi0-5-6060/Rechteckrohr-AlMgSi0-5-F22-6060-Masse-100-x-40-x-2-mm.html
+D200,DOLD,"Alu6060-RERO-200x40x3,0-Z",6060-T66,200,40,3,110,110,mechanical/fit-study/D200/gauge-12mm.stl,https://www.dold-mechatronik.de/Tube-rectangulaire-200x40x30mm-aluminium-EN-AW-6060-T66-AlMgSi05-3903kg-m-coupe-20-6000mm

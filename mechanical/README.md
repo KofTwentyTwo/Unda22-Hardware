@@ -7,12 +7,16 @@ Start with an unpowered fit test. The proposal uses stock aluminum box section w
 | Code | Supplier and material | Outside × wall | Nominal opening | Printable sled width |
 | --- | --- | --- | --- | --- |
 | S100 | [IBL • afr606010004002 • 6060](https://shop.ibl-raimund.de/Alu/Profile/Rechteckrohr-AlMgSi0-5-6060/Rechteckrohr-AlMgSi0-5-F22-6060-Masse-100-x-40-x-2-mm.html) | 100 × 40 × 2 | 96 × 36 | 95.20 |
-| S101-US | [BuyMetal • 63F1.124.125T52 • 6063-T52](https://store.buymetal.com/aluminum-rectangular-tube-6063-t52-4-1-5-0-125.html) | 101.60 × 38.10 × 3.175 | 95.25 × 31.75 | 94.45 |
+| S101-US | [OnlineMetals • 20842 • 6061-T6](https://www.onlinemetals.com/en/buy/aluminum/1-5-x-4-x-0-125-aluminum-rectangle-tube-6061-t6-extruded/pid/20842) | 101.60 × 38.10 × 3.175 | 95.25 × 31.75 | 94.45 |
 | D200 | [DOLD • Alu6060-RERO-200x40x3,0-Z • 6060 T66](https://www.dold-mechatronik.de/Tube-rectangulaire-200x40x30mm-aluminium-EN-AW-6060-T66-AlMgSi05-3903kg-m-coupe-20-6000mm) | 200 × 40 × 3 | 194 × 34 | 193.20 |
 
 Dimensions are in millimeters. The first choice for a US bench is S101-US for one Core. VU fits nominally with only 1.625 mm per side. S100 gives more clearance for the VU leads. D200 accommodates the 152 mm Power board in a single cavity. Two little tubes side by side would put a wall through that board. Confirm minimum quantity, shipping, straightness, internal corner radii, saw tolerance and alloy with the supplier. These are sourcing leads. No quote has been accepted and no purchase has been made.
 
-**Saw note.** Request 110 mm finished length, square deburred ends, no twist. Ask whether ±0.2 mm is realistic before assigning it as a tolerance. For the US option ask for 4.331 inches or leave finishing stock and face to 110.0 mm locally. BuyMetal lists a 12 inch piece at $35.17 before freight and tax. It yields two bodies with room for kerf and a short offcut, about $17.59 per shell if the offcut has no value. This is an illustrative stock cost from the [single-width listing](https://store.buymetal.com/aluminum-rectangular-tube-6063-t52-4-1-5-0-125.html), excluding the front, finishing and hardware. Ask for the price of two vendor cuts before choosing a method. No double-width price has been assumed.
+**Saw note.** Request 110 mm finished length, square deburred ends, no twist. Ask whether ±0.2 mm is realistic before assigning it as a tolerance. For the US option ask for 4.331 inches or leave finishing stock and face to 110.0 mm locally. OnlineMetals listed a 12 inch piece at $41.18 before freight and tax. It yields two bodies with room for kerf and a short offcut, about $20.59 per shell if the offcut has no value. This is an illustrative stock cost from the [single-width listing](https://www.onlinemetals.com/en/buy/aluminum/1-5-x-4-x-0-125-aluminum-rectangle-tube-6061-t6-extruded/pid/20842), excluding the front, finishing and hardware. Ask for the price of two vendor cuts before choosing a method. No double-width price has been assumed.
+
+## Try a case with built-in rails
+
+For a test with an anodized commercial enclosure, see the [Hammond 1455L gauge, carrier and rear template](rail-study/README.md). The two internal systems have different cross sections. Use the matching files.
 
 ## Fit and assembly
 
