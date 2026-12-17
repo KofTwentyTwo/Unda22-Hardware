@@ -1,4 +1,6 @@
-# Unda22 • hardware film
+# Unda22 • hardware film archive
+
+The encoded film shows the original metal face study. Its source is preserved in commit `ad42850`. The experimental smooth-tube scenes here use the revised printed Series A parts. For current U-Case samples see [the manufacturing guide](../../manufacturing/u-case/README.md) and [CAD renderer](../../mechanical/cad/render_fit.py). The archive does not represent current manufacturing intent.
 
 The finished two-minute [site film](../../website/assets/hardware.mp4) plays locally. Find its [copy, chapters and credits](../../website/notes/film.md), [poster](../../website/assets/hardware-poster.jpg) and [WebVTT](../../website/assets/hardware.en.vtt). The [first independent review](review/independent-review.md) records feedback on the superseded 64-second study. The commissioning brief then expanded to include manufacturing, open firmware and five listening settings.
 

@@ -38,6 +38,8 @@ def emit(folder,name,part,stl=True):
     cq.exporters.export(part,str(path)+'.step')
     if stl:
         cq.exporters.export(part,str(path)+'.stl',tolerance=.025,angularTolerance=.08)
+    step = path.with_suffix('.step')
+    step.write_text('\n'.join(line.rstrip() for line in step.read_text().splitlines())+'\n')
     return part
 
 def plate(name):
@@ -45,6 +47,7 @@ def plate(name):
     width=W+P['pitch']*(n-1)
     left=-width/2
     part=block(width,FRONT,Z,0,0,0).edges('|Y').fillet(R)
+    part=part.faces('<Y').edges().fillet(.48)
     def window(x,w,ht,r):
         nonlocal part
         part=part.cut(block(w,FRONT+2,ht,x,-1,AX-ht/2).edges('|Y').fillet(r))
@@ -54,7 +57,13 @@ def plate(name):
         for i in range(count):
             x=left+G['reveal']+width1/2+i*(width1+G['bridge'])
             window(x,width1-2*G['lip'],G['height']-2*G['lip'],.6)
-            part=part.cut(block(width1,1.9,G['height'],x,-.5,G['reveal']).edges('|Y').fillet(G['radius']))
+            # A sloped entry supports the lip when printed face down. Load glass from behind.
+            def profile_wire(y, inset):
+                section=block(width1-2*inset,1,G['height']-2*inset,x,y,G['reveal']+inset)
+                return section.edges('|Y').fillet(G['radius']-.6*inset).faces('<Y').val().outerWire()
+            entry=cq.Solid.makeLoft([profile_wire(0,0),profile_wire(1.2,G['lip'])])
+            part=part.cut(entry)
+            part=part.cut(block(width1,FRONT,G['height'],x,2,G['reveal']).edges('|Y').fillet(G['radius']))
     for loc,mode in zip(P['controlX'],REG['controls'].get(name.lower(),[])):
         if not mode:continue
         x=left+loc+(P['pitch'] if name=='Player' else 0)
@@ -66,7 +75,10 @@ def plate(name):
         if mode=='readout':window(x,25,13,1)
         if mode=='K01':
             part=part.cut(axial(x,-1,AX,4.1,FRONT+2))
-            part=part.cut(axial(x,-1,AX,12.94,1.28))
+            # Flat bed face. A blind overhang around the spindle would bridge the aperture.
+    if name=='Power':
+        for j in range(5):part=part.cut(axial(left+86+j*10,-1,AX,1.68,FRONT+2))
+        window(left+181,45,15,1)
     if name=='Amp':
         for j in range(27):window(left+105+j*3.8,1.61,19,.79)
         for x in (77,90):part=part.cut(axial(left+x,-1,18,1.77,6))
@@ -90,6 +102,7 @@ def profile(code,spec,panels):
     collar=block(shellW,NECK,Z,0,FRONT,0).edges('|Y').fillet(R)
     collar=collar.cut(block(shellW-4,NECK+2,Z-4,0,FRONT-1,2).edges('|Y').fillet(.8))
     rear=block(shellW,D['rear'],Z,0,END,0).edges('|Y').fillet(R)
+    rear=rear.faces('>Y').edges().fillet(.48)
     for sign in (-1,1):
         x=sign*at
         # Tie the front tongues into the roof without narrowing the opening at the jack.
@@ -104,6 +117,14 @@ def profile(code,spec,panels):
     emit(code,'sleeve',tube,False)
     emit(code,'front-carrier',collar)
     emit(code,'rear-blank',rear)
+    # Fuse each face and its returns to form a front that slides into this stock.
+    modules=('Core','Spectrum','Scope','VU') if spec['bays']==1 else ('Player','Power','Amp')
+    fronts={}
+    for model in modules:
+        cap=panels[model].union(collar).clean()
+        if cap.val().intersect(tube.val()).Volume()>.0001:
+            raise ValueError('Front interferes with stock '+model)
+        fronts[model]=emit(code,model+'-front',cap)
     # A short gauge presents the actual tray and tongue clearances to the stock.
     tw=inner-2*SLACK
     bottom=floor+SLACK
@@ -135,9 +156,11 @@ def profile(code,spec,panels):
         for a in (tube,collar,rear):
             if a.val().intersect(tray.val()).Volume()>.0001 or a.val().intersect(envelope.val()).Volume()>.0001:
                 raise ValueError('Interference at '+code+' '+name)
-        parts=[tube,collar,rear,panels[name],tray,envelope]
+        parts=[tube,fronts[name],rear,tray,envelope]
         case=cq.Compound.makeCompound([p.val() for p in parts])
-        cq.exporters.export(case,str(OUT/code/(name+'-fit.step')))
+        path=OUT/code/(name+'-fit.step')
+        cq.exporters.export(case,str(path))
+        path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines())+'\n')
         report.append(dict(stock=code,board=name,trayWidth=round(tw,3),pcbFront=cy-bd/2,
                            pcbBottom=round(z0,3),pcbRear=140,headroom=round(heights,3),
                            undersideFixingCenters=[[-12,77],[12,77]],

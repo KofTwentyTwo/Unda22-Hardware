@@ -1,6 +1,5 @@
 """Verify fixed Series A geometry and prove common control placement."""
 import json
-import math
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -21,10 +20,10 @@ def check(reg):
             g['height']+2*g['reveal']==p['height'] and g['width']+2*g['reveal']==p['width'],'Glass')
     require(reg['controls']=={'core':['J01','B01 MUTE','readout','K01'],
         'player':['B01 PLAY','B01 STAY','B01 MOVE','K01'],'power':['B01 POWER',None,None,None]},'Control substitution')
-    require(k['id']=='K01' and k['gripDiameter']==24.62 and k['indexWidth']==.51 and k['knurlCount']==118,'Use K01')
+    require(k['id']=='K01' and k['gripDiameter']==24.62 and k['indexWidth']==1 and k['knurlCount']==40,'Use K01')
     require(k['stepDegrees']*(k['marks']-1)==270 and k['startDegrees']==-135,'Scale')
-    require(b['id']=='B01' and b['diameter']==10.56 and b['depth']==2.235 and b['pocketDiameter']==10.96,'Use B01')
-    require(reg['touch']['controlAlloy']=='6061-T6' and reg['touch']['panelAlloy']=='6061-T6','Material')
+    require(b['id']=='B01' and b['diameter']==10.56 and b['depth']==2.235 and b['pocketDiameter']==11.16,'Use B01')
+    require(k['finish']==b['finish']=='graphite-matte-polymer' and reg['print']['body']=='extruded-aluminum','Material')
     require(0<j['localThickness']<=3.5 and p['controlX'][0]-j['reliefDiameter']/2>2,'Jack')
     require(p['depth']-p['thickness']-h['collar']-h['rear']==110 and h['collar']>=27,'Stock length')
     for s in h['stock'].values():
@@ -38,6 +37,8 @@ if __name__=='__main__':
     src=ROOT/'design/industrial/series-a.json'
     reg=json.loads(src.read_text())
     check(reg)
+    js=(ROOT/'website/series-a.js').read_text(encoding='utf8').strip().removesuffix(';')
+    if json.loads(js.split('=',1)[1])!=reg:raise ValueError('Website design register differs')
     for key,field,bad in [('button','diameter',8),('glass','reveal',6),('dial','indexWidth',0),('controls','power',['B02 POWER']),('panel','axis',21)]:
         modified=json.loads(src.read_text())
         modified[key][field]=bad

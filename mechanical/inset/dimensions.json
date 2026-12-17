@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Core",
+    "stock": "S100",
+    "boardY": 58.8,
+    "boardZ": 10.0,
+    "topSpace": 10.4,
+    "boardSideGap": 8.0,
+    "endHoleX": 32.0
+  },
+  {
+    "name": "VU",
+    "stock": "S100",
+    "boardY": 29.8,
+    "boardZ": 10.0,
+    "topSpace": 9.4,
+    "boardSideGap": 2.0,
+    "endHoleX": 32.0
+  },
+  {
+    "name": "Power",
+    "stock": "D200",
+    "boardY": 66.8,
+    "boardZ": 11.0,
+    "topSpace": 5.4,
+    "boardSideGap": 21.0,
+    "endHoleX": 81.0
+  }
+]

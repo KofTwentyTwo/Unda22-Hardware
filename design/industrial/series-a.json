@@ -17,7 +17,7 @@
       87
     ],
     "labelFromBottom": 9.4,
-    "finish": "satin-aluminium-horizontal"
+    "finish": "warm-white-matte-polymer"
   },
   "glass": {
     "reveal": 5,
@@ -31,31 +31,37 @@
     "id": "K01",
     "gripDiameter": 24.62,
     "depth": 13.02,
-    "knurlCount": 118,
-    "knurlDepth": 0.35,
+    "knurlCount": 40,
+    "knurlDepth": 0.65,
     "faceDiameter": 22.96,
     "markFrom": 5.7,
     "markTo": 10.8,
-    "indexWidth": 0.51,
+    "indexWidth": 1,
     "marks": 25,
     "startDegrees": -135,
     "stepDegrees": 11.25,
-    "finish": "black-anodized-radial"
+    "finish": "graphite-matte-polymer",
+    "shaftDiameter": 6.2,
+    "shaftFlat": 2.1,
+    "shaftDepth": 10.2,
+    "backClearance": 0.62
   },
   "button": {
     "id": "B01",
     "diameter": 10.56,
     "depth": 2.235,
     "faceInset": 0.32,
-    "pocketDiameter": 10.96,
-    "finish": "black-anodized",
+    "pocketDiameter": 11.16,
+    "finish": "graphite-matte-polymer",
     "legends": [
       "PLAY",
       "STAY",
       "MOVE",
       "MUTE",
       "POWER"
-    ]
+    ],
+    "flangeDiameter": 13.2,
+    "flangeThickness": 1.6
   },
   "phones": {
     "id": "J01",
@@ -88,11 +94,8 @@
     ]
   },
   "touch": {
-    "panelAlloy": "6061-T6",
-    "panelGrain": "horizontal",
-    "controlAlloy": "6061-T6",
-    "surface": "satin anodized",
-    "blackFinish": "satin black",
+    "surface": "matte microtexture",
+    "blackFinish": "graphite",
     "dialRunningTorque_mNm": [
       12,
       18
@@ -109,8 +112,8 @@
     ],
     "minReleaseForce_N": 0.45,
     "edgeBreak_mm": [
-      0.15,
-      0.25
+      0.3,
+      0.5
     ],
     "testCycles": 10000
   },
@@ -169,5 +172,18 @@
         19
       ]
     }
+  },
+  "print": {
+    "process": "FDM",
+    "prototypeMaterial": "PETG",
+    "nozzle": 0.4,
+    "layer": 0.16,
+    "front": "warm-white",
+    "rear": "warm-white",
+    "controls": "graphite",
+    "tray": "graphite",
+    "body": "extruded-aluminum",
+    "frontConstruction": "one-piece",
+    "powderOption": "PA12"
   }
 }

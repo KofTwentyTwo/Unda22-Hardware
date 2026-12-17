@@ -1,3 +1,4 @@
+# Historical smooth-tube scenes. For the U-Case design use mechanical/cad/render_fit.py.
 """Unda22 studio: dimensions in mm, real scale, camera facing +Y."""
 from pathlib import Path
 import json
@@ -46,7 +47,7 @@ S.render.resolution_x=args.width;S.render.resolution_y=round(args.width*9/16);S.
 S.render.fps=30;S.frame_start=1;S.frame_end=4320
 S.render.image_settings.file_format='PNG';S.render.image_settings.compression=10;S.render.image_settings.color_mode='RGB'
 S.render.film_transparent=False
-if args.folder=='film' and args.shot!='vu':S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=99
+if args.folder in ('film','revfilm') and args.shot!='vu':S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=99
 S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast'
 S.view_settings.exposure=0
 S.render.filter_size=1.12
@@ -121,10 +122,12 @@ def coverglass():
     wire(t,tr.outputs[0],mix.inputs[1]);wire(t,bs.outputs[0],mix.inputs[2])
     wire(t,mix.outputs[0],t.nodes['Material Output'].inputs['Surface'])
     return m
-silver=brushed('Satin aluminium',(.413,.416,.43),.279,.179,(64,6600,7800),.27)
+cap_print=matte('Printed PETG controls',(.035,.038,.04),0,.55)
 lid=brushed('Graphite shell',(.103,.105,.114),.309,.065,(47,10450,10360),.16)
+extrusion=brushed('6060 · longitudinal satin',(.239,.251,.271),.315,.131,(12100,29,11590),.27)
+collar=matte('Printed PETG front and rear',(.586,.57,.524),0,.56)
+nylon=matte('Printed graphite nylon',(.056,.061,.068),0,.571)
 black=brushed('Black anodized',(.046,.045,.047),.294,.10,(11240,45,11300),.18)
-polished=matte('Polished chamfer',(.55,.535,.52),1,.202)
 gun=matte('Black nickel',(.097,.099,.108),1,.223)
 brass=matte('Jack gold',(.93,.47,.12),1,.205)
 rubber=matte('Isolation rubber',(.009,.009,.0105),0,.66)
@@ -288,14 +291,8 @@ def displayRim(x,w,src=None):
 def knob(x):
     global barmark
     z=P['axis']
-    cyl('Rotary recess',x,-.05,z,12.94,.27,shadow,.09)
-    revol('Shadow line',x,z,[(.3,12.9),(-.21,12.87),(-.22,12.61),(-.12,12.35)],gun,144)
-    cyl('Spindle',x,-1,z,10,3.4,black,.1)
-    revol('Grip barrel',x,z,[(-.93,11.5),(-1.24,12.04),(-12.17,12.04),(-12.68,11.79),(-12.84,11.3)],black,192)
-    revol('Straight knurl',x,z,[(-1.48,12.02),(-1.82,kr),(-11.7,kr),(-11.99,12)],gun,K['knurlCount']*2,False,K['knurlDepth'])
-    cyl('Polished rim',x,-12.397,z,12.12,.68,gun,.17,segments=172)
-    cyl('Machined dial',x,-12.76,z,K["faceDiameter"]/2,.52,turn,.18,segments=196)
-    revol('Fine groove',x,z,[(-13.005,11.06),(-13.034,11.035),(-13.034,10.979),(-13.004,10.942)],shadow,192)
+    grip=fit_mesh('Printed K01','K01.stl',x,0,z,cap_print,0)
+    grip.rotation_euler.y=.74
     for i in range(K['marks']):
         a=radians(K['startDegrees']+i*K['stepDegrees']);si=sin(a);co=cos(a);d=15.57 if not i%3 else 14.85
         line(x+13.86*si,z+13.86*co,x+d*si,z+d*co,-.012,.205 if i%3==0 else .11,printBlack)
@@ -305,8 +302,7 @@ def push(x,icon):
     assert icon in B['legends']
     r=btnR;z=P['axis']
     cyl('Push recess',x,.52,z,btnhole,1.08,shadow,.16)
-    revol('Button chamfer',x,z,[(.44,r),(-1.83,r),(-2.08,r-.22),(-2.16,r-.43)],gun,96)
-    cyl('Black switch',x,-B['depth']+.255,z,r-B['faceInset'],.51,black,.12)
+    fit_mesh('Printed B01','B01.stl',x,0,z,cap_print,0)
     if icon=='PLAY':
         cap('Play triangle',[(x-1.04,z-1.49),(x+1.58,z),(x-1.04,z+1.49)],-2.26,ivory)
     if icon=='STAY':
@@ -356,58 +352,58 @@ def cable(x=13,z=20.5):
     revol('Plug knurl',x,z,[(-11,5.85),(-11.26,6.23),(-24,6.23),(-24.37,5.78)],gun,240,False,.27)
     for i in range(6):cyl('Strain relief',x,-33-i*1.5,z,3.47-i*.19,1.27,rubber,.19)
     tube('Headphone cable',[(x,-27,z),(x,-51,z-.06),(x-7,-79,11),(x-50,-117,-1.31),(x-164,-140,-1.31),(x-269,-98,-1.31),(x-352,-77,5)],4.19,rubber)
-def enclosure(name,w,holes):
-    front=rr(w/2,20.5,w,41,1.42,10)
-    if name=='Core':
-        panel(name+' | fascia',front,0,2.5,silver,holes,.194)
-        panel(name+' | rear relief',front,2.5,1.5,silver,[circle(centers[0],P['axis'],J['reliefDiameter']/2)]+holes[1:],.056)
-    else:panel(name+' | fascia',front,0,4,silver,holes,.223)
-    def trimline(key,outer,inner,y0,y1,mat):
-        N=len(outer)
-        vs=[(a,y,b) for path,y in ((outer,y0),(inner,y1)) for a,b in path]
-        return mesh(key,vs,[(i,(i+1)%N,N+(i+1)%N,N+i) for i in range(N)],mat)
-    trimline('Polished bevel',rr(w/2,20.5,w+.008,41.008,1.43,10),rr(w/2,20.5,w-.852,40.148,1.005,10),.426,-.012,polished)
-    panel('Hairline',rr(w/2,20.5,w-.99,40.01,.962,10),-.017,.036,gun,[rr(w/2,20.5,w-1.118,39.882,.9,10)])
-    for path in holes[:7]:
-        if len(path)!=28:continue
-        a,b=np.array(path).min(axis=0);c,d=np.array(path).max(axis=0)
-        if c-a<5:continue
-        rad=1.24 if d-b>20 else 1
-        trimline('Milled pocket',rr((a+c)/2,(b+d)/2,c-a+.626,d-b+.626,rad+.31),path,-.018,.293,polished)
-    panel(name+' | gasket',rr(w/2,20.5,w-1.12,40.06,1.29),4,1.02,shadow,(),.18)
-    box('Lower pan',w/2,76.8,1.22,w-.79,144.65,2.05,lid,.46)
-    for x in [1.58,w-1.58]:
-        side=panel('Side rail',rr(76.97,20.5,144,40.5,1.15),-1.19,2.38,lid,[rr(61+4.43*j,28.15,1.73,13,.83) for j in range(16)],.226)
-        side.rotation_euler.z=pi/2;side.location.x=x/1000
-        for k in (10.4,142.8):
-            for z in (6,35):
-                screw=cyl('Fastener',x+(-1.14 if x<w/2 else 1.14),k,z,1.53,.27,gun,.06)
-                screw.rotation_euler.z=pi/2
-                socket=cyl('Hex socket',x+(-1.312 if x<w/2 else 1.312),k,z,.73,.07,shadow,.005,False,6);socket.rotation_euler.z=pi/2
-    box('Rear panel',w/2,148.7,20.5,w-.98,2.3,39.6,black,.42)
-    nslot=38 if w>110 else 18
-    vents=[rr(w/2+4.9*(j-(nslot-1)/2),vz,2.1,lenz,.96) for j in range(nslot) for vz,lenz in ((59,32),(110,32))]
-    cover=panel('Folded vented lid',rr(w/2,76.65,w-.63,143.02,1),-40.88,1.8,lid,vents,.215)
-    cover.rotation_euler.x=-pi/2
-    box('Internal chassis',w/2,77,19,w-8.2,135,32,shadow,.22)
+fit_meshes={}
+def fit_mesh(key,file,x,y,z,material,edge=.083):
+    # Copies the actual solids from the fit studies. Their X origin is the body center.
+    if file not in fit_meshes:
+        bpy.ops.wm.stl_import(filepath=str(assets/file),global_scale=.001)
+        imported=bpy.context.object
+        # Apply import scale explicitly before bevel widths are specified in meters.
+        imported.data.transform(imported.matrix_world)
+        data=imported.data
+        bpy.data.objects.remove(imported,do_unlink=True)
+        data.materials.append(material)
+        fit_meshes[file]=data
+    o=link(key,fit_meshes[file],(x,y,z))
+    o.material_slots[0].link='OBJECT'
+    o.material_slots[0].material=material
+    return chamfer(o,edge,3)
+
+def retention(w,code):
+    spec=id22['housing']['stock'][code]
+    top=(P['height']+spec['outerHeight'])/2
+    offset=(spec['outerWidth']-2*spec['wall'])*.325
+    for x in (w/2-offset,w/2+offset):
+        for y in (42,140):
+            cyl('Sleeve screw',x,y,top+.43,2.22,.88,gun,.2,True,48)
+            cyl('Sleeve socket',x,y,top+.875,.86,.016,shadow,0,True,6)
+
+def enclosure(name,w,Zstack):
+    if name=='Vent':
+        panel('Printed filler',rr(w/2,20.5,w,41,1.42),0,4,collar,
+              [rr(8+j*3.95,20.5,1.61,19,.79) for j in range(52)],.125)
+    else:
+        fit_mesh(name+' | printed front',name+'-front.stl',w/2,0,0,collar,0)
+    if args.set=='assembly':return
+    wide=w>P['width']
+    code='D200' if wide else 'S100'
+    prefix='D200-' if wide else ''
+    fit_mesh('One-piece extrusion '+code,prefix+'sleeve.stl',w/2,0,0,extrusion,.11)
+    fit_mesh('End plate '+code,prefix+'rear-blank.stl',w/2,0,0,collar)
+    retention(w,code)
+    if name in ('Amp','Vent'):
+        box('Baffle',w/2,31,20.5,w-6,1.2,34,shadow,.21)
     if args.set!='rack':
-        for x in (10.5,w-10.5):
-            for y in (13,w*0+134):
-                cyl('Foot',x,y,-1.725,7.45,3.45,rubber,.31,True,64)
-                cyl('Isolation ring',x,y,-.61,7.54,.72,gun,.12,True,64)
+        for x in (19,w-19):
+            contact=.5 if Zstack>4 else 0.0
+            for y,extra in [(15,0),(129,.5)]:
+                # Front foot pads seat on the full-height collar. Rear pads seat on the tube.
+                cyl('Foot',x,y,(-3.45+extra-(contact if extra else 0))/2,7.45,3.45+extra+(contact if extra else 0),rubber,.31,True,64)
+                cyl('Isolation ring',x,y,extra-.49,7.54,.72,gun,.12,True,64)
 def unit(name,X,Z,plug=False):
     global papa
     papa=link(name,None,(X,0,Z));w=218 if name in ('Player','Amp','Power','Vent') else 108
-    holes=[]
-    if name in ('Player','Spectrum','Scope'):holes=[rr(54,20.5,98.08,31.08,1.24)]
-    if name=='VU':holes=[rr(x,20.5,47.08,31.08,1.24) for x in (28.5,79.5)]
-    if name=='Player':holes += [circle(pitch+x,P['axis'],btnhole) for x in centers[:3]]
-    if name=='Core':holes=[circle(centers[0],P['axis'],J['bore']/2),circle(centers[1],P['axis'],btnhole),rr(54.5,20.5,25,13,1)]
-    if name=='Power':holes=[circle(centers[0],P['axis'],btnhole)]
-    if name in ('Amp','Vent'):
-        count=27 if name=='Amp' else 52
-        holes=[rr((105 if name=='Amp' else 8)+j*(3.8 if name=='Amp' else 3.95),20.5,1.61,19,.79) for j in range(count)]
-    enclosure(name,w,holes)
+    enclosure(name,w,Z)
     if name=='Player':
         displayRim(54,98,ep)
         for x,key in zip(centers[:3],id22['controls']['player'][:3]):push(pitch+x,key.split()[1])
@@ -596,28 +592,20 @@ def make_meter():
     init=set(S.objects);unit('VU',-54,3.45)
 
     items=set(S.objects)-init
-    for name in ['pan','lid','panel','bridge','meter','board']:
+    for name in ['lid','rear','meter','board','fasteners']:
         sections[name]=link('Assembly / '+name,None)
     for o in items:
         if o.name=='VU':continue
-        if o.name.startswith(('Internal chassis','Folded vented','Side rail','Fastener','Hex socket','Lower pan','Rear panel')):
-            o.hide_render=True;continue
-        if o.name.startswith(('Folded vented','Side rail','Fastener','Hex socket')):group='lid'
-        elif o.name.startswith(('VU | fascia','VU | gasket','Milled','Polished bevel','Hairline')):group='panel'
-        elif o.name.startswith(('Foot','Isolation ring','Lower pan','Rear panel')):group='pan'
-        else:group='meter'
-        o.parent=sections[group]
+        o.parent=sections['meter']
     papa=sections['lid']
-    def fit(file,material,parent,x=54):
-        bpy.ops.wm.stl_import(filepath=str(assets/file),global_scale=.001)
-        obj=bpy.context.object;obj.parent=sections[parent];obj.location=V((x,0,0))
-        obj.data.materials.append(material);chamfer(obj,.086,2)
-    fit('sleeve.stl',lid,'lid')
-    fit('rear-blank.stl',black,'lid')
-    fit('front-carrier.stl',black,'meter')
+    fit_mesh('One-piece extrusion S100','sleeve.stl',54,0,0,extrusion,.109)
+    papa=sections['rear']
+    fit_mesh('Rear blank','rear-blank.stl',54,0,0,collar)
+    papa=sections['meter']
+    papa=sections['fasteners']
+    retention(108,'S100')
     papa=sections['board']
-    tray=matte('Graphite printed PETG',(.027,.029,.031),0,.55)
-    fit('VU-sled.stl',tray,'board',0)
+    fit_mesh('VU-sled','VU-sled.stl',0,0,0,nylon)
     circuit()
     if args.set=='assembly':
         papa=sections['meter']
@@ -625,9 +613,6 @@ def make_meter():
             box('Movement housing',x,13,20.5,46.6,18,30.69,black,.53,1.62)
             cyl('Movement',x,25.9,20.5,13.29,9.4,gun,.33)
             for d in [-1,1]:cyl('Terminal',x+5*d,31.1,20.5,1.55,2.43,brass,.1,False,6)
-        papa=sections['lid']
-        for x in (14,22,84,95):
-            cyl('Port',x,149.4,21,3.97,9.46,gun,.48)
     papa=None
     for key,o in sections.items():o.location=V((-54 if key!='board' else 0,0,3.45))
     for obj in sections['board'].children:
@@ -636,9 +621,12 @@ def make_meter():
 def animate_meter(t,ease):
     if args.set=='assembly':
         u=ease(29.23,34.74)
-        sections['lid'].location.y= .114*(1-u)
-        sections['panel'].location.y=-.036*(1-ease(29.31,31.38))
-        position(cam,(241-100*u,-235-63*u,296-177*u),(0,85-60*u,11+5*u),(0,67-53*u,24),31+21*u,13)
+        slide=.119*(1-u)
+        sections['lid'].location.y=slide
+        sections['rear'].location.y=slide+.052*(1-ease(32.25,34.7))
+        sections['fasteners'].location.y=slide
+        for obj in sections['fasteners'].children:obj.hide_render=True
+        position(cam,(303-109*u,-236-51*u,252-147*u),(0,111-59*u,12+6*u),(0,95-66*u,24),35+22*u,18)
         for c,obj in needles:obj.rotation_euler.y=-.876
     elif args.set=='board':
         u=ease(22,30)
@@ -682,7 +670,7 @@ def scene_arrangement():
     elif args.set in ('desk','front','tactile'):
         unit('Player',-109,92.35);unit('VU',-109,47.90);unit('Scope',1,47.90)
         unit('Core',1,3.45,args.set=='tactile');unit('Spectrum',-109,3.45)
-    elif args.set=='core':unit('Core',-54,3.45,args.shot not in ('jack','face'))
+    elif args.set=='core':unit('Core',-54,3.45,args.shot not in ('jack','face','profile'))
     elif args.set=='duo':unit('Core',-54,3.45,True);unit('VU',-54,47.9)
     elif args.set=='solo':unit('Player',-109,3.45)
     elif args.set=='meter':unit('VU',-54,47.9);unit('Core',-54,3.45,True)
@@ -736,6 +724,8 @@ def camera(i):
         u=min(max((t-a)/(b-a),0),1)
         return u*u*u*(10+u*(6*u-15))
     if args.set=='assembly':animate_meter(t,ease)
+    elif args.shot=='profile':position(cam,(270,-237,194),(0,50,20),(0,43,24),63,16)
+    elif args.shot=='stack':position(cam,(365,-443,275),(0,42,68),(31,34,93),50.5,17)
     elif args.set in ('coreboard','board','powerboard'):
         u=ease(17,29)
         if args.set=='coreboard':position(cam,(-21+79*u,-24,199),(0,100,9),(0,101,18),60,8.2)
@@ -785,7 +775,7 @@ def camera(i):
         position(cam,(84+29*u,-267+8*u,74+3*u),(-5+9*u,-5,14),(-40+70*ease(13.35,15.8),-12,24),70,8.15)
         delta=ease(14.35,16.10)
         barmark.rotation_euler.y=.15+.59*delta
-        obj=bpy.data.objects['Straight knurl'];obj.rotation_euler.y=.59*delta
+        obj=bpy.data.objects['Printed K01'];obj.rotation_euler.y=.15+.59*delta
         readout[0].data.body='−%02d dB'%(24-round(6*delta))
     elif args.set=='core':position(cam,(117,-260,89),(2,-1,21),(24,-6,23),73,7.5)
     elif args.set=='front':position(cam,(0,-650,67),(0,0,67),(0,0,67),90,14)
@@ -798,7 +788,7 @@ def update(i):
     for ch,o in needles:o.rotation_euler.y=1.28*(clock[i][int(ch=='R')]-.71)
     camera(i)
 def render(i):
-    update(i);S.render.filepath=str((out/(f'{args.set}-{i:04d}'+('.jpg' if args.folder=='film' and args.shot!='vu' else '.png'))).resolve())
+    update(i);S.render.filepath=str((out/(f'{args.set}-{i:04d}'+('.jpg' if args.folder in ('film','revfilm') and args.shot!='vu' else '.png'))).resolve())
     start=time.perf_counter()
     bpy.ops.render.render(write_still=True)
     print('t',i,round(time.perf_counter()-start,2),'total',round(time.time()-t0,1),flush=True)
@@ -810,7 +800,7 @@ def start():
     S.camera=cam;cam.data.clip_start=.003;cam.data.clip_end=20;cam.data.dof.aperture_blades=9
     print(len(S.objects),'objects',round(time.time()-t0,2),flush=True)
     if args.save:
-        update(940);bpy.ops.wm.save_as_mainfile(filepath=str((out/f'{args.set}.blend').resolve()),relative_remap=True)
+        update(int(args.frames.split(',')[0].split(':')[0]) if args.frames!='skip' else 940);bpy.ops.wm.save_as_mainfile(filepath=str((out/f'{args.set}.blend').resolve()),relative_remap=True)
     if args.frames=='skip':return
     if ':' in args.frames:
         a,b=map(int,args.frames.split(':'))

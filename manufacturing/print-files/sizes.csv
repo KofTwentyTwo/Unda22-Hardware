@@ -1,0 +1,26 @@
+stock,model,bed_face,x_mm,y_mm,z_mm,solid_cm3
+S100,gauge-12mm,end,95.2,35.2,12.0,10.354
+S100,rear-blank,exterior,108.0,41.0,15.0,18.695
+S100,Core-front,front,108.0,41.0,47.0,35.166
+S100,Scope-front,front,108.0,41.0,47.0,25.978
+S100,Spectrum-front,front,108.0,41.0,47.0,25.978
+S100,VU-front,front,108.0,41.0,47.0,26.549
+S100,Core-sled,base,95.2,109.2,8.0,26.63
+S100,VU-sled,base,95.2,109.2,8.0,26.63
+S101-US,gauge-12mm,end,94.45,30.95,12.0,9.934
+S101-US,rear-blank,exterior,108.0,41.0,15.0,18.695
+S101-US,Core-front,front,108.0,41.0,47.0,35.411
+S101-US,Scope-front,front,108.0,41.0,47.0,26.223
+S101-US,Spectrum-front,front,108.0,41.0,47.0,26.223
+S101-US,VU-front,front,108.0,41.0,47.0,26.793
+S101-US,Core-sled,base,94.45,109.2,8.0,26.425
+S101-US,VU-sled,base,94.45,109.2,8.0,26.425
+D200,gauge-12mm,end,193.2,33.2,12.0,18.418
+D200,rear-blank,exterior,218.0,41.0,15.0,36.724
+D200,Amp-front,front,218.0,41.0,47.0,66.67
+D200,Player-front,front,218.0,41.0,47.0,56.818
+D200,Power-front,front,218.0,41.0,47.0,66.729
+D200,Power-sled,base,193.2,109.2,8.0,53.384
+controls,K01,shaft end,24.62,24.62,12.4,5.376
+controls,B01,flange,13.2,13.197,7.835,0.764
+controls,fit-strip,flat,92.0,20.0,4.0,5.823

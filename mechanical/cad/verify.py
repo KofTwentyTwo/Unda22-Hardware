@@ -23,6 +23,6 @@ for file in sorted(fit.rglob('*.stl')):
         spec=h['stock'][file.parent.name]
         fitWidth=spec['outerWidth']-2*(spec['wall']+h['slideGap'])
         assert math.isclose(mesh.extents[0],fitWidth,abs_tol=.02)
-assert len(sizes)==21, sizes
+assert len(sizes)==35, sizes
 print('Validated',len(sizes),'connected, oriented printable solids')
 for row in sizes:print(*row)
