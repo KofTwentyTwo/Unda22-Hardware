@@ -1,0 +1,107 @@
+// First hardware concepts. Slot counts describe the proposed frame, not a release specification.
+window.UNDA_PRODUCTS = [
+  {
+    id: "core",
+    name: "Core",
+    category: "USB headphone interface",
+    slots: 1,
+    tagline: "Keep the volume dial within reach.",
+    description: "A USB DAC and headphone amplifier for the space beside your keyboard. Adjust the level by feel and check the setting on a small front display.",
+    standalone: "Connect a computer over USB, plug in headphones and use Core’s own power adapter. Any music app can be the source.",
+    expands: "Feed Amp from the volume-controlled line output. A separate meter feed would let the needles keep moving when you turn the headphones down.",
+    build: "Start with a tested audio board and fit your own enclosure, or assemble the board from the published design once the build files are ready.",
+    controls: ["Headphone jack", "Volume dial", "Level display"],
+    decisions: ["Which headphones should set the gain range?", "Should plugging in headphones mute the speakers automatically?"]
+  },
+  {
+    id: "vu",
+    name: "VU",
+    category: "Analog stereo meters",
+    slots: 1,
+    tagline: "Two real needles follow the music.",
+    description: "Watch the left and right channels rise together as the bass comes in. Two softly lit moving needles bring the Windows player’s Stereo VU view onto the desk.",
+    standalone: "Use a spare stereo line output on your existing system and a small DC adapter. VU can be your first module.",
+    expands: "Pair it with Core to watch the source level independently of the headphone volume. Add Spectrum to see which frequencies are driving the needles.",
+    build: "Fit two meter movements, wire the driver board and match the needles using a reference tone. A printable mounting jig would help align the faces.",
+    controls: ["Left and right needles", "Warm backlight", "Calibration trims"],
+    decisions: ["Which meter movements can builders reliably source?", "What input level should place both needles at 0 VU?"]
+  },
+  {
+    id: "spectrum",
+    name: "Spectrum",
+    category: "Digital spectrum analyzer",
+    slots: 1,
+    tagline: "Follow the bass, the lead and the air.",
+    description: "The Windows player’s 24 bands are the starting point for this display. Watch the kick pulse at the low end while the hi-hats flicker at the other.",
+    standalone: "Connect a stereo line source and a DC adapter. The module would analyze the music locally, with the computer screen off.",
+    expands: "Put Spectrum beside VU to compare frequency balance with overall level. Both would follow the same feed from Core.",
+    build: "Mount the display on a controller board, load the firmware and check the bands against a sweep of test tones.",
+    controls: ["24 frequency bands", "Peak markers", "Amber display"],
+    decisions: ["How bright should the display get in daylight?", "Should peak markers clear quickly or linger for a full beat?"]
+  },
+  {
+    id: "scope",
+    name: "Scope",
+    category: "Oscilloscope and vectorscope",
+    slots: 1,
+    tagline: "See how the two channels fit together.",
+    description: "Two traces show the left and right waveforms over time. Alongside them, a stereo vectorscope draws a moving shape that changes as a narrow vocal opens into a wide chorus.",
+    standalone: "Connect a stereo line output and a DC adapter to look at a synth, a mixer or a favorite recording.",
+    expands: "Use Core’s meter feed to follow the same passage on Scope and Spectrum. Watch a stereo effect widen the image while the bass stays centered.",
+    build: "Pair a stereo input board with a display controller. Test both channels together using mono, hard-panned and polarity-inverted signals.",
+    controls: ["Dual waveforms", "Stereo X–Y trace", "Split display"],
+    decisions: ["Should the X–Y view expand to fill the panel?", "Which time scales make individual transients easy to inspect?"]
+  },
+  {
+    id: "player",
+    name: "Player",
+    category: "Linux music player",
+    slots: 2,
+    tagline: "Press Play and leave the laptop closed.",
+    description: "A Linux single-board computer would run the Unda22 engine offline. Press Stay here to hold the groove or Move on to change direction at the next musical turn.",
+    standalone: "Connect Player to powered speakers or a hi-fi amplifier and use its own adapter. The plan is to generate each performance offline, without a phone or account.",
+    expands: "Send the performance to Core for headphones or to Amp for passive speakers. The separate meters can stay in view while the eclipse fills Player’s screen.",
+    build: "Mount a Linux single-board computer behind the display. The design needs a Linux audio output, a control panel and a recovery image.",
+    controls: ["Play / Pause", "Stay here / Release", "Move on"],
+    decisions: ["Can the board play all day without a fan or a dropout?", "Which audio connection should carry the performance to Core?"]
+  },
+  {
+    id: "amp",
+    name: "Amp",
+    category: "Stereo power amplifier",
+    slots: 2,
+    tagline: "Give your passive speakers a place at the desk.",
+    description: "A compact two-channel power amp for the bookshelf speakers you already have. Keep the volume control close to hand on your source or preamp.",
+    standalone: "Connect a source with volume control, a suitable supply and one speaker cable per channel. Allow room for ventilation.",
+    expands: "Pair Amp with Core for a single listening dial, or use Player as the source. Monitor is the proposed matching pair of speakers.",
+    build: "Plan for a tested amplifier board with a metal chassis and heat spreader. Builders could finish the panel and verify the assembled unit under load.",
+    controls: ["Stereo line input", "Channel indicators", "Speaker terminals"],
+    decisions: ["Which speaker loads should the first design support?", "How much heat can the stacked enclosure shed?"]
+  },
+  {
+    id: "power",
+    name: "Power",
+    category: "Shared power supply",
+    slots: 2,
+    tagline: "One wall plug when the stack grows.",
+    description: "Power is an optional way to retire a row of adapters. The aim is a single supply feeding each compatible module through its own short DC lead.",
+    standalone: "Start with individual adapters. Add Power when several modules share a desk or move into a rack.",
+    expands: "The design calls for separate outputs for the listening modules and a dedicated higher-power connection for Amp. Supported combinations still need testing.",
+    build: "The proposed builder version pairs a ready-made external supply with a low-voltage distribution board. We would publish the load limits for each supported configuration.",
+    controls: ["Master switch", "Output indicators", "Voltage display"],
+    decisions: ["Which combinations can run together at full load?", "How should the connectors prevent plugging into the wrong output?"]
+  },
+  {
+    id: "monitor",
+    name: "Monitor",
+    category: "Passive speaker pair",
+    slots: 0,
+    tagline: "A stereo pair for listening up close.",
+    description: "Two compact cabinets with walnut sides and dark baffles, sized for a desk. Place one on either side of the screen and bring the tweeters up to ear height.",
+    standalone: "Use a suitable stereo amplifier and a speaker cable to each cabinet. The speakers need no individual power adapters.",
+    expands: "Add Amp to drive the pair and Core to switch between speakers and headphones. Both cabinets stay outside the equipment rack.",
+    build: "Choose a finished pair or make the cabinets from a shared cut list. A builder package would pair the drivers with a measured crossover design.",
+    controls: ["Separate tweeter", "Bass driver", "Passive crossover"],
+    decisions: ["How close to a wall can the cabinets sit?", "Which drivers can builders source as a matched pair?"]
+  }
+];

@@ -1,0 +1,242 @@
+/* Embedded Blue Hour instrument · Unda22 */
+[data-unda-player] {
+  --up-amber: #f5b775;
+  --up-paper: #f7f6f3;
+  --up-dim: #a9afbb;
+  --up-stroke: #ffffff1c;
+  --up-ink: #0d1016;
+  color: var(--up-paper);
+  display: block;
+  width: 100%;
+  min-width: 0;
+  container: unda-player / inline-size;
+  color-scheme: dark;
+}
+[data-unda-player] *, [data-unda-player] *::before, [data-unda-player] *::after { box-sizing: border-box }
+[data-unda-player] [hidden] { display: none !important }
+[data-unda-player] .up-shell {
+  background: var(--up-ink);
+  border: 1px solid var(--up-stroke);
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+}
+[data-unda-player] button, [data-unda-player] input {
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .15s, color .15s;
+}
+[data-unda-player] button:hover { color: var(--up-paper) }
+[data-unda-player] button:focus-visible,[data-unda-player] input:focus-visible {
+  outline: 2px solid var(--up-amber);
+  outline-offset: 3px;
+}
+[data-unda-player] button svg { display: block; flex: 0 0 auto; width: 19px; height: 19px }
+[data-unda-player] .up-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.58;
+  overflow: hidden;
+  background: #060812;
+}
+[data-unda-player] .up-scene > canvas,
+[data-unda-player] .up-poster {
+  display: block;
+  position: absolute;
+  margin: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-height: none;
+  max-width: none;
+}
+[data-unda-player] .up-title {
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 8% clamp(18px,3cqw,40px) clamp(22px,3cqw,40px);
+  background: linear-gradient(0deg, #04070fc0, #04070f00);
+}
+[data-unda-player] .up-title strong {
+  color: var(--up-paper);
+  font-family: inherit;
+  font-weight: 500;
+  font-size: clamp(24px,3.7cqw,52px);
+  line-height: 1.07;
+  letter-spacing: -.036em;
+}
+[data-unda-player] .up-title span {
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: clamp(12px,1.36cqw,16px);
+  font-weight: 430;
+  color: #d9dce4;
+  letter-spacing: .005em;
+}
+[data-unda-player] .up-title i {
+  width: 3px;
+  height: 3px;
+  background: #ffffff80;
+  border-radius: 50%;
+}
+[data-unda-player]:not([data-visual="eclipse"]) .up-title { display: none }
+[data-unda-player] .up-expand {
+  position: absolute;
+  top: clamp(4px,1.25cqw,18px);
+  right: clamp(4px,1.25cqw,18px);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #e4e6ed;
+  background-color: #06081180;
+}
+[data-unda-player] .up-expand:hover { background-color: #ffffff20 }
+[data-unda-player] .up-deck {
+  border-top: 1px solid var(--up-stroke);
+  padding: 0 clamp(15px,2.7cqw,34px);
+}
+[data-unda-player] .up-transport {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px,2cqw,24px);
+  padding: clamp(12px,1.8cqw,22px) 0;
+}
+[data-unda-player] .up-play {
+  width: clamp(44px,5cqw,56px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  background: var(--up-amber);
+  color: var(--up-ink);
+  border-radius: 50%;
+}
+[data-unda-player] .up-play svg { height: 24px; width: 24px }
+[data-unda-player] .up-play:hover { background: #ffcf9d; color: #070b11 }
+[data-unda-player] .up-time {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .015em;
+  color: var(--up-dim);
+  line-height: 1;
+}
+[data-unda-player] .up-current { color: var(--up-paper) }
+[data-unda-player] .up-track { position: relative; min-width: 0; flex: 1; height: 44px }
+[data-unda-player] .up-track canvas { position: absolute; width: 100%; height: 100%; inset: 0; display: block }
+[data-unda-player] .up-seek {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+  touch-action: pan-y;
+}
+[data-unda-player] .up-track:focus-within { outline: 1px solid var(--up-amber); outline-offset: 3px }
+[data-unda-player] .up-level { display: flex; align-items: center; gap: 3px }
+[data-unda-player] .up-mute { width: 38px; height: 44px; color: var(--up-dim) }
+[data-unda-player] .up-mute svg { width: 22px; height: 22px }
+[data-unda-player] .up-gain {
+  --up-gain: 65%;
+  appearance: none;
+  width: clamp(70px,8cqw,104px);
+  height: 38px;
+  background: linear-gradient(to right, var(--up-paper) var(--up-gain), #494f5c var(--up-gain)) center/100% 3px no-repeat;
+  touch-action: pan-y;
+}
+[data-unda-player] .up-gain::-webkit-slider-thumb {
+  appearance: none; border-radius: 50%; background: var(--up-paper); width: 11px; height: 11px;
+}
+[data-unda-player] .up-gain::-moz-range-thumb { border-radius: 50%; background: var(--up-paper); border: 0; width: 11px; height: 11px }
+[data-unda-player] .up-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--up-stroke);
+  padding: 12px 0;
+}
+[data-unda-player] .up-dj, [data-unda-player] .up-modes {
+  display: flex;
+  align-items: center;
+  font-size: clamp(13px,1.35cqw,15px);
+  line-height: 1.35;
+  gap: clamp(10px,1.5cqw,18px);
+}
+[data-unda-player] .up-label {
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  font-size: 10px;
+  color: var(--up-amber);
+  font-weight: 550;
+  flex-shrink: 0;
+}
+[data-unda-player] .up-cue { color: #c6cad4 }
+[data-unda-player] .up-modes { gap: 3px; flex: none }
+[data-unda-player] .up-modes button {
+  color: var(--up-dim);
+  font-weight: 480;
+  font-size: 13px;
+  gap: 7px;
+  padding: 0 clamp(8px,1.3cqw,15px);
+  min-height: 38px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+[data-unda-player] .up-modes button svg { width: 16px; height: 16px }
+[data-unda-player] .up-modes button:hover { color: var(--up-paper) }
+[data-unda-player] .up-modes button[aria-pressed="true"] {
+  color: var(--up-paper);
+  background: #232731;
+}
+[data-unda-player] .up-modes button[aria-pressed="true"] svg { color: var(--up-amber) }
+[data-unda-player] .up-error { color: #ffcf9d; margin: 0 0 16px; font-size: 14px; line-height: 1.45 }
+[data-unda-player]:fullscreen { display: flex; align-items: stretch; width: 100%; height: 100%; background: #060810 }
+[data-unda-player]:fullscreen .up-shell { flex: 1; border-radius: 0; border: none; display: flex; flex-direction: column }
+[data-unda-player]:fullscreen .up-scene { aspect-ratio: auto; min-height: 0; flex: 1 }
+[data-unda-player]:fullscreen .up-title { display: none }
+@container unda-player (max-width: 825px) {
+  [data-unda-player] .up-dj { display: grid; gap: 4px }
+  [data-unda-player] .up-scene { aspect-ratio: 2.2 }
+}
+@container unda-player (max-width: 655px) {
+  [data-unda-player] .up-scene { aspect-ratio: 1.65 }
+  [data-unda-player] .up-options { flex-direction: column-reverse; gap: 7px; padding-top: 8px }
+  [data-unda-player] .up-modes { width: 100%; justify-content: space-between }
+  [data-unda-player] .up-modes button { min-height: 42px; flex: 1 }
+  [data-unda-player] .up-dj { display: flex; justify-content: center; gap: 9px; min-height: 38px }
+  [data-unda-player] .up-gain { display: none }
+  [data-unda-player] .up-title { gap: 6px; padding-bottom: 16px }
+  [data-unda-player] .up-title strong { font-size: 26px }
+  [data-unda-player] .up-title span { gap: 8px }
+  [data-unda-player] .up-expand { width: 36px; height: 36px }
+  [data-unda-player] .up-mute { width: 32px }
+  [data-unda-player] .up-track { height: 38px }
+}
+@container unda-player (max-width: 410px) {
+  [data-unda-player] .up-transport { gap: 8px }
+  [data-unda-player] .up-time { font-size: 12px }
+  [data-unda-player] .up-modes button { font-size: 12px; gap: 5px; padding: 0 6px }
+  [data-unda-player] .up-dj { font-size: 12px }
+  [data-unda-player] .up-shell { border-radius: 12px }
+  [data-unda-player] .up-modes button svg { width: 14px; height: 14px }
+}
+@container unda-player (max-width: 340px) {
+  [data-unda-player] .up-modes button svg { display: none }
+  [data-unda-player] .up-modes button[aria-pressed="true"] { color: var(--up-amber) }
+  [data-unda-player] .up-mute { width: 29px }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-unda-player] button, [data-unda-player] input { transition: none }
+}
