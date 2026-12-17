@@ -1,0 +1,50 @@
+Core A | settling | ideal closed-loop buffer, maximum volume, 32 ohm loads
+* 11.7 V assumed after D1. Relay switch timing is imposed externally.
+* VCC, input sources and buffers ideal. No IC leakage, slew, limiting, noise or parasitics.
+VREG VCC 0 PWL(0 0 .01 11.7 6 11.7)
+VCTL CTL 0 PWL(0 0 5.01 0 5.0101 1)
+VLEFT LINE_L 0 DC 0 AC 2
+VRIGHT LINE_R 0 DC 0 AC 0
+.model SWNO SW(Ron=0.100 Roff=1e12 Vt=0.55 Vh=0)
+.model SWNC SW(Ron=0.100 Roff=1e12 Vt=-0.45 Vh=0)
+C1 VCC 0 220u
+C3 BIAS 0 1000u
+C6 CAP_L AC_L 1000u
+C7 CAP_R AC_R 1000u
+C2 VCC 0 100n
+C4 ATT_L IN_L 2.2u
+C5 ATT_R IN_R 2.2u
+R1 VCC BIAS 680
+R2 BIAS 0 680
+R3 WIP_L ATT_L 10K
+R5 BIAS IN_L 22K
+R7 DRV_L CAP_L 4.7
+R9 NC_L 0 220
+R15 PH_L 0 470
+R4 WIP_R ATT_R 10K
+R6 BIAS IN_R 22K
+R8 DRV_R CAP_R 4.7
+R10 NC_R 0 220
+R16 PH_R 0 470
+R13 LINE_L FIX_L 100
+R14 LINE_R FIX_R 100
+RPOTL LINE_L 0 10k
+RWIPL LINE_L WIP_L .001
+RMTRL FIX_L 0 47k
+EBUFL DRV_L 0 IN_L 0 1
+SDISL AC_L NC_L 0 CTL SWNC ON
+SOUTL AC_L PH_L CTL 0 SWNO OFF
+RLOADL PH_L 0 32
+RPOTR LINE_R 0 10k
+RWIPR LINE_R WIP_R .001
+RMTRR FIX_R 0 47k
+EBUFR DRV_R 0 IN_R 0 1
+SDISR AC_R NC_R 0 CTL SWNC ON
+SOUTR AC_R PH_R CTL 0 SWNO OFF
+RLOADR PH_R 0 32
+.tran 100u 5.2 0 100u
+.meas tran bias_at_5s find v(bias) at=5.0099
+.meas tran precharge_left find v(ac_l) at=5.0099
+.meas tran peak_out max v(ph_l) from=5.01 to=5.2
+.meas tran low_out min v(ph_l) from=5.01 to=5.2
+.end

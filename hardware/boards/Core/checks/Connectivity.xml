@@ -1,0 +1,990 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>Core-A.kicad_sch</source>
+    <date>2026-12-17T15:50:45-0600</date>
+    <tool>Eeschema 9.0.8+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Unda22  /  Core headphone driver</title>
+        <company>Analogue prototype</company>
+        <rev>A</rev>
+        <date/>
+        <source>Core-A.kicad_sch</source>
+        <comment number="1" value="Bench evaluation only"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>220u</value>
+      <footprint>Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</footprint>
+      <fields>
+        <field name="Part">Panasonic EEUFR1E221</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Polar" description=""/>
+      <property name="Part" value="Panasonic EEUFR1E221"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b8f047f8-9ec5-5e26-a59a-7841889ddba5</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Part">KEMET C0805C104K5RACTU</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Cap" description=""/>
+      <property name="Part" value="KEMET C0805C104K5RACTU"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>918cd8ec-7c12-5259-936b-a83062c6b698</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>1000u</value>
+      <footprint>Capacitor_THT:CP_Radial_D10.0mm_P5.00mm</footprint>
+      <fields>
+        <field name="Part">Panasonic EEUFR1C102</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D10.0mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Polar" description=""/>
+      <property name="Part" value="Panasonic EEUFR1C102"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>33db9f31-e13e-5b85-bb22-83d08c0c8d22</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>2u2</value>
+      <footprint>Capacitor_THT:C_Rect_L7.2mm_W5.0mm_P5.00mm</footprint>
+      <fields>
+        <field name="Part">WIMA MKS2B042201F00JSSD</field>
+        <field name="Footprint">Capacitor_THT:C_Rect_L7.2mm_W5.0mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Cap" description=""/>
+      <property name="Part" value="WIMA MKS2B042201F00JSSD"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f09061bb-3c3c-5835-acd4-63a82af6f8da</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>2u2</value>
+      <footprint>Capacitor_THT:C_Rect_L7.2mm_W5.0mm_P5.00mm</footprint>
+      <fields>
+        <field name="Part">WIMA MKS2B042201F00JSSD</field>
+        <field name="Footprint">Capacitor_THT:C_Rect_L7.2mm_W5.0mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Cap" description=""/>
+      <property name="Part" value="WIMA MKS2B042201F00JSSD"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>897bdacc-3079-5328-91c0-2a557adc7c4b</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>1000u</value>
+      <footprint>Capacitor_THT:CP_Radial_D10.0mm_P5.00mm</footprint>
+      <fields>
+        <field name="Part">Panasonic EEUFR1C102</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D10.0mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Polar" description=""/>
+      <property name="Part" value="Panasonic EEUFR1C102"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>035c9aa6-62b9-506f-84d6-05dfa7b0c315</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>1000u</value>
+      <footprint>Capacitor_THT:CP_Radial_D10.0mm_P5.00mm</footprint>
+      <fields>
+        <field name="Part">Panasonic EEUFR1C102</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D10.0mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Polar" description=""/>
+      <property name="Part" value="Panasonic EEUFR1C102"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ff90bbef-c16e-57dd-b4ff-6291a603f95c</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>SS14</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <fields>
+        <field name="Part">Vishay SS14-E3/61T</field>
+        <field name="Footprint">Diode_SMD:D_SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Schottky" description=""/>
+      <property name="Part" value="Vishay SS14-E3/61T"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c0380327-27dc-5a66-a661-b027b1686fb7</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>SS14</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <fields>
+        <field name="Part">Vishay SS14-E3/61T</field>
+        <field name="Footprint">Diode_SMD:D_SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Schottky" description=""/>
+      <property name="Part" value="Vishay SS14-E3/61T"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>52343c26-c6b9-5995-9e66-9dcc3637d0f9</tstamps>
+    </comp>
+    <comp ref="H1">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Part">NPTH</field>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Mount" description=""/>
+      <property name="Part" value="NPTH"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eac51c2a-8e99-54a3-9181-e98a2df67a23</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Part">NPTH</field>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Mount" description=""/>
+      <property name="Part" value="NPTH"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>87a82181-7d0d-57ce-88ed-239a42a6a63f</tstamps>
+    </comp>
+    <comp ref="H3">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Part">NPTH</field>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Mount" description=""/>
+      <property name="Part" value="NPTH"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>37d5aafd-a36f-581f-b922-5df43f2b6c90</tstamps>
+    </comp>
+    <comp ref="H4">
+      <value>M3</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="Part">NPTH</field>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Mount" description=""/>
+      <property name="Part" value="NPTH"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a7f4b65b-595f-532b-b034-b7bba385749a</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>12 V</value>
+      <footprint>Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Part">JST B2B-XH-A(LF)(SN)</field>
+        <field name="Footprint">Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="XH2" description=""/>
+      <property name="Part" value="JST B2B-XH-A(LF)(SN)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f5faa0a4-228f-5f38-a274-fd5d149ad2c8</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>SOURCE</value>
+      <footprint>Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Part">JST B3B-XH-A(LF)(SN)</field>
+        <field name="Footprint">Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="XH3" description=""/>
+      <property name="Part" value="JST B3B-XH-A(LF)(SN)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eb00ac3d-94ca-5573-8b25-c5f8774a26f3</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>FIXED</value>
+      <footprint>Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Part">JST B3B-XH-A(LF)(SN)</field>
+        <field name="Footprint">Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Tap3" description=""/>
+      <property name="Part" value="JST B3B-XH-A(LF)(SN)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>97aad67c-04c4-59c2-82de-66e2f5973015</tstamps>
+    </comp>
+    <comp ref="J4">
+      <value>LEVEL</value>
+      <footprint>Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical</footprint>
+      <fields>
+        <field name="Part">JST B6B-XH-A(LF)(SN)</field>
+        <field name="Footprint">Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="XH6" description=""/>
+      <property name="Part" value="JST B6B-XH-A(LF)(SN)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2153a31b-430d-564f-874c-a82a07f6751a</tstamps>
+    </comp>
+    <comp ref="J5">
+      <value>ENABLE</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Part">Samtec TSW-102-07-G-S</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Header2" description=""/>
+      <property name="Part" value="Samtec TSW-102-07-G-S"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>268e163f-0f08-557c-b89b-aac39a9d9116</tstamps>
+    </comp>
+    <comp ref="J6">
+      <value>PHONES</value>
+      <footprint>Connector_Wire:SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm</footprint>
+      <fields>
+        <field name="Part">Board pads</field>
+        <field name="Footprint">Connector_Wire:SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Wire3" description=""/>
+      <property name="Part" value="Board pads"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2ce8ee34-7355-5c7c-a195-cafa44c57c76</tstamps>
+    </comp>
+    <comp ref="K1">
+      <value>G6K-2P</value>
+      <footprint>Relay_THT:Relay_DPDT_Omron_G6K-2P</footprint>
+      <fields>
+        <field name="Part">Omron G6K-2P DC12</field>
+        <field name="Footprint">Relay_THT:Relay_DPDT_Omron_G6K-2P</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="G6K_2P" description=""/>
+      <property name="Part" value="Omron G6K-2P DC12"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d84dbd4-d538-533a-acd5-d1b0ef894c37</tstamps>
+    </comp>
+    <comp ref="Q1">
+      <value>MMBT3904</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Part">onsemi MMBT3904LT1G</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="MMBT3904" description=""/>
+      <property name="Part" value="onsemi MMBT3904LT1G"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9f164687-c9a0-5335-a8c4-5e8eb7cf7a76</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>680R</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-07680RL</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-07680RL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>53e6fa40-68c7-54b2-8311-5d13d9b49334</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>680R</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-07680RL</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-07680RL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>83fd9f75-4fc4-53c3-9d28-51df90d2522d</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>10K</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-0710KL</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-0710KL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3c042e44-d3ae-512d-9be3-c3f6cb1fd4a0</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>10K</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-0710KL</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-0710KL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0a2a70e3-8f97-5b4a-a103-aef211a0c9ad</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>22K</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-0722KL</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-0722KL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>50a32b29-574f-5f97-82ee-b1327eb1c5fa</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>22K</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-0722KL</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-0722KL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d0bb4aee-b457-509c-b32a-d1609531cdf6</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>4R7</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-074R7L</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-074R7L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c7e911f3-5ddc-5a76-8ee0-ca7b31c861cd</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>4R7</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-074R7L</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-074R7L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>30615f10-8e5c-5079-bff3-117c54c4f926</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>220R</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-07220RL</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-07220RL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0033245b-de84-5abb-9e71-f8bd15414986</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>220R</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-07220RL</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-07220RL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bfdb7b57-cd0b-5bed-a57d-f5ff06b573fc</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>2K2</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-072K2L</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-072K2L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>93142fbf-180e-5c87-84ae-a91cae290b71</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>100K</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-07100KL</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-07100KL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c0db1e37-a9d2-5bdb-809a-7a8a9b8a3fa8</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-07100RL</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-07100RL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ce5ff9e-42a5-59ef-bacc-47db61910b70</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>100R</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-07100RL</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-07100RL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0808b972-5014-5e3f-ba4f-5cc50897ec51</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>470R</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-07470RL</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-07470RL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fcb06558-2495-545d-9b3a-8b5adf600e05</tstamps>
+    </comp>
+    <comp ref="R16">
+      <value>470R</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Part">Yageo RC1206FR-07470RL</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="Res" description=""/>
+      <property name="Part" value="Yageo RC1206FR-07470RL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>390a9e86-6802-5837-89a1-59f2a31f6ebb</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>OPA1688</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <fields>
+        <field name="Part">TI OPA1688IDR</field>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Core" part="OPA1688" description=""/>
+      <property name="Part" value="TI OPA1688IDR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Core-A.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d0cde9ef-e64f-5550-a148-a1144917d08c</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Core" part="Cap">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">Cap</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Core" part="G6K_2P">
+      <fields>
+        <field name="Reference">K</field>
+        <field name="Value">G6K_2P</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="COIL+" type="passive"/>
+        <pin num="2" name="NC_L" type="passive"/>
+        <pin num="3" name="COM_L" type="passive"/>
+        <pin num="4" name="NO_L" type="passive"/>
+        <pin num="5" name="NO_R" type="passive"/>
+        <pin num="6" name="COM_R" type="passive"/>
+        <pin num="7" name="NC_R" type="passive"/>
+        <pin num="8" name="COIL-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Core" part="Header2">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Header2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Core" part="MMBT3904">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">MMBT3904</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Core" part="Mount">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">Mount</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="Core" part="OPA1688">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">OPA1688</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OUT_R" type="output"/>
+        <pin num="2" name="FB_R" type="input"/>
+        <pin num="3" name="IN_R" type="input"/>
+        <pin num="4" name="V-" type="power_in"/>
+        <pin num="5" name="IN_L" type="input"/>
+        <pin num="6" name="FB_L" type="input"/>
+        <pin num="7" name="OUT_L" type="output"/>
+        <pin num="8" name="V+" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Core" part="Polar">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">Polar</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Core" part="Res">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">Res</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Core" part="Schottky">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">Schottky</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Core" part="Tap3">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Tap3</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Core" part="Wire3">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Wire3</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Core" part="XH2">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">XH2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Core" part="XH3">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">XH3</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Core" part="XH6">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">XH6</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+        <pin num="4" name="" type="passive"/>
+        <pin num="5" name="" type="passive"/>
+        <pin num="6" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Core">
+      <uri>Core.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/AC_L" class="Default">
+      <node ref="C6" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="K1" pin="3" pinfunction="COM_L" pintype="passive"/>
+    </net>
+    <net code="2" name="/AC_R" class="Default">
+      <node ref="C7" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="K1" pin="6" pinfunction="COM_R" pintype="passive"/>
+    </net>
+    <net code="3" name="/ATT_L" class="Default">
+      <node ref="C4" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R3" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="4" name="/ATT_R" class="Default">
+      <node ref="C5" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R4" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="5" name="/BASE" class="Default">
+      <node ref="Q1" pin="1" pinfunction="B" pintype="input"/>
+      <node ref="R11" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R12" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="6" name="/BIAS" class="Default">
+      <node ref="C3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R5" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R6" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="7" name="/CAP_L" class="Default">
+      <node ref="C6" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R7" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="8" name="/CAP_R" class="Default">
+      <node ref="C7" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R8" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="9" name="/COIL" class="Default">
+      <node ref="D2" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="K1" pin="8" pinfunction="COIL-" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="C" pintype="passive"/>
+    </net>
+    <net code="10" name="/DRV_L" class="Default">
+      <node ref="R7" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="FB_L" pintype="input"/>
+      <node ref="U1" pin="7" pinfunction="OUT_L" pintype="output"/>
+    </net>
+    <net code="11" name="/DRV_R" class="Default">
+      <node ref="R8" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="OUT_R" pintype="output"/>
+      <node ref="U1" pin="2" pinfunction="FB_R" pintype="input"/>
+    </net>
+    <net code="12" name="/EN" class="Default">
+      <node ref="J5" pin="1" pintype="passive"/>
+      <node ref="R11" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="13" name="/FIX_L" class="Default">
+      <node ref="J3" pin="1" pintype="passive"/>
+      <node ref="R13" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="14" name="/FIX_R" class="Default">
+      <node ref="J3" pin="3" pintype="passive"/>
+      <node ref="R14" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="15" name="/GND" class="Default">
+      <node ref="C1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="J1" pin="2" pintype="passive"/>
+      <node ref="J2" pin="2" pintype="passive"/>
+      <node ref="J3" pin="2" pintype="passive"/>
+      <node ref="J4" pin="3" pintype="passive"/>
+      <node ref="J4" pin="4" pintype="passive"/>
+      <node ref="J5" pin="2" pintype="passive"/>
+      <node ref="J6" pin="2" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="E" pintype="passive"/>
+      <node ref="R10" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R12" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R15" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R16" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R9" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="V-" pintype="power_in"/>
+    </net>
+    <net code="16" name="/IN_L" class="Default">
+      <node ref="C4" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R5" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="IN_L" pintype="input"/>
+    </net>
+    <net code="17" name="/IN_R" class="Default">
+      <node ref="C5" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R6" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="IN_R" pintype="input"/>
+    </net>
+    <net code="18" name="/LINE_L" class="Default">
+      <node ref="J2" pin="1" pintype="passive"/>
+      <node ref="J4" pin="1" pintype="passive"/>
+      <node ref="R13" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="19" name="/LINE_R" class="Default">
+      <node ref="J2" pin="3" pintype="passive"/>
+      <node ref="J4" pin="6" pintype="passive"/>
+      <node ref="R14" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="20" name="/NC_L" class="Default">
+      <node ref="K1" pin="2" pinfunction="NC_L" pintype="passive"/>
+      <node ref="R9" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="21" name="/NC_R" class="Default">
+      <node ref="K1" pin="7" pinfunction="NC_R" pintype="passive"/>
+      <node ref="R10" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="22" name="/PH_L" class="Default">
+      <node ref="J6" pin="1" pintype="passive"/>
+      <node ref="K1" pin="4" pinfunction="NO_L" pintype="passive"/>
+      <node ref="R15" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="23" name="/PH_R" class="Default">
+      <node ref="J6" pin="3" pintype="passive"/>
+      <node ref="K1" pin="5" pinfunction="NO_R" pintype="passive"/>
+      <node ref="R16" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="24" name="/VCC" class="Default">
+      <node ref="C1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="K1" pin="1" pinfunction="COIL+" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="V+" pintype="power_in"/>
+    </net>
+    <net code="25" name="/VIN" class="Default">
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="J1" pin="1" pintype="passive"/>
+    </net>
+    <net code="26" name="/WIP_L" class="Default">
+      <node ref="J4" pin="2" pintype="passive"/>
+      <node ref="R3" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="27" name="/WIP_R" class="Default">
+      <node ref="J4" pin="5" pintype="passive"/>
+      <node ref="R4" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+  </nets>
+</export>

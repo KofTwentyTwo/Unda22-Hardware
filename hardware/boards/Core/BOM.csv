@@ -1,0 +1,33 @@
+Designators,Qty,Value / function,Manufacturer and part,KiCad footprint or location,Specification
+J1,1,12 V,JST B2B-XH-A(LF)(SN),Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,"Vertical, keyed, 2.50 mm pitch"
+J2,1,SOURCE,JST B3B-XH-A(LF)(SN),Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,"Vertical, keyed, 2.50 mm pitch"
+J3,1,FIXED,JST B3B-XH-A(LF)(SN),Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,"Vertical, keyed, 2.50 mm pitch"
+J4,1,LEVEL,JST B6B-XH-A(LF)(SN),Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,"Vertical, keyed, 2.50 mm pitch"
+J5,1,ENABLE,Samtec TSW-102-07-G-S,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,"0 / 3.3 V active high, common ground"
+J6,1,PHONES,Board pads,Connector_Wire:SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm,Three soldered conductors to panel jack
+D1 D2,2,SS14,Vishay SS14-E3/61T,Diode_SMD:D_SMA,"1 A 40 V SMA, band at pin 1"
+U1,1,OPA1688,TI OPA1688IDR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,"SOIC-8 D, dual audio amplifier"
+K1,1,G6K-2P,Omron G6K-2P DC12,Relay_THT:Relay_DPDT_Omron_G6K-2P,"12 V monostable, pin 1 positive, 2.54 mm pitch"
+Q1,1,MMBT3904,onsemi MMBT3904LT1G,Package_TO_SOT_SMD:SOT-23,"SOT-23 NPN, B E C"
+C1,1,220u,Panasonic EEUFR1E221,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,25 V 8 x 11.5 mm
+C3 C6 C7,3,1000u,Panasonic EEUFR1C102,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,16 V 10 x 16 mm
+C2,1,100n,KEMET C0805C104K5RACTU,Capacitor_SMD:C_0805_2012Metric,X7R 50 V 10%
+C4 C5,2,2u2,WIMA MKS2B042201F00JSSD,Capacitor_THT:C_Rect_L7.2mm_W5.0mm_P5.00mm,2.2 uF PET 50 V 5% P5 mm
+R1 R2,2,680R,Yageo RC1206FR-07680RL,Resistor_SMD:R_1206_3216Metric,1206 thick film 1% 0.25 W
+R3 R4,2,10K,Yageo RC1206FR-0710KL,Resistor_SMD:R_1206_3216Metric,1206 thick film 1% 0.25 W
+R5 R6,2,22K,Yageo RC1206FR-0722KL,Resistor_SMD:R_1206_3216Metric,1206 thick film 1% 0.25 W
+R7 R8,2,4R7,Yageo RC1206FR-074R7L,Resistor_SMD:R_1206_3216Metric,1206 thick film 1% 0.25 W
+R9 R10,2,220R,Yageo RC1206FR-07220RL,Resistor_SMD:R_1206_3216Metric,1206 thick film 1% 0.25 W
+R15 R16,2,470R,Yageo RC1206FR-07470RL,Resistor_SMD:R_1206_3216Metric,1206 thick film 1% 0.25 W
+R11,1,2K2,Yageo RC1206FR-072K2L,Resistor_SMD:R_1206_3216Metric,1206 thick film 1% 0.25 W
+R12,1,100K,Yageo RC1206FR-07100KL,Resistor_SMD:R_1206_3216Metric,1206 thick film 1% 0.25 W
+R13 R14,2,100R,Yageo RC1206FR-07100RL,Resistor_SMD:R_1206_3216Metric,1206 thick film 1% 0.25 W
+H1 H2 H3 H4,4,M3,NPTH,MountingHole:MountingHole_3.2mm_M3,3.2 mm non-plated
+J7,1,6.35 mm TRS,REAN NYS230,Front panel,"Metal nut and washer supplied, wire to J6"
+RV1,1,Dual 10k audio taper,Alps Alpine RK09712200HA candidate,Front panel,"Dual track, six wires to J4. Validate 300 degree travel and knob fit"
+W1,1,J1 mate,JST XHP-2,Harness,Power input
+W2 W3,2,J2 and J3 mates,JST XHP-3,Harness,Mark source and fixed tap separately
+W4,1,J4 mate,JST XHP-6,Harness,Dual volume
+W1-W4,14,Crimp contacts,JST SXH-001T-P0.6,Harness,"24 AWG, verify insulation diameter"
+W5,1,Enable socket,2.54 mm two-way female,Harness,Mark EN end
+W6,3,Jack leads,24 AWG stranded,J6 to J7,Short and strain relieved
