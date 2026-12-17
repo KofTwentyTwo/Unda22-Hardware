@@ -1,0 +1,107 @@
+{
+  "version": "A",
+  "modules": {
+    "Core": [
+      1,
+      "J2",
+      350
+    ],
+    "VU": [
+      1,
+      "J3",
+      200
+    ],
+    "Spectrum": [
+      1,
+      "J4",
+      350
+    ],
+    "Scope": [
+      1,
+      "J5",
+      350
+    ],
+    "Player": [
+      2,
+      "J6",
+      650
+    ],
+    "Amp": [
+      2,
+      "J7",
+      1600
+    ],
+    "Power": [
+      2,
+      null,
+      0
+    ],
+    "Monitor": [
+      0,
+      null,
+      0
+    ]
+  },
+  "budget_mA": 3500,
+  "bus_V": 12,
+  "layouts": {
+    "dorm": [
+      [
+        "Core"
+      ]
+    ],
+    "bench": [
+      [
+        "VU",
+        "Scope"
+      ],
+      [
+        "Spectrum",
+        "Core"
+      ]
+    ],
+    "stack": [
+      [
+        "Player"
+      ],
+      [
+        "VU",
+        "Scope"
+      ],
+      [
+        "Spectrum",
+        "Core"
+      ],
+      [
+        "Amp"
+      ],
+      [
+        "Power"
+      ]
+    ],
+    "shelf": [
+      [
+        "Player"
+      ],
+      [
+        "Amp"
+      ]
+    ],
+    "rack": [
+      [
+        "Player",
+        "VU",
+        "Scope"
+      ],
+      [
+        "Vent",
+        "Spectrum",
+        "Core"
+      ],
+      [
+        "Amp",
+        "Power"
+      ]
+    ]
+  }
+}
