@@ -1,0 +1,96 @@
+Unda22 stereo VU | Rev A | behavioral bench
+* 1.228 Vrms at left, 0.1228 Vrms at right. Initialized near quiescent bias. No supply startup.
+* Generic models only. 10 MHz GBW, open loop gain 1e6 and 20 V/us slew.
+.model signal D(Is=2.5n Rs=0.6 N=1.75 Cjo=3p Tt=4n)
+.model power D(Is=2u Rs=0.15 N=1.08 Cjo=100p)
+.model white D(Is=1e-27 N=2 Rs=20)
+.subckt amp p n o vp vn
+Gerr 0 state value={318.31u*tanh((v(p)-v(n))/.31831)}
+Cdom state 0 15.9155p
+Rdom state 0 1G
+Blim drive 0 v={max(v(vn)+.08,min(v(vp)-.08,v(state)))}
+Rout drive o 10
+Iq vp vn 1m
+.ends
+V1 VIN 0 DC 12
+Vleft L_IN 0 sin(0 1.73665425 1k)
+Vright R_IN 0 sin(0 173.665425m 1k)
+Rml L_M MID 1k
+Rmr R_M MID 1k
+Dled1 L_LED 0 white
+Dled2 R_LED 0 white
+D1 VIN VCC power
+D2 MID VCC power
+R1 VCC MID 1k
+R2 0 MID 1k
+C1 VCC 0 100u
+C2 MID 0 470u
+XU1_0 L_AC L_BUF L_BUF VCC 0 amp
+XU1_1 MID L_INV L_SW VCC 0 amp
+XU1_2 MID L_SUM L_ABS VCC 0 amp
+XU1_3 L_AVG L_FB L_DRV VCC 0 amp
+R101 L_IN L_RC 1k
+C101 L_RC L_AC 470n
+R102 MID L_AC 47k
+R103 L_INV L_BUF 10k
+R104 L_HALF L_INV 10k
+R105 L_BUF L_SUM 20k
+R106 L_HALF L_SUM 10k
+R107 L_ABS L_SUM 20k
+R108 L_ABS L_AVG 82k
+C102 MID L_AVG 1u
+C103 0 VCC 100n
+C104 L_DRV L_FB 47p
+C105 L_ABS L_SUM 10p
+C106 L_INV L_SW 10p
+D101 L_SW L_INV signal
+D102 L_HALF L_SW signal
+R109 MID L_FB 10k
+R110 L_ADJ L_FB 12k
+RV1 L_DRV L_ADJ 15406.4
+R111 L_M L_DRV 56.2k
+R112 VCC L_LED 2.2k
+XU2_0 R_AC R_BUF R_BUF VCC 0 amp
+XU2_1 MID R_INV R_SW VCC 0 amp
+XU2_2 MID R_SUM R_ABS VCC 0 amp
+XU2_3 R_AVG R_FB R_DRV VCC 0 amp
+R201 R_IN R_RC 1k
+C201 R_RC R_AC 470n
+R202 MID R_AC 47k
+R203 R_INV R_BUF 10k
+R204 R_HALF R_INV 10k
+R205 R_BUF R_SUM 20k
+R206 R_HALF R_SUM 10k
+R207 R_ABS R_SUM 20k
+R208 R_ABS R_AVG 82k
+C202 MID R_AVG 1u
+C203 0 VCC 100n
+C204 R_DRV R_FB 47p
+C205 R_ABS R_SUM 10p
+C206 R_INV R_SW 10p
+D201 R_SW R_INV signal
+D202 R_HALF R_SW signal
+R209 MID R_FB 10k
+R210 R_ADJ R_FB 12k
+RV2 R_DRV R_ADJ 15406.4
+R211 R_M R_DRV 56.2k
+R212 VCC R_LED 2.2k
+.ic v(VCC)=11.737 v(MID)=5.8685 v(L_LED)=2.959 v(R_LED)=2.959
++ v(L_AC)=5.8685 v(L_BUF)=5.8685 v(L_INV)=5.8685 v(L_SUM)=5.8685 v(L_FB)=5.8685 v(L_DRV)=5.8685
++ v(R_AC)=5.8685 v(R_BUF)=5.8685 v(R_INV)=5.8685 v(R_SUM)=5.8685 v(R_FB)=5.8685 v(R_DRV)=5.8685
++ v(L_ABS)=5.8685 v(L_SW)=5.8685 v(L_AVG)=5.8685 v(L_HALF)=5.8685 v(L_ADJ)=5.8685
++ v(R_ABS)=5.8685 v(R_SW)=5.8685 v(R_AVG)=5.8685 v(R_HALF)=5.8685 v(R_ADJ)=5.8685
++ v(L_M)=5.8685 v(R_M)=5.8685 v(vin)=12
++ v(xu1_0.state)=5.8685 v(xu1_1.state)=5.8685 v(xu1_2.state)=5.8685 v(xu1_3.state)=5.8685
++ v(xu2_0.state)=5.8685 v(xu2_1.state)=5.8685 v(xu2_2.state)=5.8685 v(xu2_3.state)=5.8685
+.option method=gear reltol=0.00025
+.tran 8u 0.50 0 8u uic
+.meas tran rail_v AVG v(VCC) from=490m to=500m
+.meas tran midpoint_v AVG v(MID) from=490m to=500m
+.meas tran rectifier_v AVG par('v(L_ABS)-v(MID)') from=490m to=500m
+.meas tran left_ua AVG par('1e3*(v(L_M)-v(MID))') from=490m to=500m
+.meas tran right_ua AVG par('1e3*(v(R_M)-v(MID))') from=490m to=500m
+.meas tran left_82ms_ua AVG par('1e3*(v(L_M)-v(MID))') from=81m to=83m
+.meas tran left_300ms_ua AVG par('1e3*(v(L_M)-v(MID))') from=299m to=301m
+.meas tran led_ma AVG par('1e3*(v(VCC)-v(L_LED))/2200') from=490m to=500m
+.end

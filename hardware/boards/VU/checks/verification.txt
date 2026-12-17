@@ -1,0 +1,16 @@
+Nominal 100 uA FSD, 500 to 1500 ohm coils, 0 to 200 ohm sources
+Ideal active stages, 1 kHz sine at 0 VU, all resistor endpoints, 10% C101/C201
+1.228 Vrms, 4096 corners, required RV range 14165.5 to 16836.2 ohm
+2 Vrms, 4096 corners, required RV range 197.9 to 1853.2 ohm
+Default sensitivity lies within the conservative modeled trim span of 275 to 22275 ohms.
+Input high-pass only, 20 Hz relative to passband -0.509 dB
+Input high-pass only, 40 Hz relative to passband -0.133 dB
+Input high-pass only, 100 Hz relative to passband -0.022 dB
+Input high-pass only, 1000 Hz relative to passband -0.000 dB
+PASS left_ua 70.55 [69, 72]
+PASS right_ua 7.0457 [6.9, 7.2]
+PASS left_82ms_ua 44.701 [43, 46]
+PASS left_300ms_ua 68.897 [67, 71]
+PASS led_ma 3.9672 [3, 5]
+PASS peak_mid_excess_v 0.20822 [0, 0.4]
+PASS CAD reports, 92 x 99 mm profile, 135 plated and four unplated holes, 11 fabrication files

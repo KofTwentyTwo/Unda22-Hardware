@@ -1,0 +1,10 @@
+PASS   68 pins checked. Six separate output nets each pass through a branch fuse.
+PASS   Gerber profile 152 x 62 mm, 7 complete layers, 30 paste flashes, return pour, 39 plated drills and 4 M3 holes.
+PASS   36 positive copper segments extracted at 35 um and 70 C. Total external DC load 3.500 A.
+DC estimates at PCB pads only. 2 milliohm lumped common return, cold fuse R x 1.5, 40 milliohm Q1, 2.0 V LED approximation.
+J1_V   Iin_A   Q1_W   TP1_V   Core_V    VU_V    Spectrum_V   Scope_V   Player_V    Amp_V
+11.4000   3.5127   0.4936  11.1579  11.1117  11.1248  11.1008  11.0971  11.0715  11.0886
+12.0000   3.5136   0.4938  11.7578  11.7116  11.7247  11.7007  11.6970  11.6714  11.6885
+12.6000   3.5144   0.4940  12.3578  12.3115  12.3246  12.3007  12.2969  12.2713  12.2885
+PASS   Calculated voltage drop below 400 mV, Q1 below 550 mW, input below 3.55 A for all three modeled operating points.
+The model uses a conducting resistance for Q1. It does not test reverse polarity, startup, hot plugging, fuse clearing, stability or thermal safety.

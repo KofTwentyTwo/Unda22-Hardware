@@ -1,0 +1,2 @@
+* This deck uses native ngspice elements and no external code models.
+set noaskquit

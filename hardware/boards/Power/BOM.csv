@@ -1,0 +1,23 @@
+Refs,Quantity,Value,Manufacturer,Part number,Footprint,Manufacturer link,Assembly
+J1,1,S3P-VH,JST,S3P-VH(LF)(SN),Connector_JST:JST_VH_S3P-VH_1x03_P3.96mm_Horizontal,https://www.jst-mfg.com/product/pdf/eng/eVH.pdf,Fit
+F1,1,5 A FF,Littelfuse,0453005.MR,Fuse:Fuse_Littelfuse-NANO2-451_453,https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1,Fit
+Q1,1,IRF4905PbF,Infineon,IRF4905PbF,Package_TO_SOT_THT:TO-220-3_Vertical,https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf4905-datasheet-en.pdf,Fit
+R1 R8,2,10k,Vishay,CRCW120610K0FKEA,Resistor_SMD:R_1206_3216Metric,https://www.vishay.com/docs/20035/dcrcwe3.pdf,Fit
+D1,1,1N4744A 15 V,onsemi,1N4744A,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf,Fit
+C1,1,470u 25 V,Panasonic,EEU-FR1E471,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1E471,Fit
+C2,1,100n 50 V,KEMET,C315C104K5R5TA,Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm,https://search.kemet.com/component-documentation/download/specsheet/C315C104K5R5TA,Fit
+J2 J3 J4 J5 J6,5,S2B-XH-A,JST,S2B-XH-A(LF)(SN),Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf,Fit
+F2 F3 F4 F5,4,1 A FF,Littelfuse,0453001.MR,Fuse:Fuse_Littelfuse-NANO2-451_453,https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1,Fit
+R2 R3 R4 R5 R6 R7,6,4k7,Vishay,CRCW12064K70FKEA,Resistor_SMD:R_1206_3216Metric,https://www.vishay.com/docs/20035/dcrcwe3.pdf,Fit
+D2 D3 D4 D5 D6 D7,6,Green,Kingbright,WP710A10SGC,LED_THT:LED_D3.0mm,https://www.kingbrightusa.com/images/catalog/spec/wp710a10sgc.pdf,Fit
+F6,1,1.5 A FF,Littelfuse,045301.5MR,Fuse:Fuse_Littelfuse-NANO2-451_453,https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1,Fit
+J7,1,S2P-VH,JST,S2P-VH(LF)(SN),Connector_JST:JST_VH_S2P-VH_1x02_P3.96mm_Horizontal,https://www.jst-mfg.com/product/pdf/eng/eVH.pdf,Fit
+F7,1,2.5 A FF,Littelfuse,045302.5MR,Fuse:Fuse_Littelfuse-NANO2-451_453,https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1,Fit
+TP1,1,BUS_12V,,,TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,,Bare board feature
+TP2,1,GND,,,TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,,Bare board feature
+H1 H2 H3 H4,4,M3,,,MountingHole:MountingHole_3.2mm_M3,,Bare board feature
+J1,1,3-way input cable housing,JST,VHR-3N,,https://www.jst-mfg.com/product/pdf/eng/eVH.pdf,Harness board end only
+J7,1,2-way amplifier cable housing,JST,VHR-2N,,https://www.jst-mfg.com/product/pdf/eng/eVH.pdf,Harness board end only
+J1 J7,4,16 AWG contact,JST,SVH-41T-P1.1,,https://www.jst-mfg.com/product/pdf/eng/eVH.pdf,Harness board end only
+J2-J6,5,2-way output housing,JST,XHP-2,,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf,Harness board end only
+J2-J6,10,22 AWG contact,JST,SXH-001T-P0.6,,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf,Harness board end only

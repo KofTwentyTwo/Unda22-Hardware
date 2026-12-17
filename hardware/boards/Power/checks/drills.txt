@@ -1,0 +1,28 @@
+Drill report for Unda22-Power.kicad_pcb
+Created on 2026-12-17T15:45:23-0600
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  B.Cu                      back
+
+
+Drill file 'Unda22-Power-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.600mm  0.0236"  (1 hole)
+    T2  0.800mm  0.0315"  (2 holes)
+    T3  0.900mm  0.0354"  (12 holes)
+    T4  1.000mm  0.0394"  (14 holes)
+    T5  1.100mm  0.0433"  (5 holes)
+    T6  1.700mm  0.0669"  (5 holes)
+
+    Total plated holes count 39
+
+
+Drill file 'Unda22-Power-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  3.200mm  0.1260"  (4 holes)
+
+    Total unplated holes count 4

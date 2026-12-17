@@ -1,0 +1,2 @@
+* A linear DC sweep using built-in components requires no XSPICE modules.
+set num_threads=1
