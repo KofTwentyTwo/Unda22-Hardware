@@ -113,5 +113,61 @@
       0.25
     ],
     "testCycles": 10000
+  },
+  "housing": {
+    "collar": 32,
+    "rear": 4,
+    "slideGap": 0.4,
+    "stock": {
+      "S100": {
+        "outerWidth": 100,
+        "outerHeight": 40,
+        "wall": 2,
+        "bays": 1,
+        "boards": [
+          "Core",
+          "VU"
+        ]
+      },
+      "S101-US": {
+        "outerWidth": 101.6,
+        "outerHeight": 38.1,
+        "wall": 3.175,
+        "bays": 1,
+        "boards": [
+          "Core",
+          "VU"
+        ]
+      },
+      "D200": {
+        "outerWidth": 200,
+        "outerHeight": 40,
+        "wall": 3,
+        "bays": 2,
+        "boards": [
+          "Power"
+        ]
+      }
+    },
+    "boards": {
+      "Core": [
+        80,
+        70,
+        4,
+        16
+      ],
+      "VU": [
+        92,
+        99,
+        5,
+        17
+      ],
+      "Power": [
+        152,
+        62,
+        5,
+        19
+      ]
+    }
   }
 }

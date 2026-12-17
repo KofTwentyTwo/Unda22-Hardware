@@ -1,0 +1,102 @@
+[
+  {
+    "stock": "S100",
+    "board": "Core",
+    "trayWidth": 95.2,
+    "pcbFront": 70.0,
+    "pcbBottom": 10.9,
+    "pcbRear": 140,
+    "headroom": 10.0,
+    "undersideFixingCenters": [
+      [
+        -12,
+        77
+      ],
+      [
+        12,
+        77
+      ]
+    ],
+    "pcbSideClearance": 8.0
+  },
+  {
+    "stock": "S100",
+    "board": "VU",
+    "trayWidth": 95.2,
+    "pcbFront": 41.0,
+    "pcbBottom": 10.9,
+    "pcbRear": 140,
+    "headroom": 9.0,
+    "undersideFixingCenters": [
+      [
+        -12,
+        77
+      ],
+      [
+        12,
+        77
+      ]
+    ],
+    "pcbSideClearance": 2.0
+  },
+  {
+    "stock": "S101-US",
+    "board": "Core",
+    "trayWidth": 94.45,
+    "pcbFront": 70.0,
+    "pcbBottom": 13.025,
+    "pcbRear": 140,
+    "headroom": 5.75,
+    "undersideFixingCenters": [
+      [
+        -12,
+        77
+      ],
+      [
+        12,
+        77
+      ]
+    ],
+    "pcbSideClearance": 7.625
+  },
+  {
+    "stock": "S101-US",
+    "board": "VU",
+    "trayWidth": 94.45,
+    "pcbFront": 41.0,
+    "pcbBottom": 13.025,
+    "pcbRear": 140,
+    "headroom": 4.75,
+    "undersideFixingCenters": [
+      [
+        -12,
+        77
+      ],
+      [
+        12,
+        77
+      ]
+    ],
+    "pcbSideClearance": 1.625
+  },
+  {
+    "stock": "D200",
+    "board": "Power",
+    "trayWidth": 193.2,
+    "pcbFront": 78.0,
+    "pcbBottom": 11.9,
+    "pcbRear": 140,
+    "headroom": 5.0,
+    "undersideFixingCenters": [
+      [
+        -12,
+        77
+      ],
+      [
+        12,
+        77
+      ]
+    ],
+    "pcbSideClearance": 21.0
+  }
+]
