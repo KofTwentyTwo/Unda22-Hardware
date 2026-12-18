@@ -1,14 +1,47 @@
 """Audit the actual netlist and exports. Extract positive trace DC resistance for ngspice."""
 from parts import *
-import os,re,subprocess,xml.etree.ElementTree as ET,zipfile
+import os,re,subprocess,xml.etree.ElementTree as ET
 import pcbnew as pcb
+from xml.sax.saxutils import escape
+from OCP.STEPControl import STEPControl_Reader
+from OCP.IFSelect import IFSelect_RetDone
+from OCP.BRepBndLib import BRepBndLib
+from OCP.Bnd import Bnd_Box
 check=BASE/"checks"
 fab=BASE/"fabrication"
 audit=[]
 def log(s):
     audit.append(s)
     print(s)
-xml=ET.parse(check/"Power.xml")
+# Strip host paths only, without changing KiCad's pin/net data.
+netlist=check/"Power.xml"
+symbols=escape(os.environ["KICAD9_SYMBOL_DIR"].rstrip("/"))
+netlist.write_text(netlist.read_text().replace(escape(str(BASE))+'/', '')
+                   .replace(symbols+'/', '${KICAD9_SYMBOL_DIR}/'))
+xml=ET.parse(netlist)
+for comp in xml.findall("components/comp"):
+    ref=comp.get("ref")
+    assert comp.findtext("footprint")==parts[ref][2],ref
+    if parts[ref][5]:
+        assert comp.findtext("fields/field[@name='MPN']")==parts[ref][5],ref
+fitted={ref for ref,data in parts.items() if data[5]}
+step=check/"Power-A1.step"
+# KiCad / Open CASCADE add incidental trailing spaces to ASCII drawings.
+def trim(path):
+    path.write_text(re.sub(r"[ \t]+$", "", path.read_text(), flags=re.M))
+
+trim(step)
+trim(check/"Assembly.svg")
+models=re.findall(r"NEXT_ASSEMBLY_USAGE_OCCURRENCE\('\d+','([A-Z]+\d+)'",step.read_text())
+assert sorted(fitted)==sorted(models),fitted.symmetric_difference(models)
+reader=STEPControl_Reader()
+assert reader.ReadFile(str(step))==IFSelect_RetDone and reader.TransferRoots()>0
+bb=Bnd_Box()
+BRepBndLib.AddOptimal_s(reader.OneShape(),bb,False,False)
+x0,y0,z0,x1,y1,z1=[round(v,3) for corner in (bb.CornerMin(),bb.CornerMax()) for v in corner.Coord()]
+assert (x0,y0,x1,y1)==(0,-62,152,0) and z0>=-2 and 22.5 < z1 <= 1.6+22
+log(f"PASS   {len(fitted)} fitted references in STEP. Envelope X {x0} to {x1}, Y {y0} to {y1}, Z {z0} to {z1} mm.")
+log("STEP omits mated harnesses and fasteners. Q1, VH, fuses and C2 use clearance models.")
 mapping={}
 for n in xml.findall("./nets/net"):
     for node in n:
@@ -77,6 +110,7 @@ src+=["wrdata sweep.txt supply pq j1 j2 j3 j4 j5 j6 j7","quit",".endc",".end"]
 (check/"distribution.cir").write_text("\n".join(src)+"\n")
 proc=subprocess.run(["ngspice","-n","-b","distribution.cir"],cwd=check,env={**os.environ,"SPICE_SCRIPTS":str(BASE/"source")},text=True,capture_output=True,check=True)
 assert "error" not in proc.stderr.lower(),proc.stderr
+trim(check/"sweep.txt")
 rows=(check/"sweep.txt").read_text().splitlines()[1:]
 assert len(rows)==3
 for row in rows:
@@ -87,6 +121,8 @@ for row in rows:
 log("PASS   Calculated voltage drop below 400 mV, Q1 below 550 mW, input below 3.55 A for all three modeled operating points.")
 log("The model uses a conducting resistance for Q1. It does not test reverse polarity, startup, hot plugging, fuse clearing, stability or thermal safety.")
 (check/"verification.txt").write_text("\n".join(audit)+"\n")
-with zipfile.ZipFile(BASE/(NAME+"-RevA-Gerbers.zip"),"w",compression=zipfile.ZIP_DEFLATED) as z:
-    for path in sorted(fab.iterdir()):
-        if path.suffix in {".gbr",".drl",".gbrjob"}: z.write(path,path.name)
+
+# Check actual plotted line apertures, including polarity marks from library graphics.
+silk, = fab.glob("*-F_Silkscreen.*")
+widths = [float(x) for x in re.findall(r"^%ADD[0-9]+C,([.0-9]+)\*%",silk.read_text(),re.M)]
+assert min(widths) >= .15, widths

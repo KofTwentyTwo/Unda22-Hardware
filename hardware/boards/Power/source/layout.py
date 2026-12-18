@@ -8,6 +8,8 @@ def pos(x,y):
     return p.VECTOR2I(mm(70+x),mm(70+y))
 def xy(v):
     return round(p.ToMM(v.x)-70,5),round(p.ToMM(v.y)-70,5)
+# Fixed, board-specific seed keeps generated KiCad item IDs stable.
+p.KIID.SeedGenerator(220201)
 b=p.BOARD()
 b.SetCopperLayerCount(2)
 d=b.GetDesignSettings()
@@ -16,7 +18,7 @@ d.SetGridOrigin(pos(0,0))
 d.SetBoardThickness(mm(1.6))
 tb=b.GetTitleBlock()
 tb.SetTitle("Unda22   /   Power")
-tb.SetRevision("A")
+tb.SetRevision("A1")
 tb.SetDate("2026-12-17")
 b.SetTitleBlock(tb)
 nets={}
@@ -30,10 +32,14 @@ positions=[]
 def place(ref,x,y,a,rx,ry):
     sym,val,fp,names,mfr,mpn,source=parts[ref]
     lib,name=fp.split(":")
-    f=p.FootprintLoad(str(Path(os.environ["KICAD9_FOOTPRINT_DIR"])/(lib+".pretty")),name)
+    directory=BASE/"Power.pretty" if lib in ("Power","Connector_Power") else Path(os.environ["KICAD9_FOOTPRINT_DIR"])/(lib+".pretty")
+    f=p.FootprintLoad(str(directory),name)
     if not f: raise ValueError(fp)
     f.SetFPID(p.LIB_ID(lib,name))
     f.SetPath(p.KIID_PATH("/"+uid(ref)))
+    if ref.startswith("F") or ref in ("J1","J7"):
+        model="453" if ref.startswith("F") else val
+        f.Models()[0].m_Filename="${KIPRJMOD}/models/"+model+".step"
     f.SetReference(ref)
     f.SetValue(val)
     f.SetPosition(pos(x,y))
@@ -42,14 +48,14 @@ def place(ref,x,y,a,rx,ry):
     if rx is None: t.SetVisible(False)
     else:
         t.SetTextAngleDegrees(0)
-        t.SetTextSize(p.VECTOR2I(mm(0.93),mm(0.93)))
+        t.SetTextSize(p.VECTOR2I(mm(1.0),mm(1.0)))
         t.SetTextThickness(mm(.15))
         t.SetPosition(pos(rx,ry))
     b.Add(f)
     for pad in f.Pads():
         if pad.GetNumber():
             pad.SetNet(nets[names[int(pad.GetNumber())-1]])
-    positions.append((ref,val,mpn,fp,x,y,a))
+    positions.append((ref,val,mpn,fp,x,y,a,"top","bare" if not mpn else "smt" if ref[0] in "FR" else "manual"))
     return f
 def pin(ref,i):
     return xy(b.FindFootprintByReference(ref).FindPadByNumber(str(i)).GetPosition())
@@ -73,6 +79,7 @@ def line(a,z,w=.18,layer=p.F_SilkS):
     b.Add(l)
 def text(s,x,y,h=1.15,w=.18):
     t=p.PCB_TEXT(b)
+    h,w=max(h,1.0),max(w,.15)
     t.SetText(s)
     t.SetLayer(p.F_SilkS)
     t.SetPosition(pos(x,y))
@@ -84,7 +91,7 @@ for q,r in zip(outline,outline[1:]): line(q,r,.05,p.Edge_Cuts)
 for i,(x,y) in enumerate([(5,5),(147,5),(147,57),(5,57)],1): place(f"H{i}",x,y,0,None,None)
 place("J1",21,14.6,180,9.3,13.3)
 place("F1",21,24.5,-90,16.3,23.4)
-place("Q1",18.46,36,0,20.9,39.1)
+place("Q1",18.46,36,0,20.9,40.0)
 place("R1",11,36,180,11,33.7)
 place("D1",23.54,44,180,18.5,47.1)
 place("C1",36,45,0,38.5,52)
@@ -139,7 +146,8 @@ line((28,2),(28,30),.23)
 line((11,54),(141,54),.23)
 text("12 V DC    /    3.5 A TOTAL LOAD    /    ISOLATED SUPPLY ONLY",76,57.75,1.33,.22)
 text("UNDA22",96,45.4,3.5,.58)
-text("POWER    /    A",128,45.45,2,.33)
+text("POWER    /    A1",128,45.45,2,.33)
+text("BENCH-01",128,41.25,1.15,.18)
 text("SIX FUSED OUTPUTS     +     COMMON RETURN",110,50.3,1.05,.17)
 wave=[(70,45.5),(72,45.5),(73,42.5),(75,48.5),(76,45.5),(78,45.5)]
 for x,y in zip(wave,wave[1:]): line(x,y,.52)
@@ -157,13 +165,30 @@ for x,y in [(1,10),(10,10),(10,1),(142,1),(142,10),(151,10),(151,52),(142,52),(1
     o.Append(pt.x,pt.y)
 b.Add(z)
 assert len(positions)==len(parts)
-p.SaveBoard(str(BASE/(NAME+".kicad_pcb")),b)
+assert p.SaveBoard(str(BASE/(NAME+".kicad_pcb")),b,True)  # Leave the project rules intact.
+# KiCad 9 does not expose BOARD_STACKUP setters via pcbnew.
+# Insert the design stack before the reload and refill so the job comes from KiCad.
+board_file=BASE/(NAME+".kicad_pcb")
+data=board_file.read_text()
+assert data.count("(setup\n")==1
+stack="""(stackup
+        (layer "F.SilkS" (type "Top Silk Screen") (color "White"))
+        (layer "F.Paste" (type "Top Solder Paste"))
+        (layer "F.Mask" (type "Top Solder Mask") (color "Green") (thickness 0.01))
+        (layer "F.Cu" (type "copper") (thickness 0.035))
+        (layer "dielectric 1" (type "core") (thickness 1.51) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
+        (layer "B.Cu" (type "copper") (thickness 0.035))
+        (layer "B.Mask" (type "Bottom Solder Mask") (color "Green") (thickness 0.01))
+        (layer "B.Paste" (type "Bottom Solder Paste"))
+        (layer "B.SilkS" (type "Bottom Silk Screen"))
+        (copper_finish "ENIG") (dielectric_constraints no))"""
+board_file.write_text(data.replace("(setup\n","(setup\n"+stack+"\n"))
 b=p.LoadBoard(str(BASE/(NAME+".kicad_pcb")))
 b.BuildConnectivity()
 p.ZONE_FILLER(b).Fill(b.Zones())
-p.SaveBoard(str(BASE/(NAME+".kicad_pcb")),b)
+assert p.SaveBoard(str(BASE/(NAME+".kicad_pcb")),b,True)  # Leave the project rules intact.
 with (BASE/"Placement.csv").open("w",newline="") as stream:
-    w=csv.writer(stream)
-    w.writerow(["Reference","Value","Part number","Footprint","Origin X mm right","Origin Y mm forward","Angle degrees CCW"])
+    w=csv.writer(stream,lineterminator="\n")
+    w.writerow(["Reference","Value","Part number","Footprint","Origin X mm right","Origin Y mm forward","Angle degrees CCW","Side","Assembly"])
     w.writerows(positions)
 bom()

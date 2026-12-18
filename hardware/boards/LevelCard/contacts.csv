@@ -1,0 +1,7 @@
+J4,Wire,Net,Pot_pin,Pad_X_mm,Pad_Y_mm
+1,W1,LINE_L,3,15.5,2.2
+2,W2,WIP_L,2,8,2.2
+3,W3,LOW_L,1,3,2.2
+4,W4,LOW_R,4,5.5,2.2
+5,W5,WIP_R,5,10.5,2.2
+6,W6,LINE_R,6,13,2.2

@@ -1,6 +1,6 @@
 """Offline grid router for this board. Output is verified separately with KiCad DRC."""
 from design import *
-import heapq, json, time
+import heapq, json, math, time
 G=5
 W,H=92*G,99*G
 N=W*H
@@ -47,17 +47,22 @@ segments=[]
 vias=[]
 def seg(net,x,y,x1,y1,s):
     if (x,y)!=(x1,y1):
-        segments.append([nets[net],x,y,x1,y1,s,trace_r*2])
+        segments.append([nets[net], *(round(k,5) for k in (x,y,x1,y1)),s,trace_r*2])
 def drill(net,x,y):
-    vias.append([nets[net],x,y])
+    vias.append([nets[net],round(x,5),round(y,5)])
     mark(x,y,via_r,net,pad=True)
-# Give each negative rail pin its own return down into the back plane.
-for x in [23,69]:
-    gn=nets.index('GND')
-    seg(gn,x+2.7,44,x+4.4,44,0)
-    drill(gn,x+4.4,44)
-    for i in range(14,23):
-        mark(x+i/G,44,trace_r,gn,0)
+# Stitch each front-side ground pad to the return plane independently.
+gn=nets.index('GND')
+for a in pins['GND']:
+    if a['hole']:
+        continue
+    x,y=a['x'],a['y']
+    dx=1.70 if a['ref'].startswith('U') else -1.80
+    assert not via[round((x+dx)*G)+round(y*G)*W],pid(a)
+    seg(gn,x,y,x+dx,y,0)
+    drill(gn,x+dx,y)
+    for j in range(11):
+        mark(x+dx*j/10,y,trace_r,gn,0)
 dirs=[1,W+1,W,W-1,-1,-W-1,-W,1-W]
 def path(a,b):
     net=nets.index(a['net'])
@@ -131,7 +136,7 @@ for net,pp in pins.items():
         done.append(b)
         remain.remove(b)
 t=time.time()
-for d,a,b in sorted(tasks):
+for d,a,b in sorted(tasks,key=lambda t: (not points[t[1]]['net'].endswith(('LIM0','LIM1','LIM2','LIM3','LIM4','LIM5')), t)):
     path(points[a],points[b])
 print('Routed',len(tasks),'pairs with',len(segments),'segments and',len(vias),'vias in',round(time.time()-t,2),'s')
 Path('source/routes.json').write_text(json.dumps([segments,vias],indent=1))

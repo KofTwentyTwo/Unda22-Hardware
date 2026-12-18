@@ -19,3 +19,9 @@ node_modules/
 .vscode/
 .DS_Store
 Thumbs.db
+*.zip
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+/media/film/assets/*.stl

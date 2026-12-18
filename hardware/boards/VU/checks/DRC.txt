@@ -1,6 +1,6 @@
 ** Drc report for Unda22-VU.kicad_pcb **
-** Created on 2026-12-17T15:45:10-0600 **
-** Report includes: Errors, Warnings **
+** Created on 2026-12-17T21:21:30-0600 **
+** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
 

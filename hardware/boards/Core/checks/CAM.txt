@@ -1,7 +1,8 @@
-Gerbonara 1.6.3 independent CAM import
-80 x 70 mm centerline profile. Four mounting holes agree with the mechanical drawing.
-54 plated centers coincide with flashes on both copper layers. No plated pad at any mounting center.
-49 SMT centers match the paste file and correspond to top mask openings.
-All emitted X2 pad net names agree with the design.
-Parser advisories for G90 after the Excellon header in 2 files. KiCad specifies absolute mode before the first drill hit. Parsed locations matched the copper layers.
-This alignment check does not replace a fabricator DFM review or electrical testing.
+Core-A rev A1 | KiCad 9.0.8+dfsg-1 and Gerbonara 1.6.3
+80 x 70 mm centerline. Two 35 um outer layers on FR4, 1.6 mm stack and ENIG in job.
+41 references reconciled to BOM and placement, including 21 surface mount parts.
+91 X2 pad identities and net names match CAD. Both copper layers and mask openings checked.
+57 plated drills (vias = 15), 4 NPTH and 49 top paste apertures checked.
+115 track strokes and every filled polygon perimeter matched CAD.
+2 G90 post-header advisories. Absolute mode precedes drill data. All coordinates matched.
+Limited file comparison. Supplier CAM, finished dimensions, assembly fit and test remain open.

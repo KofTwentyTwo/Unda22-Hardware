@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>LevelCard.kicad_sch</source>
+    <date>2026-12-17T21:38:08-0600</date>
+    <tool>Eeschema 9.0.8+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Unda22 / LevelCard</title>
+        <company/>
+        <rev>01</rev>
+        <date/>
+        <source>LevelCard.kicad_sch</source>
+        <comment number="1" value="Unpowered first article - wiring and fit verification only"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="H1">
+      <value>Hole1.7</value>
+      <footprint>Unda22Dock:Hole1.7</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:Hole1.7</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="Hole1.7" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="LevelCard.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9466dd1f-f089-502d-8677-146f6e3d6d03</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>Hole1.7</value>
+      <footprint>Unda22Dock:Hole1.7</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:Hole1.7</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="Hole1.7" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="LevelCard.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>00226670-a2a1-5c8e-838c-6c5973646bfc</tstamps>
+    </comp>
+    <comp ref="RV1">
+      <value>RK09712200HA</value>
+      <footprint>Unda22Dock:RK09712200HA</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:RK09712200HA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="RK09712200HA" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="LevelCard.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2bbfbf0b-70a8-5943-b168-65f8ce649ec6</tstamps>
+    </comp>
+    <comp ref="W1">
+      <value>Wire</value>
+      <footprint>Unda22Dock:Wire</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:Wire</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="LevelCard.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7ff8532a-11c1-551b-abc5-a6401f24b907</tstamps>
+    </comp>
+    <comp ref="W2">
+      <value>Wire</value>
+      <footprint>Unda22Dock:Wire</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:Wire</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="LevelCard.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>473ec587-590b-5bc2-8e14-7563b59c00a6</tstamps>
+    </comp>
+    <comp ref="W3">
+      <value>Wire</value>
+      <footprint>Unda22Dock:Wire</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:Wire</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="LevelCard.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2fc8de62-71af-5f56-bad2-b72c157aa510</tstamps>
+    </comp>
+    <comp ref="W4">
+      <value>Wire</value>
+      <footprint>Unda22Dock:Wire</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:Wire</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="LevelCard.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7fa732c1-93f0-5944-a4d1-1e7f1a879d00</tstamps>
+    </comp>
+    <comp ref="W5">
+      <value>Wire</value>
+      <footprint>Unda22Dock:Wire</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:Wire</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="LevelCard.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e9103f7a-7272-5f7c-b051-8e61e50ad1e7</tstamps>
+    </comp>
+    <comp ref="W6">
+      <value>Wire</value>
+      <footprint>Unda22Dock:Wire</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:Wire</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="Wire" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="LevelCard.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d7d3915-1f31-5907-8047-890a965a6513</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Unda22Dock" part="Hole1.7">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">Hole1.7</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="Unda22Dock" part="RK09712200HA">
+      <fields>
+        <field name="Reference">RV</field>
+        <field name="Value">RK09712200HA</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+        <pin num="4" name="" type="passive"/>
+        <pin num="5" name="" type="passive"/>
+        <pin num="6" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22Dock" part="Wire">
+      <fields>
+        <field name="Reference">W</field>
+        <field name="Value">Wire</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Unda22Dock">
+      <uri>Unda22Dock.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/LINE_L" class="Default">
+      <node ref="RV1" pin="3" pintype="passive"/>
+      <node ref="W1" pin="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/LINE_R" class="Default">
+      <node ref="RV1" pin="6" pintype="passive"/>
+      <node ref="W6" pin="1" pintype="passive"/>
+    </net>
+    <net code="3" name="/LOW_L" class="Default">
+      <node ref="RV1" pin="1" pintype="passive"/>
+      <node ref="W3" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="/LOW_R" class="Default">
+      <node ref="RV1" pin="4" pintype="passive"/>
+      <node ref="W4" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="/WIP_L" class="Default">
+      <node ref="RV1" pin="2" pintype="passive"/>
+      <node ref="W2" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="/WIP_R" class="Default">
+      <node ref="RV1" pin="5" pintype="passive"/>
+      <node ref="W5" pin="1" pintype="passive"/>
+    </net>
+  </nets>
+</export>

@@ -1,16 +1,44 @@
-Nominal 100 uA FSD, 500 to 1500 ohm coils, 0 to 200 ohm sources
-Ideal active stages, 1 kHz sine at 0 VU, all resistor endpoints, 10% C101/C201
-1.228 Vrms, 4096 corners, required RV range 14165.5 to 16836.2 ohm
-2 Vrms, 4096 corners, required RV range 197.9 to 1853.2 ohm
-Default sensitivity lies within the conservative modeled trim span of 275 to 22275 ohms.
-Input high-pass only, 20 Hz relative to passband -0.509 dB
-Input high-pass only, 40 Hz relative to passband -0.133 dB
-Input high-pass only, 100 Hz relative to passband -0.022 dB
-Input high-pass only, 1000 Hz relative to passband -0.000 dB
-PASS left_ua 70.55 [69, 72]
-PASS right_ua 7.0457 [6.9, 7.2]
-PASS left_82ms_ua 44.701 [43, 46]
-PASS left_300ms_ua 68.897 [67, 71]
-PASS led_ma 3.9672 [3, 5]
-PASS peak_mid_excess_v 0.20822 [0, 0.4]
-PASS CAD reports, 92 x 99 mm profile, 135 plated and four unplated holes, 11 fabrication files
+KiCad 9.0.8+dfsg-1 B. Zero ERC, DRC, open or parity findings. No ignored DRC rules or exclusions.
+82 PCB references, 175 numbered pads. XML, board and model assignments agree.
+J4/J5 returns ground. Both drivers go through wiper-strapped 5 k trim and six unbranched 5.23 k sections.
+Front only, no vias, total segment lengths mm including branches. L_SNS 4.08, L_INV 30.28, L_FB 16.43, L_SUM 26.77
+Front only, no vias, total segment lengths mm including branches. R_SNS 4.08, R_INV 30.28, R_FB 16.43, R_SUM 26.77
+Analysis only. 32768 ideal 1 kHz sine corners, 1.228 Vrms before 0 to 200 ohms.
+Resistance +/-0.2% guard, input film +/-5%, 585 to 715 ohms, MID 5.0 to 6.5 V.
+200 uA trim 781.9 to 1987.3 ohms. Required +3 dB output 9.5740 V max.
+Worst absolute DC from difference ratio error alone 45.07 mV before output clipping.
+Low-line budget 11.0 minus 0.60 diode and 0.50 amplifier allowance leaves 0.3260 V.
+Upper bound at 12.6 V and one section shorted, zero trim and zero load resistance 482.801 uA.
+Input high-pass at 20 Hz, -0.4861 dB relative to passband. No detector dynamics.
+Input high-pass at 1000 Hz, -0.0002 dB relative to passband. No detector dynamics.
+Input high-pass at 20000 Hz, -0.0000 dB relative to passband. No detector dynamics.
+Simulations only. ngspice-45.2
+left_ua 199.607 inside [197, 203]
+right_ua 19.9356 inside [19, 21]
+left_99ms_ua 126.045 inside [120, 133]
+left_300ms_ua 190.049 inside [186, 194]
+rail_v 11.7508 inside [11.4, 12]
+midpoint_v 5.84273 inside [5.7, 6.0]
+rectifier_v 1.05574 inside [1.04, 1.07]
+driver_v 6.68285 inside [6.5, 6.9]
+649 ohm DC fixture. Intact 394.166 uA, one resistor short 471.086 uA.
+HOLD. Imposed 12.6 V downstream of protection gives 19.41 mA. Require isolated wiring.
+Envelope peak_mid_excess_v 0.187211 to 0.187222 inside [0, 0.35]
+Envelope filter_residual_v 0.0337629 to 0.106126 inside [-0.001, 0.15]
+Envelope start_ua 56.3338 to 61.7605 inside [40, 80]
+Envelope stop_ua 11.9525 to 15.1665 inside [0, 30]
+Envelope low_line_ua 200.151 to 200.171 inside [197, 203]
+Envelope plus_three_ua 282.533 to 282.536 inside [279, 286]
+Envelope envelope_max_ua 306.121 to 306.252 inside [300, 320]
+Envelope rail_end_v 0.000206452 to 0.000206805 inside [-0.001, 0.01]
+Envelope mid_end_v 0.00028272 to 0.000283216 inside [-0.001, 0.01]
+FAIL for direct application of power. The fast start exceeds the unchanged 20 uA quiet stop.
+Quiet 12 V, 0.01 s both directions, trim 5k. Start 50.836 uA, stop 11.505 uA. L/R simulated. FAIL
+Quiet 12 V, 0.01 s both directions, trim 1451. Start 56.225 uA, stop 12.724 uA. L/R simulated. FAIL
+Quiet 12 V, 1 s both directions, trim 1451. Start 24.745 uA, stop 21.920 uA. L/R simulated. FAIL
+Quiet 12 V, 3 s both directions, trim 1451. Start 8.475 uA, stop 7.947 uA. L/R simulated. Below 20 uA in model only.
+Quiet 12 V, 3 s both directions, trim 5k. Start 7.663 uA, stop 7.186 uA. L/R simulated. Below 20 uA in model only.
+4 V/s 12.6 V, near-zero trim, 32 capacitor cases. start 7.912 to 9.808 uA.
+4 V/s 12.6 V, near-zero trim, 32 capacitor cases. stop 7.358 to 9.266 uA.
+HOLD. Need physical 4 V/s ramp and abrupt supply loss evidence. 20 uA stop unchanged.
+The average-envelope model assumes ideal stages outside their valid voltage range. Actual startup, movement and EMC are unverified.

@@ -1,0 +1,8 @@
+Unda22-VU rev B | KiCad 9.0.8+dfsg-1 and Gerbonara 1.6.3
+92 x 99 mm centerline. Two 35 um outer layers on FR4, 1.6 mm stack and ENIG in job.
+82 references reconciled to BOM and placement, including 50 surface mount parts.
+175 X2 pad identities and net names match CAD. Both copper layers and mask openings checked.
+79 plated drills (vias = 28), 4 NPTH and 124 top paste apertures checked.
+325 track strokes and every filled polygon perimeter matched CAD.
+2 G90 post-header advisories. Absolute mode precedes drill data. All coordinates matched.
+Limited file comparison. Supplier CAM, finished dimensions, assembly fit and test remain open.

@@ -11,7 +11,7 @@ for code in ["S100", "D200"]:
     body = cq.importers.importStep(str(folder / "sleeve.step"))
     cq.exporters.export(body, str(root / "assets" / (prefix + "sleeve.stl")),
                         tolerance=.025, angularTolerance=.08)
-    for name in ["rear-blank.stl"]:
+    for name in ["front-carrier.stl", "rear-blank.stl"]:
         shutil.copyfile(folder / name, root / "assets" / (prefix + name))
     for front in folder.glob("*-front.stl"):
         shutil.copyfile(front, root / "assets" / front.name)

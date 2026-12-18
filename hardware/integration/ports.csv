@@ -1,0 +1,9 @@
+Circuit,From,From_pin,From_net,To,To_pin,To_net,Disposition
+Left,Core.J3,1,FIX_L,VU.J2,1,L_IN,cold continuity
+L_return,Core.J3,2,GND,VU.J2,2,GND,cold continuity
+R_return,Core.J3,2,GND,VU.J3,2,GND,cold continuity
+Right,Core.J3,3,FIX_R,VU.J3,1,R_IN,cold continuity
+Branch Core,Power.J2,1,CORE,Core.J1,1,VIN,blocked
+Core return,Power.J2,2,GND,Core.J1,2,GND,blocked
+Branch VU,Power.J3,1,VU,VU.J1,1,VIN,blocked
+VU return,Power.J3,2,GND,VU.J1,2,GND,blocked

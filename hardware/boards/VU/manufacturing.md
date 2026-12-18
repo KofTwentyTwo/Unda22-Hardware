@@ -1,0 +1,46 @@
+# Unda22 VU · PCB B manufacturing record
+
+**HOLD.** Proposed build BENCH-01 is one unpowered engineering sample. There is no authorization to buy, submit, assemble or power hardware. Resolve the drawing, hole fit, supplier proof and fixture review below before a build decision. A separate decision covers the [dummy-load bench procedure](README.md).
+
+## Assembly data
+
+The [BOM](BOM.csv) identifies 67 fitted parts, 50 surface mount and 17 through-hole. The 15 bare references are four mounting holes, seven test points and four wire pairs. Keep the two 649 Ω dummies and power mate on the external fixture. Exclude both panel meters. Confirm the exact order codes, packaging, tolerances, temperature limits and lot traceability with the selected distributors. No substitutions have been qualified.
+
+Use the [assembly drawing](Unda22-VU-assembly.pdf), [cropped view](checks/assembly.png), [schematic](Unda22-VU-schematic.pdf) and [placement table](placement.csv) together. The component side faces up. The origin is the rear left corner with J1 at the rear. X increases right. In the placement table Y increases toward the front panel. The [KiCad SMT export](SMT.csv) reverses Y. U1 and U2 centers are (23, −44) and (69, −44) mm in that export. U1 pin 1 is at (20.30, −40.19) mm. Both dots face rear left. All parts are top side with 0° rotation in the design's counterclockwise convention. Verify feeder rotation and the first article against the pad map.
+
+| Position | Fit check in mm and assembly orientation |
+| --- | --- |
+| U1, U2 | [TI D0014A](https://www.ti.com/lit/ds/symlink/opa4197.pdf#page=47) SOIC molded envelope 4.00 × 8.75 × 1.75, lead span up to 6.20. Pads 1.55 × 0.60, corner radius 0.05, pitch 1.27, row centers 5.40. Non-solder-mask-defined openings expand by 0.07 per edge, leaving a 0.53 mask web. |
+| R and chip C | [Vishay TNPW1206 e3](https://www.vishay.com/docs/28758/tnpw_e3.pdf#page=4) 0.1%, 25 ppm/K on 1.40 × 1.85 pads at 3.00 centers. KEMET 0805 on 1.10 × 1.45 pads at 2.00 centers. Check C0G versus X7R and value by reel, including the 10 and 47 pF parts. |
+| J1 | [JST XH](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf#page=2) vertical header, square pin 1 left positive, 2.50 pitch. XHP-2 and SXH-001T-P0.6 on matched 22 AWG wire. Verify crimp tooling, insulation diameter, retention and strain relief. Hold for hole proof below. |
+| D1, D2 and D101, D102, D201, D202 | Bands at square pad 1 on the left. [1N5819](https://www.vishay.com/docs/88525/1n5817.pdf#page=3) lead Ø0.86 max in Ø1.15. [1N4148](https://www.vishay.com/docs/81857/1n4148.pdf#page=3) lead Ø0.55 max in Ø0.85. Diametral reserves at the smallest quoted hole are 0.21 and 0.22 before position error. Gauge formed leads. |
+| C1, C2 | [Panasonic FR](https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ast-ind-152838.pdf#page=18) nominal cans Ø8 × 11.5 and Ø10 × 12.5, pitches 3.5 and 5.0. Nominal leads Ø0.60 in Ø0.95. Positive square pad left. Negative stripe right. Preserve vent clearance. |
+| C101, C102, C107 and right equivalents | [WIMA MKS2](https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf#page=2) pitch 5.0 ±0.5, nominal leads Ø0.50 in Ø0.90. Verify actual lead spread and body size on a gauge. Reject forced insertion. |
+| RV1, RV2 | [Bourns 3296W](https://www.bourns.com/docs/product-datasheets/3296.pdf) pitch 2.54 in Ø0.90. Square pin 1 right. Pins 2 and 3 share the driver net. Verify the resistance sweep and tool clearance. |
+| J2–J5 and TP1–TP7 | Ø1.35 solder holes at 5.08 pitch, square signal pad left. Provide insulated, restrained pairs. Keep meter pairs separate from powered wiring. Probe Ø2.20 lands with Ø1.00 holes using insulated 1.5 mm crown tips and support the board. Use TP2 as common. |
+
+## Board and fabrication
+
+The [11 fabrication files](fabrication/) include the [job](fabrication/Unda22-VU-job.gbrjob), two copper layers, two masks, top paste, both legends, outline and separate plated and unplated Excellon files. Use the Edge.Cuts centerline at **92 × 99 mm**. The 92.1 × 99.1 job bounds include the outline stroke. Specify FR-4, 1.6 mm finished, 35 µm copper each side, ENIG, green mask both sides and white top legend. The lower legend is empty. All coordinates are absolute mm.
+
+The [drill report](checks/drill.txt) has 79 plated holes including 28 vias, and four Ø3.20 NPTH at X = 5 and 87, Y = 5 and 94. The [CAM comparison](checks/CAM.txt) reconciles 175 X2 pad identities and nets, copper, mask, drills and 124 top paste openings. Gerbonara warns twice about G90 after the header. Both drills set absolute mode before coordinate data and match the CAD. Obtain an independent supplier rendering, drill table, registration check and bare-board electrical test against the [design netlist](checks/connectivity.xml).
+
+The provisional [JLCPCB process](https://jlcpcb.com/capabilities/pcb-capabilities) was screened on 2026-12-17. Design minima are 0.30 track, 0.20 clearance, 0.40 copper to edge, 0.35 hole clearance and 0.45 hole to hole. Compare 0.10/0.10 line and space and 0.20 routed edge capability. Tented vias use a 0.40 hole and 0.84 pad. The smallest component ring is 0.40 nominal at J1. Use 1.0 text height and 0.15 minimum stroke and legend clearance. The mask-to-other-copper rule is 0.10 against 0.09 supplier clearance. Mask openings and top paste follow the pads 1:1 except the SOIC mask expansion above.
+
+**Hole fit remains open.** Allow ±0.20 profile, ±10% thickness, +0.13/−0.08 plated diameter and ±0.075 hole position for screening. J1's Ø1.00 nominal may finish at 0.92–1.13. The JST pitch drawing calls for ±0.05 nonaccumulating error. A standard process does not guarantee the pair fits. Obtain signed finished-hole and pitch limits for the exact connector drawing, then gauge a coupon with real parts and verify plating, registration and annular rings. Apply the same check to the formed leads, films and wire ends. Rework the lands and repeat CAM review if necessary.
+
+The single board lacks panel rails and fiducials. Plan a supervised manual prototype. Require a reviewed stencil thickness, paste registration, thermal profile and any panel or tooling additions from the assembler. Fit SMT first, inspect both SOIC rows and passive values, then fit the through-hole parts and restrained wiring. Record lot, board ID, inspection photographs and any rework.
+
+## Fit and unpowered inspection
+
+The [STEP envelope](checks/Unda22-VU-envelope.step) places the rear left underside at (0, 0, 0), with X right, Y rearward and Z up. [Reimport](checks/fit.txt) measured 92 × 99 × 16.6 mm including the 1.6 mm board and 15 mm C2 reserve. The model includes four mounting cuts and 67 body reserves with SOIC spans. It omits the other holes, leads, joints, plugs, wire bends, fasteners, movement hardware, tolerances and detailed part shapes. Keep assemblies within 17 mm above the board and allow 4 mm below with trimmed tails ≤2 mm. Verify insulating M3 hardware within each 7.6 mm reserve.
+
+The [U-Case dimensions](../../../design/industrial/u-case-1.json) put the rear station at 140.5 mm and nominal front at 41.5 mm. The proposed 33 mm DE-1435 body and 8 mm terminal allowance leave just 0.5 mm before panel datum offsets and tolerance. Obtain a dimensioned bezel and terminal drawing and check the shared window, pointer sweep, insulation, bends, rear insertion, fasteners and service access on an actual sample. This estimate cannot establish enclosure fit.
+
+With all wiring and dummies detached, inspect polarity, orientation, mounting isolation and joint quality under magnification. Verify J1 polarity through D1, continuity from each return to TP2, and absence of bridges from VCC, MID or neighboring signals. Record resistance after capacitor charging settles. Check R111 and R114–R118 from RV1.1 to J4.1, then R211 and R214–R218 from RV2.1 to J5.1. Each chain must read 31.317–31.443 kΩ including instrument uncertainty. Confirm both wiper straps, adjust to maximum measured series resistance and check fixture polarity, isolation and dummy values separately. Quarantine any mismatch. Stop before applying power.
+
+## Reproduction
+
+Use a disposable copy of the boards directory containing VU and the [shared checker](../check_handoff.py). From VU, run `bash source/release.sh`. This overwrites the generated outputs. The checked toolchain used KiCad and pcbnew 9.0.8, Python 3.14.4, ngspice 45.2, Gerbonara 1.6.3, cadquery-ocp-novtk 8.0.1.1.0 and Poppler pdftoppm 26.09.0. Run `python3 ../check_handoff.py` for a read-only file comparison.
+
+The [design table](source/design.py) supplies connectivity, positions and component data. [Routing](source/route.py), [schematic](source/schematic.py), [board](source/pcb.py) and [fill](source/fill.py) regenerate the editable KiCad files and local libraries. Keep edits reflected in the generators. The [envelope](source/envelope.py), [models](source/model.py) and [checks](source/checks.py) generate the fit and electrical records. Compare [ERC](checks/ERC.txt), [DRC and parity](checks/DRC.txt), key geometry, pin nets, placement, apertures, [electrical results](checks/verification.txt) and [simulation quantities](checks/measurements.csv). Creation times, generated object IDs and file order can differ.

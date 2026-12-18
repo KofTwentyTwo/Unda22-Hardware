@@ -22,16 +22,16 @@ figcaption{border-top:1px solid #b3b2a8;padding-top:9px;font-size:13px;line-heig
 </nav>
 <figure>
 <header><span>Unda22 &nbsp; / &nbsp; PCB study</span><span id="view"></span></header>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 179" role="img" aria-describedby="note"></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 0 494 179" role="img" aria-describedby="note"></svg>
 <figcaption id="note" aria-live="polite"></figcaption>
 </figure>
 </main>
 <script>
 const descriptions=[
   'One board plugs onto both docks from behind. The two teal lines represent independent stereo links. The two amber lines represent DC feeds with dedicated returns.',
-  'With power disconnected, lift the bridge straight back. The two matching sockets face you. Rack hardware holds both docks in place.',
+  'With power disconnected, remove the cap and four spacer screws. Lift the bridge straight back. The two matching sockets face you. Rack hardware holds both docks in place.',
   'A removable cap covers the board. USB-C, the DC inlet and both speaker outputs stay accessible. The rack carries the load.',
-  'Two 1.6 mm boards and an 8 mm connector stack use 11.2 mm. The model leaves 2.3 mm for mounting and clearance. The existing clips and plugs need redesign.'
+  'Two 1.6 mm boards and an 8 mm connector stack use 11.2 mm. The open shell gives 4.98 mm from the bridge to the cap skin before screws, solder and flex. Check the actual assembly.'
 ];
 const ink='#292d28',paper='#f7f5ee',green='#224e43',gold='#d9b272',light='#dfebe2';
 let out;
@@ -50,9 +50,9 @@ function screw(x,y){
 }
 function rear(mode){
   out+='<g transform="translate(20 31)">';
-  for(const x of [-18,440]){
-    box(x,0,18,133.35,'#deddd6');
-    for(let j=0;j<3;j++)for(const y of [6.35,38.1])box(x+4,j*44.45+y-2.4,10,4.8,paper,ink,2.4);
+  for(const x of [-21.3,440]){
+    box(x,.4,21.3,132.55,'#deddd6');
+    for(let j=0;j<3;j++)for(const y of [6.35,38.1])box((x<0?-12.55:452.55)-5.2,j*44.45+y-3.6,10.4,7.2,paper,ink,3.5);
   }
   const rows=[['Scope','VU','Player'],['Core','Spectrum','Vent'],['Power','Amp']];
   rows.forEach((row,i)=>{
@@ -64,10 +64,10 @@ function rear(mode){
       box(x+2.5,y+1.5,w-5,41.2,'#fffef9','#aeafa7',1.3);
       for(const xx of [x+4.5,x+w-4.5])for(const yy of [y+3.5,y+40.7])screw(xx,yy);
       if(name==='Vent'){
-        for(let a=12;a<210;a+=4)line('M'+(x+a)+' '+(y+10)+'v24','#b7b8af',1.7);
+        for(let a=10;a<=210;a+=4)if(Math.abs(a-110)>31)line('M'+(x+a)+' '+(y+10)+'v24','#b7b8af',1.7);
       }else{
         text(x+(name==='Player'?167:x%220===110?68:44),y+10,name,8.2,ink,600);
-        if(name==='Core'){box(x+26,y+21,10,5,ink,ink,2);text(x+55,y+26,'USB-C',6.9)}
+        if(name==='Core'){box(x+25.9,y+19.8,10.2,4.6,ink,ink,2);text(x+55,y+26,'USB-C',6.9)}
         if(name==='Power'){box(x+148.3,y+16,13.4,12,ink);box(x+151,y+19,8,6,paper);text(x+185,y+25,'DC IN',7)}
         if(name==='Amp')for(const a of [29,48,172,191]){
           box(x+a-5,y+17,10,10,a===29||a===191?'#a64729':ink,ink,5);
@@ -96,15 +96,15 @@ function rear(mode){
       box(axis-8,19.5,16,5.45,ink);
       for(let i=0;i<10;i++)line('M'+(axis-6.75+i*1.5)+' 20.8v2.8',gold,.55);
     }
-    for(const y of [7,126])screw(axis,y);
+    for(const y of [7.425,125.925])screw(axis,y);
   }
   if(!mode){
     box(95,12.225,250,20,'#286153',ink,1.25);
     for(const y of [15.5,18.1,26.1,28.7])line('M114 '+y+'H326',y<20?'#85d3bf':'#edb36c',y<20 ? .9 : 1.55);
     text(220,24.1,'Unda22    /    Bridge',5.4,light,600);
-    for(const x of [110,330]){box(x-10.5,17,21,10.45,'none',light,1,.55);for(const dx of [-12.6,12.6])box(x+dx-.65,21.575,1.3,1.3,gold,gold,.65,.1)}
+    for(const x of [110,330]){box(x-10.5,17,21,10.45,'none',light,1,.55);for(const s of [-1,1])screw(x+s*7.5,22.225+s*7.6)}
   }
-  if(closed){box(105,10.225,230,24,ink);text(220,25.1,'Unda22',8.6,paper,600)}
+  if(closed){box(84,9.425,272,25.6,ink);for(const x of [88,352])screw(x,22.225);text(220,25.1,'Unda22',8.6,paper,600)}
   for(const x of [110,330])line('M'+x+' -2V-16m-2 5l4 -5');
   line('M110 -13.5H174 M266 -13.5H330');
   text(220,-10.5,'220 mm centers',8.8,ink,600);
@@ -112,9 +112,9 @@ function rear(mode){
 }
 function section(){
   // Section through one proposed board-to-board interface. Model distances in mm.
-  const start=50,scale=17;
+  const start=39,scale=16;
   let x=start;
-  for(const [w,c,label,num,high] of [[6.6,'#d8d9d1','Carrier','6.6',0],[1.6,green,'Dock PCB','1.6',1],[8,'#d6ad70','Connector','8',0],[1.6,green,'Bridge PCB','1.6',1],[2.3,'#fffef9','Free','2.3',0],[2,ink,'Cover','2.0',1]]){
+  for(const [w,c,label,num,high] of [[6.6,'#d8d9d1','Carrier','6.6',0],[1.6,green,'Dock PCB','1.6',1],[8,'#d6ad70','Connector','8',0],[1.6,green,'Bridge PCB','1.6',1],[4.98,'#fffef9','Free','4.98',0],[2.32,ink,'Cap','2.32',1]]){
     const center=x+w*scale/2;
     box(x,67,w*scale,42,c,ink,0);
     line('M'+center+' '+(high?67:109)+'v'+(high?-16:16));

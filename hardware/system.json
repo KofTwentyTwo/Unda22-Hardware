@@ -1,107 +1,125 @@
 {
-  "version": "A",
-  "modules": {
-    "Core": [
-      1,
-      "J2",
-      350
-    ],
-    "VU": [
-      1,
-      "J3",
-      200
-    ],
-    "Spectrum": [
-      1,
-      "J4",
-      350
-    ],
-    "Scope": [
-      1,
-      "J5",
-      350
-    ],
-    "Player": [
-      2,
-      "J6",
-      650
-    ],
-    "Amp": [
-      2,
-      "J7",
-      1600
-    ],
-    "Power": [
-      2,
-      null,
-      0
-    ],
-    "Monitor": [
-      0,
-      null,
-      0
-    ]
-  },
-  "budget_mA": 3500,
-  "bus_V": 12,
-  "layouts": {
-    "dorm": [
-      [
-        "Core"
+   "version": "BENCH-01",
+   "modules": {
+      "Core": [
+         1,
+         "J2",
+         350
+      ],
+      "VU": [
+         1,
+         "J3",
+         200
+      ],
+      "Spectrum": [
+         1,
+         "J4",
+         350
+      ],
+      "Scope": [
+         1,
+         "J5",
+         350
+      ],
+      "Player": [
+         2,
+         "J6",
+         650
+      ],
+      "Amp": [
+         2,
+         "J7",
+         1600
+      ],
+      "Power": [
+         2,
+         null,
+         0
+      ],
+      "Monitor": [
+         0,
+         null,
+         0
       ]
-    ],
-    "bench": [
-      [
-        "VU",
-        "Scope"
+   },
+   "budget_mA": 3500,
+   "bus_V": 12,
+   "layouts": {
+      "dorm": [
+         [
+            "Core"
+         ]
       ],
-      [
-        "Spectrum",
-        "Core"
+      "bench": [
+         [
+            "VU",
+            "Scope"
+         ],
+         [
+            "Spectrum",
+            "Core"
+         ]
+      ],
+      "stack": [
+         [
+            "Player"
+         ],
+         [
+            "VU",
+            "Scope"
+         ],
+         [
+            "Spectrum",
+            "Core"
+         ],
+         [
+            "Amp"
+         ],
+         [
+            "Power"
+         ]
+      ],
+      "shelf": [
+         [
+            "Player"
+         ],
+         [
+            "Amp"
+         ]
+      ],
+      "rack": [
+         [
+            "Player",
+            "VU",
+            "Scope"
+         ],
+         [
+            "Vent",
+            "Spectrum",
+            "Core"
+         ],
+         [
+            "Amp",
+            "Power"
+         ]
       ]
-    ],
-    "stack": [
-      [
-        "Player"
+   },
+   "distribution": {
+      "scope": "Proposed full-load DC design limits. Not qualified.",
+      "power_J1_V": [
+         12.1,
+         12.45
       ],
-      [
-        "VU",
-        "Scope"
+      "board_drop_max_V": 0.4,
+      "branch_loop_drop_max_V": 0.2,
+      "load_window_V": [
+         11.4,
+         12.6
       ],
-      [
-        "Spectrum",
-        "Core"
-      ],
-      [
-        "Amp"
-      ],
-      [
-        "Power"
-      ]
-    ],
-    "shelf": [
-      [
-        "Player"
-      ],
-      [
-        "Amp"
-      ]
-    ],
-    "rack": [
-      [
-        "Player",
-        "VU",
-        "Scope"
-      ],
-      [
-        "Vent",
-        "Spectrum",
-        "Core"
-      ],
-      [
-        "Amp",
-        "Power"
-      ]
-    ]
-  }
+      "independent_bench_limits_mA": {
+         "Core": 350,
+         "VU": 50
+      },
+      "shared_power_authorized": false
+   }
 }

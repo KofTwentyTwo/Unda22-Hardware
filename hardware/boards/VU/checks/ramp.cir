@@ -1,0 +1,71 @@
+Unda22 VU B | grounded L/R | proposed 4 V/s bench ramp, 12 V and 50 mA limit
+* 50 mA-limited linear source. No input or supply clamp qualification.
+* No tone. Verify both directions and both channels.
+* Grounded inputs. Add the rectified MID tracking error to the imposed tone mean.
+VquietL L_IN 0 0
+VquietR R_IN 0 0
+* Abs and last stage are ideal voltage sources. Load term approximates quiescent draw.
+Vsrc SRC 0 pwl(0 0 3 12 6 12 9 0)
+Bsrc 0 VIN i={min(50m,max(0,(v(SRC)-v(VIN))/.5))}
+Rleak VIN 0 100k
+Rload VCC 0 1.5k
+Vavg TONE 0 0
+Rml L_M 0 649
+Rmr R_M 0 649
+.model power D(Is=2u Rs=0.15 N=1.08 Cjo=100p)
+D1 VIN VCC power
+D2 MID VCC power
+R1 VCC MID 1k
+R2 0 MID 1k
+C1 VCC 0 100u
+C2 MID 0 470u
+R101 L_IN L_RC 2.2k
+C101 L_RC L_AC 470n
+R102 MID L_AC 47k
+C102 MID L_AVG 1u
+C103 0 VCC 100n
+C107 0 L_AVG 150n
+R108 L_ABS L_AVG 100k
+R109 L_FB MID 10k
+R110 L_DRV L_FB 63.4k
+RV1 L_LIM0 L_DRV 1451
+R111 L_LIM0 L_LIM1 5.23k
+R113 0 L_AVG 634k
+R114 L_LIM1 L_LIM2 5.23k
+R115 L_LIM2 L_LIM3 5.23k
+R116 L_LIM3 L_LIM4 5.23k
+R117 L_LIM4 L_LIM5 5.23k
+R118 L_LIM5 L_M 5.23k
+R119 L_SNS L_AVG 10k
+Babs1 L_ABS 0 v={min(v(VCC),v(MID)+abs(v(L_AC)-v(MID))+v(TONE))}
+Bdrv1 L_DRV 0 v={max(0,min(v(VCC)-.5,7.34*v(L_SNS)-6.34*v(MID)))}
+R201 R_IN R_RC 2.2k
+C201 R_RC R_AC 470n
+R202 MID R_AC 47k
+C202 MID R_AVG 1u
+C203 0 VCC 100n
+C207 0 R_AVG 150n
+R208 R_ABS R_AVG 100k
+R209 R_FB MID 10k
+R210 R_DRV R_FB 63.4k
+RV2 R_LIM0 R_DRV 1451
+R211 R_LIM0 R_LIM1 5.23k
+R213 0 R_AVG 634k
+R214 R_LIM1 R_LIM2 5.23k
+R215 R_LIM2 R_LIM3 5.23k
+R216 R_LIM3 R_LIM4 5.23k
+R217 R_LIM4 R_LIM5 5.23k
+R218 R_LIM5 R_M 5.23k
+R219 R_SNS R_AVG 10k
+Babs2 R_ABS 0 v={min(v(VCC),v(MID)+abs(v(R_AC)-v(MID))+v(TONE))}
+Bdrv2 R_DRV 0 v={max(0,min(v(VCC)-.5,7.34*v(R_SNS)-6.34*v(MID)))}
+.tran 250u 12 0 250u
+.meas tran l_start_ua MAX par('1e6*v(L_M)/649') from=0 to=6
+.meas tran l_stop_ua MAX par('1e6*v(L_M)/649') from=6 to=12
+.meas tran l_lag_v MAX par('abs(v(L_AC)-v(MID))') from=0 to=6
+.meas tran r_start_ua MAX par('1e6*v(R_M)/649') from=0 to=6
+.meas tran r_stop_ua MAX par('1e6*v(R_M)/649') from=6 to=12
+.meas tran r_lag_v MAX par('abs(v(R_AC)-v(MID))') from=0 to=6
+.meas tran rail_end_v FIND v(VCC) at=12
+.meas tran mid_end_v FIND v(MID) at=12
+.end

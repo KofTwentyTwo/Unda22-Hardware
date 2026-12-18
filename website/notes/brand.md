@@ -39,7 +39,7 @@ Pick a finished Core and build VU yourself. The meters follow the music even whe
 Use **Unda22** as one word with the 22 at full size. The digits carry the KofTwentyTwo signature. **Blue Hour** is the composition. **Unda22 for Windows** is the app. **Unda22 Player** is the standalone device. Credit **James Maes · KofTwentyTwo** in the footer.
 
 | Product | First description |
-|---|---|
+| --- | --- |
 | Unda22 Core | USB audio interface and headphone amplifier |
 | Unda22 VU | Two analog meters for the left and right channels |
 | Unda22 Spectrum | A digital display for the balance of bass, mids and treble |
@@ -61,7 +61,7 @@ Keep one product page and one revision history per module. When both routes exis
 ## What the copy can promise
 
 | Today | Hold for evidence |
-|---|---|
+| --- | --- |
 | A 3:12 recording in MP3 and 24-bit FLAC, both 44.1 kHz stereo | A signed Windows download and a firm release date |
 | MIT-licensed software, a Windows 11 x64 releases page and a local composition engine | AI features, saved performances, mobile release dates and productivity gains |
 | Module renders, printable fit samples, board layouts and the desk planner | Hardware licenses, prices, measured performance, compatibility and shipping dates |

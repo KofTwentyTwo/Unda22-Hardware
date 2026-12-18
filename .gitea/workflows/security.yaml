@@ -1,0 +1,14 @@
+---
+name: security
+"on":
+  push:
+    branches: ['**']
+  schedule:
+    - cron: '17 4 * * 2'
+permissions:
+  contents: read
+jobs:
+  security:
+    uses: self:KofTwentyTwo/ci-workflows/.gitea/workflows/security.yaml@8d04c686234ea7181b64c147df37f8ab84e76136
+    with:
+      runner-labels: kof-windows-amd64

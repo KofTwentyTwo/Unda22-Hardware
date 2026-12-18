@@ -1,0 +1,39 @@
+---
+name: checks
+"on":
+  push:
+    branches: ['**']
+  schedule:
+    - cron: '21 4 * * 4'
+permissions:
+  contents: read
+jobs:
+  gates:
+    uses: self:KofTwentyTwo/ci-workflows/.gitea/workflows/pr-gates.yaml@8d04c686234ea7181b64c147df37f8ab84e76136
+    with:
+      assurance: true
+      # Original printable geometry and interchange formats plus the film's studio light map.
+      binary-allowlist: |
+        manufacturing/**/*.stl
+        mechanical/**/*.stl
+        design/legacy/panels/*.stl
+        media/film/assets/*.glb
+        media/film/assets/ferndale_studio_08_2k.hdr
+  verification:
+    uses: self:KofTwentyTwo/ci-workflows/.gitea/workflows/lint.yaml@8d04c686234ea7181b64c147df37f8ab84e76136
+    with:
+      yamllint: '.gitea/workflows/*.yaml'
+      json: '**/*.json'
+      markdownlint: '**/*.md'
+      commands: |
+        python3 tools/check_design.py
+        python3 -m unittest discover -s software
+        python3 -m unittest discover -s hardware/integration
+        python3 tools/fuzz_planner.py
+        python3 tools/verify_build.py
+        python3 -m unittest discover -s tools -p 'test_*.py'
+        python3 tools/build_downloads.py
+        python3 tools/build_review.py
+        work=$(mktemp -d)
+        cc -std=c11 -Wall -Wextra -Werror -fanalyzer firmware/common/panel.c firmware/tests/panel_test.c -o "$work/panel"
+        "$work/panel"

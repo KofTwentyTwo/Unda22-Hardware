@@ -1,5 +1,5 @@
 Drill report for Core-A.kicad_pcb
-Created on 2026-12-17T15:50:56-0600
+Created on 2026-12-17T21:34:29-0600
 
 Copper Layer Stackup:
     =============================================================
@@ -15,9 +15,9 @@ Drill file 'Core-A-PTH.drl' contains
     T3  0.800mm  0.0315"  (2 holes)
     T4  0.850mm  0.0335"  (11 holes)
     T5  0.950mm  0.0374"  (12 holes)
-    T6  1.000mm  0.0394"  (10 holes)
+    T6  1.000mm  0.0394"  (13 holes)
 
-    Total plated holes count 54
+    Total plated holes count 57
 
 
 Drill file 'Core-A-NPTH.drl' contains

@@ -1,58 +1,31 @@
 # Unda22 industrial design
 
-The [stock U-Case study](../../manufacturing/u-case/README.md) is the current mechanical proposal. It uses the [guide and plate dimensions](u-case-1.json) and inherits the controls, screen widths and horizontal spacing in [Series A](series-a.json). Both ends, button caps, dial, internal supports and trays are printed. An aluminum rail kit supplies the structure and covers. Hardware, switches, sockets, shafts, display windows and electronics are separate components.
+The [U-Case geometry](u-case-1.json), [shared control register](series-a.json) and [dock register](dock.json) define **mechanical assembly B**. Revision A of the face family supplies horizontal control centers, grip sizes, cap projections and screen alignment. Its earlier 41 mm enclosures and the inset tube study have separate mating parts. Keep them out of this assembly.
 
-On the U-Case the centerline is 22.1 mm above the case bottom. The display outline is 5 mm in from the sides and 6.6 mm from top and bottom. The end plate is 3 mm thick, with a 1.8 mm raised lip. Screw holes are on 101 × 37.2 mm centers per 108 mm kit. The U-Case study takes precedence over the earlier body dimensions below. Keep the through openings free of paint until the fit has been checked.
+All dimensions are in millimeters. The [front, section and rear installation drawing](family.svg) shows how the registers meet. The axis is 22.1 above the case bottom. Use the left outer face of each 108 mm body as the front-view origin, with X right and Z up. Use a fresh origin at the rear left when standing behind the unit. A through feature at front X maps to width minus X at the rear. The flat web, 3 thick, is the seating datum. The rim projects another 1.8.
 
-## Rear panels
-
-The [dock register](dock.json) sets inward-facing port centers 17 mm either side of the two-bay centerline. Use one reversible meter panel, a row carrier and a removable central cover. Keep the external power input, USB-C port and speaker posts clear of the cover. The snap-on meter adapter occupies the dock port during standalone use. The [fit study](../../manufacturing/dock/README.md) explains the two pitches, reserved port envelopes and retention details still to resolve.
-
-See the [desk and rack renderings](pcb-views/index.html) with the PCBs exposed and covered. For four bays across, compare [three rack arrangements](rack-bridge.html), the [PCB bridge study](pcb-bridge.html) and [fit notes and cable sources](rack-bridge.md). The horizontal bridge and side exits are pending fit trials.
-
-## Earlier Series A envelope
-
-A listener should find the same resistance, fingertip radius and actuation point every time they reach for a control. One shared dial and one shared pushbutton serve the whole system. Change the legend to give a control another job. Do not scale, recolor, relight or substitute the physical part on a single module.
-
-The [Series A register](series-a.json) controls the drawing dimensions. Keep an approved physical control sample, a color chip and a print with its build direction together as the reference for later suppliers. None has been approved yet.
-
-## Front elevation
-
-The origin is the lower left of each panel. The display bay is 108 × 41 mm on a 110 × 44.45 mm grid. A double module is 218 mm wide. Use a 4 mm face and reserve 150 mm for the body behind the front datum. Feet, knobs, power and cable bends need their own clearance.
-
-The main bezel starts 5 mm from each edge. Its 98 × 31 mm outline has a 1 mm lip and 1.2 mm corner radius. VU divides it into two 47 mm openings with a 4 mm bridge. Align the outside of those openings with the other bezels. Use the same left bay on Player. The smaller Core level readout is a control indication.
-
-| Part | Center from bay left | Height above bottom | Applications |
-| --- | ---: | ---: | --- |
-| J01 | 13 mm | 20.50 mm | Core headphones |
-| B01 | 13, 32, 54.5 mm | 20.50 mm | Player transport |
-| B01 | 32 mm | 20.50 mm | Core mute |
-| B01 | 13 mm | 20.50 mm | Power standby |
-| K01 | 87 mm | 20.50 mm | Core and Player level |
-
-Player controls start in the second bay. Both knobs land 197 mm from the stack's left edge. Every button has the same legend height and aperture. Only the glyph and word change. Orient legends to the user on both the desk and rack.
-
-## What the hand meets
-
-**K01** is a printed graphite dial with 40 broad ribs, a blind D socket and one 1 mm index recess for paint fill. Grip diameter is 24.62 mm. The visible depth is 13.02 mm. Use the same 270° arc and 25 scale marks. Round the knurl crests enough to avoid a sharp edge. Aim for a smooth, damped motion without clicks or loose end play. At assembly, align the index with the actual stop. A control that can rotate forever needs a different sensing strategy before it can use this indexed part.
-
-**B01** is a printed 10.56 mm cap in an 11.16 mm aperture. Give the barrel a guided, nonmetallic bearing and a soft return stop. A finger should feel the switch release through the cap without a metallic clack or a scrape. Use an ivory transfer for the glyph after validating the switch and travel. Match Play, Stay, Move, Mute and Power, including their resting projection of 2.235 mm nominal. Keep any state lamp separate from the cap.
-
-**J01** uses a [REAN NYS230](https://www.rean-connectors.com/en/product/nys230-1) 6.35 mm stereo jack, nickel washer and hex nut. The [manufacturer drawing](https://www.rean-connectors.com/media/14498/download/NYS230.pdf?v=1) is the dimensional reference. Relieve the rear of the 4 mm face to a local 2.50 mm web. Try a 10.10 mm through bore and a 20.70 mm rear clearance pocket. Verify washer seating, insertion, lead dress, plug clearance, nut access and sleeve-to-chassis continuity on a physical sample. Check grounding before connecting boards.
-
-**Face and case.** Use matte dark polymer with a consistent edge radius, generous returns and a fine build texture. A second filament color on the raised lip is optional. Fit the same grip and button cap on every unit. Assess the completed control mechanism for torque and wobble. The plastic cap by itself cannot establish either.
-
-## Qualification plan
-
-The values below are design targets. Use finished parts with printed caps, bearings, production shafts and switches installed. Record the instrument, serial number, room temperature and individual readings.
-
-| Test | Method | Target |
+| Front | Body and aperture | X positions from the left body edge |
 | --- | --- | --- |
-| Damping | Measure starting and running torque at 10, 50 and 90% of travel in both directions at 6 rpm | 12–18 mN·m running, ≤22 mN·m to start |
-| Wobble | Indicator on the grip through a slow sweep | ≤0.10 mm total indicated runout |
-| Actuation | Force gauge at cap center and near four edges. Record the stroke to actuation and release | 1.6–2.4 N, 0.60–0.90 mm stroke, ≥0.45 N release |
-| Return | Cycle adjacent modules mounted side by side. Check at rest and during a long press | No sticking, metal contact, chatter or visible lean |
-| Finish | Compare faces in daylight and grazing light, rotate units between bays | Consistent surface texture, legible marks, flush edges |
-| Endurance | Repeat the force, torque, finish and return checks after 10,000 operations on a sample | Inside the same bands with no loose fasteners or exposed metal |
+| VU | 108 with two 47 × 31 rebates, 4 center web | 28.5 and 79.5 |
+| Scope, Spectrum | 108 with one 98 × 31 aperture | 54 |
+| Player | Paired 108s on 110 centers, or one continuous 218 | Screen 54, PLAY 123, STAY 142, MOVE 164.5, LEVEL 197 |
+| Core | 108 with a 25 × 13 control readout | PHONES 13, MUTE 32, readout 54.5, LEVEL 87 |
+| Power | Continuous 218 with six Ø3 indicator apertures | Standby 13, lamps 84 through 134 at 10 pitch |
+| Amp | Continuous 218 with two Ø3 indicators and 27 vents | Lamps 77 and 90, vents 105 through 203.8 at 3.8 pitch |
 
-An out-of-band observation requires a mechanical change or a documented revision to the shared standard. Recheck every module affected. Current face studies reserve space for the controls. Their stem, bushing, bearing, harness and fastening details still need sample parts and a tolerance study.
+The display perimeter starts 5 from each side of a single bay and 6.6 from the top and bottom. Player uses the same left-bay geometry. Protect a 1 mm black internal mask around the large active pictures. The VU mask has a smaller optical opening for a physical movement. Inspect the four actual lit corners from the seated position before ordering glass. The Core readout is intentionally smaller.
+
+## The shared control set
+
+Fit the same K01 grip, brass hub, spacer, B01 barrel, guide and switch stack wherever each appears. Keep one physical master for each finish and control. Use [the assembly sequence and test limits](../../manufacturing/u-case/controls.md). The mechanical trial keeps the 24.62 diameter, 40 ribs, 13.02 dial projection, 10.56 button barrel and 2.235 resting projection. The scale proof has 25 marks on a nominal 300° arc. Register it to the measured stops before marking any panel. The original 270° proof does not apply to this candidate.
+
+Put every button legend on the same horizontal line, 11.0 above the case bottom. Use the same centerline, letter size, cap mark, matte finish and warm white ink across all units. Reserve vertical space below the dial for LEVEL. The active phone jack is a [REAN NYS230](https://www.rean-connectors.com/en/product/nys230-1) with its supplied metal hardware. The panel has a straight Ø10.10 hole through the 3 mm web. The 2.5 mm relief is specific to the older 4 mm face.
+
+## Installation
+
+- [U-Case kit](../../manufacturing/u-case/README.md) covers extrusion, fasteners, display masks, trays, cable space and incoming inspection.
+- [Rear dock](../../manufacturing/dock/README.md) gives the two row spacings, front and rear support plates, carrier hardware, reversible meter plate and positive cover retention.
+- [PCB cap](../../manufacturing/bridge-covers/README.md) covers the removable board, spacers and retention hardware. Compare [the section](pcb-bridge.html) and [routing studies](rack-bridge.md).
+- [Earlier renders](pcb-views/index.html) show surface treatment and arrangement. They predate the revised guides, spacer fasteners, rack plates and retained cap. Use the registered CAD dimensions for fabrication.
+
+No physical master, load result, thermal result or electrical qualification has been accepted. All trial dimensions below apply only to a supported, unpowered fit assembly.

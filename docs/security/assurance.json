@@ -1,0 +1,19 @@
+{
+   "schemaVersion": 1,
+   "badge": {
+      "applicability": "not-applicable",
+      "reason": "Public engineering preview in the Internal tier. Reassess before the first public release and transition to Product.",
+      "projectUrl": null,
+      "evidence": "docs/security/best-practices.md"
+   },
+   "fuzzing": {
+      "applicability": "required",
+      "reason": "The planner accepts user-controlled module combinations and assigns electrical loads and connector positions.",
+      "targets": [
+         "software/stack.py"
+      ],
+      "command": "python3 tools/fuzz_planner.py",
+      "workflow": ".gitea/workflows/checks.yaml",
+      "evidence": "docs/security/fuzzing.md"
+   }
+}

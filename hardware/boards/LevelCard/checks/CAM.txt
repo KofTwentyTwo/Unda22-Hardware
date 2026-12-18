@@ -1,0 +1,6 @@
+LevelCard 01 / 18.5 x 18.5 mm / FR4 ENIG 1.60 mm / two 35 um copper layers
+12 pads including mechanical tabs, 0 paste flashes, 12 plated and 2 nonplated drills.
+19 straight copper segments compared by endpoints, width, net and layer. Mask flash centers checked.
+Minimum 0.30 mm nominal clearance from OD 4 fastener to each trace.
+2 G90 advisories after Excellon headers. Absolute drill positions matched.
+Unpowered study only. Supplier review, physical mating, insulation and continuity outstanding.

@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "9.0.8+dfsg-1"
     },
-    "CreationDate": "2026-12-17T15:45:20-06:00"
+    "CreationDate": "2026-12-17T21:34:27-06:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "Unda22-Power",
       "GUID": "556e6461-3232-42d5-906f-7765722e6b69",
-      "Revision": "A"
+      "Revision": "A1"
     },
     "Size": {
       "X": 152.05,
@@ -19,14 +19,14 @@
     },
     "LayerNumber": 2,
     "BoardThickness": 1.6,
-    "Finish": "None"
+    "Finish": "ENIG"
   },
   "DesignRules": [
     {
       "Layers": "Outer",
-      "PadToPad": 0.25,
-      "PadToTrack": 0.25,
-      "TrackToTrack": 0.25,
+      "PadToPad": 0.2,
+      "PadToTrack": 0.2,
+      "TrackToTrack": 0.2,
       "MinLineWidth": 0.5,
       "TrackToRegion": 0.35,
       "RegionToRegion": 0.35
@@ -72,6 +72,7 @@
   "MaterialStackup": [
     {
       "Type": "Legend",
+      "Color": "White",
       "Name": "Top Silk Screen"
     },
     {
@@ -80,6 +81,7 @@
     },
     {
       "Type": "SolderMask",
+      "Color": "Green",
       "Thickness": 0.01,
       "Name": "Top Solder Mask"
     },
@@ -102,6 +104,7 @@
     },
     {
       "Type": "SolderMask",
+      "Color": "Green",
       "Thickness": 0.01,
       "Name": "Bottom Solder Mask"
     },

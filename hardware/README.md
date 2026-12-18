@@ -5,7 +5,7 @@ The [module register](system.json) stores the number of bays, proposed Power hea
 | Module | Implementation in this repository | External work |
 | --- | --- | --- |
 | [Core](boards/Core/README.md) | Headphone driver, fixed feed and relay | USB DAC, volume hardware, display, sequencing, DC fault protection and speaker output path |
-| [VU](boards/VU/README.md) | Stereo driver, trim and backlight feeds | Select, mount and calibrate real moving coils |
+| [VU](boards/VU/README.md) | Stereo driver, trim and grounded 649 Ω dummy loads | Select, mount and calibrate real moving coils |
 | [Power](boards/Power/README.md) | Low-voltage distribution with individual fuses | External regulated isolated supply, harnesses, fault and load testing |
 | Spectrum | 24-band display concept and portable decay logic | Stereo input, analyzer, controller, display and firmware |
 | Scope | Waveform and stereo vectorscope concept | Synchronous stereo sampling, controller and display |
@@ -15,13 +15,17 @@ The [module register](system.json) stores the number of bays, proposed Power hea
 
 ## How the pieces connect
 
-Start with a source and one module with its own suitable adapter. Core-A accepts stereo line level. USB is the intended finished interface and requires a DAC. Player is intended to generate music offline. Its proposed audio connection to Core is still under evaluation.
+The [integration register](integration/README.md) controls the BENCH-01 interfaces and test limits. Keep the samples unpowered pending inspection and separate approval. Core-A accepts stereo line level. USB is the intended finished interface and requires a DAC. Player is intended to generate music offline. Its proposed audio connection to Core is still under evaluation.
 
-J3 on Core is a passive fixed-level tap. Try it with one VU driver first. Buffer the feed before promising simultaneous operation with Spectrum and Scope. The proposed controlled output to Amp is a separate design task. Monitor takes speaker wire from Amp. A power cable never carries stereo audio in this proposal. No proprietary backplane is required to make the first pair useful.
+J3 on Core is a passive fixed-level tap. A single VU driver is the first planned load. Buffer the feed before promising simultaneous operation with Spectrum and Scope. The proposed controlled output to Amp is a separate design task. Monitor takes speaker wire from Amp. A power cable never carries stereo audio in this proposal. No proprietary backplane is required to make the first pair useful.
 
 The Power board has a common return. J2–J6 are dedicated low-current feeds. J7 is a distinct amplifier branch. Each compatible box has **one** short DC lead and separate signal wiring. The six fuses do not guarantee selective disconnection. Inrush, startup, grounding, reverse connection, short circuit and a current-limiting supply must be tested. Do not connect the prototype to headphones, speakers or production equipment.
 
 The 350 mA Core bench limit is below the J2 fuse rating. A branch fuse is not an adjustable bench current limit. The 650 mA Player allocation is a design constraint for board selection. Do not infer that a particular Linux computer fits that budget. Attach no mains voltage to a module or printed part.
+
+The [rack bridge and two breakout coupons](boards/interconnect/README.md)
+test a face-to-face connection over 220 mm without connecting it to any module.
+Keep power, speaker loads and adapters away from this fixture.
 
 ## Configuration planning
 

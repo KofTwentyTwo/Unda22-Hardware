@@ -18,5 +18,10 @@ group,part,x_mm,y_mm,z_mm
 paired,rear-blank,217.6,43.6,4.8
 paired,Player-front,217.6,43.6,4.8
 controls,K01,24.62,24.62,12.4
-controls,fit-strip,92.0,20.0,4.0
-controls,B01,13.2,13.2,6.835
+controls,RV1-spacer,24.4,17.0,7.2
+controls,fit-strip,92.0,20.0,3.0
+controls,B01,13.199,15.0,6.835
+controls,B01-guide,16.8,19.0,4.1
+1-bay,VU-mask,46.6,30.6,1.0
+1-bay,VU-guide,44.0,27.0,33.0
+1-bay,VU-retainer,44.0,27.0,1.8

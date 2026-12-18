@@ -1,31 +1,39 @@
-quantity,references,value,specification,package,lead_pitch_mm,max_body_mm
-1,J1,12V DC,JST B2B-XH-A. 1 = +12 V / 2 = GND,XH2,2.5,7.5 x 5.85 x 8
-2,D1 D2,1N5819,Cathode pad 1,D_DO41,10.16,5.2 x 2.8 x 3.5
-4,R1 R2 R101 R201,1k,1% 0.25 W,R_Axial_10,10.16,6.4 x 2.5 x 3.2
-1,C1,100u,25 V aluminium,C_Radial_8,3.5,8 x 8 x 13
-1,C2,470u,16 V aluminium,C_Radial_10,5,10 x 10 x 17
-1,J2,LINE L,1 = signal / 2 = GND,Wire_5.08,5.08,8.7 x 4 x 4
-1,J4,METER L,1 = meter + / 2 = meter -,Wire_5.08,5.08,8.7 x 4 x 4
-2,U1 U2,OPA4197ID,Texas Instruments D package,SOIC14,1.27,3.9 x 8.65 x 1.75
-2,C101 C201,470n,50 V polyester,C_Film_5,5,7.5 x 5 x 10
-2,R102 R202,47k,1% 0.25 W,R_Axial_10,10.16,6.4 x 2.5 x 3.2
-6,R103 R104 R106 R203 R204 R206,10k,0.1% 0.25 W,R_Axial_10,10.16,6.4 x 2.5 x 3.2
-4,R105 R107 R205 R207,20k,0.1% 0.25 W,R_Axial_10,10.16,6.4 x 2.5 x 3.2
-2,R108 R208,82k,1% 0.25 W,R_Axial_10,10.16,6.4 x 2.5 x 3.2
-2,C102 C202,1u,50 V polyester,C_Film_5,5,7.5 x 5 x 10
-2,C103 C203,100n,50 V X7R,C_Ceramic_2.5,2.5,4.6 x 3.2 x 6
-2,C104 C204,47p,50 V C0G,C_Ceramic_2.5,2.5,4.6 x 3.2 x 6
-4,C105 C106 C205 C206,10p,50 V C0G,C_Ceramic_2.5,2.5,4.6 x 3.2 x 6
-4,D101 D102 D201 D202,1N4148,Cathode pad 1,D_DO35,7.62,4.2 x 2.0 x 2.6
-2,R109 R209,10k,1% 0.25 W,R_Axial_10,10.16,6.4 x 2.5 x 3.2
-2,R110 R210,12k,1% 0.25 W,R_Axial_10,10.16,6.4 x 2.5 x 3.2
-2,RV1 RV2,25k,Bourns 3296W-1-253LF,3296W,2.54,9.53 x 4.83 x 11.5
-2,R111 R211,56.2k,1% 0.25 W,R_Axial_10,10.16,6.4 x 2.5 x 3.2
-1,J6,LED L,1 = anode / 2 = cathode,Wire_5.08,5.08,8.7 x 4 x 4
-2,R112 R212,2.2k,1% 0.25 W,R_Axial_10,10.16,6.4 x 2.5 x 3.2
-1,J3,LINE R,1 = signal / 2 = GND,Wire_5.08,5.08,8.7 x 4 x 4
-1,J5,METER R,1 = meter + / 2 = meter -,Wire_5.08,5.08,8.7 x 4 x 4
-1,J7,LED R,1 = anode / 2 = cathode,Wire_5.08,5.08,8.7 x 4 x 4
-2,LED1 LED2,Warm white,External 3 mm diffuse LED rated at least 10 mA,panel,,confirm fit
-1,Harness,XHP-2,Two SXH-001T-P0.6 contacts per end. Verify against wire gauge,2-pin,2.5,
-2,M1 M2,100 uA DC,External moving coil 1 kohm nominal. See README,panel,,confirm fit
+quantity,references,value,specification,package,lead_pitch_mm,max_body_mm,manufacturer,mpn,assembly,datasheet
+4,H1 H2 H3 H4,M3,Unplated mounting hole,M3,0,7.6 x 7.6 x 0,,,bare,
+1,J1,12V DC,1 = +12 V / 2 = GND,XH2,2.5,8.0 x 6.3 x 8,JST,B2B-XH-A(LF)(SN),fit,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+2,D1 D2,1N5819,Cathode pad 1,D_DO41,10.16,5.2 x 2.8 x 3.5,Vishay,1N5819-E3/54,fit,https://www.vishay.com/docs/88525/1n5817.pdf
+2,R1 R2,1k,0.1% 25 ppm/K thin film 0.27 W at 70 C,R_1206,,3.3 x 1.75 x 0.65,Vishay,TNPW12061K00BEEA,fit,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+1,C1,100u,35 V aluminium 20%,C_Radial_8,3.5,8.5 x 8.5 x 14,Panasonic,EEUFR1V101,fit,https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V101
+1,C2,470u,25 V aluminium 20%,C_Radial_10,5,10.5 x 10.5 x 15,Panasonic,EEUFR1E471,fit,https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1E471
+1,TP1,VCC,,Probe,0,2.4 x 2.4 x 0,,,bare,
+1,TP2,GND,,Probe,0,2.4 x 2.4 x 0,,,bare,
+1,TP3,MID,,Probe,0,2.4 x 2.4 x 0,,,bare,
+1,J2,LINE L,1 = signal / 2 = GND,Wire_5.08,5.08,8.7 x 4 x 4,,,bare,
+1,J4,METER L,1 = limited output / 2 = GND,Wire_5.08,5.08,8.7 x 4 x 4,,,bare,
+2,U1 U2,OPA4197ID,D package,SOIC14,1.27,4.0 x 8.75 x 1.75,Texas Instruments,OPA4197ID,fit,https://www.ti.com/lit/ds/symlink/opa4197.pdf
+2,R101 R201,2.2k,0.1% 25 ppm/K thin film 0.27 W at 70 C,R_1206,,3.3 x 1.75 x 0.65,Vishay,TNPW12062K20BEEA,fit,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+2,C101 C201,470n,63 V PET 5%,C_Film_5,5,7.6 x 5.5 x 11,WIMA,MKS2C034701C00JSSD,fit,https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf
+2,R102 R202,47k,0.1% 25 ppm/K thin film 0.27 W at 70 C,R_1206,,3.3 x 1.75 x 0.65,Vishay,TNPW120647K0BEEA,fit,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+12,R103 R104 R106 R109 R119 R120 R203 R204 R206 R209 R219 R220,10k,0.1% 25 ppm/K thin film 0.27 W at 70 C,R_1206,,3.3 x 1.75 x 0.65,Vishay,TNPW120610K0BEEA,fit,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+4,R105 R107 R205 R207,20k,0.1% 25 ppm/K thin film 0.27 W at 70 C,R_1206,,3.3 x 1.75 x 0.65,Vishay,TNPW120620K0BEEA,fit,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+2,R108 R208,100k,0.1% 25 ppm/K thin film 0.27 W at 70 C,R_1206,,3.3 x 1.75 x 0.65,Vishay,TNPW1206100KBEEA,fit,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+2,C102 C202,1u,63 V PET 5%,C_Film_5,5,7.6 x 5.5 x 11,WIMA,MKS2C041001F00JSSD,fit,https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf
+2,C107 C207,150n,63 V PET 5%,C_Film_5,5,7.6 x 5.5 x 11,WIMA,MKS2C031501A00JSSD,fit,https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf
+2,C103 C203,100n,50 V X7R 10%,C_0805,,2.2 x 1.45 x 1.3,KEMET,C0805C104K5RACTU,fit,https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU
+2,C104 C204,47p,50 V C0G 5%,C_0805,,2.2 x 1.45 x 1.3,KEMET,C0805C470J5GACTU,fit,https://search.kemet.com/component-documentation/download/specsheet/C0805C470J5GACTU
+4,C105 C106 C205 C206,10p,50 V C0G 5%,C_0805,,2.2 x 1.45 x 1.3,KEMET,C0805C100J5GACTU,fit,https://search.kemet.com/component-documentation/download/specsheet/C0805C100J5GACTU
+4,D101 D102 D201 D202,1N4148,Cathode pad 1,D_DO35,7.62,4.2 x 2.0 x 2.6,Vishay,1N4148-TAP,fit,https://www.vishay.com/docs/81857/1n4148.pdf
+2,R110 R210,63.4k,0.1% 25 ppm/K thin film 0.27 W at 70 C,R_1206,,3.3 x 1.75 x 0.65,Vishay,TNPW120663K4BEEA,fit,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+2,R113 R213,634k,0.1% 25 ppm/K thin film 0.27 W at 70 C,R_1206,,3.3 x 1.75 x 0.65,Vishay,TNPW1206634KBEEA,fit,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+2,RV1 RV2,5k,Wiper bonded to pad 3,3296W,2.54,10.1 x 5.4 x 12,Bourns,3296W-1-502LF,fit,https://www.bourns.com/docs/product-datasheets/3296.pdf
+12,R111 R114 R115 R116 R117 R118 R211 R214 R215 R216 R217 R218,5.23k,0.1% 25 ppm/K thin film 0.27 W at 70 C,R_1206,,3.3 x 1.75 x 0.65,Vishay,TNPW12065K23BEEA,fit,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+1,TP4,ABS L,,Probe,0,2.4 x 2.4 x 0,,,bare,
+1,TP6,DRV L,,Probe,0,2.4 x 2.4 x 0,,,bare,
+1,J3,LINE R,1 = signal / 2 = GND,Wire_5.08,5.08,8.7 x 4 x 4,,,bare,
+1,J5,METER R,1 = limited output / 2 = GND,Wire_5.08,5.08,8.7 x 4 x 4,,,bare,
+1,TP5,ABS R,,Probe,0,2.4 x 2.4 x 0,,,bare,
+1,TP7,DRV R,,Probe,0,2.4 x 2.4 x 0,,,bare,
+2,RL RR,649R,0.1% dummy load on external fixture,1206,,,Vishay,TNPW1206649RBEEA,fixture,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+1,W1,Housing,J1 board end,2-pin,2.5,,JST,XHP-2,fixture,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+2,W1A W1B,Contacts,22 AWG for W1,crimp,,,JST,SXH-001T-P0.6,fixture,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+2,M1 M2,500 uA,"650 ohm DC, vertical, no lamp, custom scale, supplier confirmation pending",panel,,39 x 18 x 33,DER EE,DE-1435,exclude,https://www.deree.com.tw/de-1435.html

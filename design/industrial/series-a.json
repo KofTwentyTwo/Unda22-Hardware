@@ -38,13 +38,26 @@
     "markTo": 10.8,
     "indexWidth": 1,
     "marks": 25,
-    "startDegrees": -135,
-    "stepDegrees": 11.25,
+    "startDegrees": -150,
+    "stepDegrees": 12.5,
     "finish": "graphite-matte-polymer",
-    "shaftDiameter": 6.2,
-    "shaftFlat": 2.1,
+    "shaftDiameter": 6.05,
+    "shaftFlat": 1.525,
     "shaftDepth": 10.2,
-    "backClearance": 0.62
+    "backClearance": 0.62,
+    "mpn": "Alps Alpine RK09712200HA",
+    "shaftLength": 20,
+    "shaftAcrossFlat": 4.5,
+    "bushingLength": 7,
+    "bushingDiameter": 7,
+    "shoulderSetback": 10.2,
+    "subpanel": 2.6,
+    "screwOffset": 9.15,
+    "hubDiameter": 14,
+    "hubPocket": 14.3,
+    "hubLength": 10.0,
+    "clampPosition": 4.5,
+    "assemblyRevision": "B"
   },
   "button": {
     "id": "B01",
@@ -61,7 +74,23 @@
       "POWER"
     ],
     "flangeDiameter": 13.2,
-    "flangeThickness": 1.6
+    "flangeThickness": 1.6,
+    "guideDepth": 2.6,
+    "assemblyRevision": "B",
+    "switch": {
+      "candidate": "Alps Alpine SKRAAME010",
+      "width": 6.2,
+      "height": 5.2,
+      "nominalForce": 1.96,
+      "travel": 0.5,
+      "spacer": 5.5,
+      "followerDiameter": 4,
+      "followerInstalled": 2.9,
+      "complianceTravel": 0.25,
+      "bondline": 0.1,
+      "postX": 6.1,
+      "postY": 6.9
+    }
   },
   "phones": {
     "id": "J01",

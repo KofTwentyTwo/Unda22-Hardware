@@ -1,0 +1,1912 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>Unda22-VU.kicad_sch</source>
+    <date>2026-12-17T21:21:32-0600</date>
+    <tool>Eeschema 9.0.8+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Unda22   /   Stereo VU driver</title>
+        <company/>
+        <rev>B</rev>
+        <date/>
+        <source>Unda22-VU.kicad_sch</source>
+        <comment number="1" value="Engineering sample   /   Dummy loads only"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100u</value>
+      <footprint>Unda22:C_Radial_8</footprint>
+      <datasheet>https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V101</datasheet>
+      <fields>
+        <field name="MPN">EEUFR1V101</field>
+        <field name="Footprint">Unda22:C_Radial_8</field>
+        <field name="Datasheet">https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V101</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Polar" description=""/>
+      <property name="MPN" value="EEUFR1V101"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>33c5efa9-343d-5215-82ef-f3c417e2d3d1</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>470u</value>
+      <footprint>Unda22:C_Radial_10</footprint>
+      <datasheet>https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1E471</datasheet>
+      <fields>
+        <field name="MPN">EEUFR1E471</field>
+        <field name="Footprint">Unda22:C_Radial_10</field>
+        <field name="Datasheet">https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1E471</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Polar" description=""/>
+      <property name="MPN" value="EEUFR1E471"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2348cb51-1ae8-51b4-9d20-8c2214302cd8</tstamps>
+    </comp>
+    <comp ref="C101">
+      <value>470n</value>
+      <footprint>Unda22:C_Film_5</footprint>
+      <datasheet>https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf</datasheet>
+      <fields>
+        <field name="MPN">MKS2C034701C00JSSD</field>
+        <field name="Footprint">Unda22:C_Film_5</field>
+        <field name="Datasheet">https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Cap" description=""/>
+      <property name="MPN" value="MKS2C034701C00JSSD"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9175e195-a32c-50c0-91bc-89f6312a486e</tstamps>
+    </comp>
+    <comp ref="C102">
+      <value>1u</value>
+      <footprint>Unda22:C_Film_5</footprint>
+      <datasheet>https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf</datasheet>
+      <fields>
+        <field name="MPN">MKS2C041001F00JSSD</field>
+        <field name="Footprint">Unda22:C_Film_5</field>
+        <field name="Datasheet">https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="CapVRev" description=""/>
+      <property name="MPN" value="MKS2C041001F00JSSD"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>813f5c21-2998-5b09-b02c-8626f7c3339e</tstamps>
+    </comp>
+    <comp ref="C103">
+      <value>100n</value>
+      <footprint>Unda22:C_0805</footprint>
+      <datasheet>https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU</datasheet>
+      <fields>
+        <field name="MPN">C0805C104K5RACTU</field>
+        <field name="Footprint">Unda22:C_0805</field>
+        <field name="Datasheet">https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="CapVRev" description=""/>
+      <property name="MPN" value="C0805C104K5RACTU"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0d9e6183-5ef4-57ed-85c7-dfaf7afaa4f9</tstamps>
+    </comp>
+    <comp ref="C104">
+      <value>47p</value>
+      <footprint>Unda22:C_0805</footprint>
+      <datasheet>https://search.kemet.com/component-documentation/download/specsheet/C0805C470J5GACTU</datasheet>
+      <fields>
+        <field name="MPN">C0805C470J5GACTU</field>
+        <field name="Footprint">Unda22:C_0805</field>
+        <field name="Datasheet">https://search.kemet.com/component-documentation/download/specsheet/C0805C470J5GACTU</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="CapR" description=""/>
+      <property name="MPN" value="C0805C470J5GACTU"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>51cf4e69-ba49-59aa-8dc5-1cf9d5788605</tstamps>
+    </comp>
+    <comp ref="C105">
+      <value>10p</value>
+      <footprint>Unda22:C_0805</footprint>
+      <datasheet>https://search.kemet.com/component-documentation/download/specsheet/C0805C100J5GACTU</datasheet>
+      <fields>
+        <field name="MPN">C0805C100J5GACTU</field>
+        <field name="Footprint">Unda22:C_0805</field>
+        <field name="Datasheet">https://search.kemet.com/component-documentation/download/specsheet/C0805C100J5GACTU</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="CapR" description=""/>
+      <property name="MPN" value="C0805C100J5GACTU"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0d70ea18-e15c-5e04-9890-c73f74ca1ba2</tstamps>
+    </comp>
+    <comp ref="C106">
+      <value>10p</value>
+      <footprint>Unda22:C_0805</footprint>
+      <datasheet>https://search.kemet.com/component-documentation/download/specsheet/C0805C100J5GACTU</datasheet>
+      <fields>
+        <field name="MPN">C0805C100J5GACTU</field>
+        <field name="Footprint">Unda22:C_0805</field>
+        <field name="Datasheet">https://search.kemet.com/component-documentation/download/specsheet/C0805C100J5GACTU</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Cap" description=""/>
+      <property name="MPN" value="C0805C100J5GACTU"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d47da94d-3ee6-5ae1-9c7c-b87ecea1c7b4</tstamps>
+    </comp>
+    <comp ref="C107">
+      <value>150n</value>
+      <footprint>Unda22:C_Film_5</footprint>
+      <datasheet>https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf</datasheet>
+      <fields>
+        <field name="MPN">MKS2C031501A00JSSD</field>
+        <field name="Footprint">Unda22:C_Film_5</field>
+        <field name="Datasheet">https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="CapV" description=""/>
+      <property name="MPN" value="MKS2C031501A00JSSD"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d251989-7263-559f-8acd-1c72550b7915</tstamps>
+    </comp>
+    <comp ref="C201">
+      <value>470n</value>
+      <footprint>Unda22:C_Film_5</footprint>
+      <datasheet>https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf</datasheet>
+      <fields>
+        <field name="MPN">MKS2C034701C00JSSD</field>
+        <field name="Footprint">Unda22:C_Film_5</field>
+        <field name="Datasheet">https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Cap" description=""/>
+      <property name="MPN" value="MKS2C034701C00JSSD"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>83750872-bb5b-548e-8413-699075fdbbcf</tstamps>
+    </comp>
+    <comp ref="C202">
+      <value>1u</value>
+      <footprint>Unda22:C_Film_5</footprint>
+      <datasheet>https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf</datasheet>
+      <fields>
+        <field name="MPN">MKS2C041001F00JSSD</field>
+        <field name="Footprint">Unda22:C_Film_5</field>
+        <field name="Datasheet">https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="CapVRev" description=""/>
+      <property name="MPN" value="MKS2C041001F00JSSD"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4a14a7dd-6b1e-564d-babe-6c537c01dc84</tstamps>
+    </comp>
+    <comp ref="C203">
+      <value>100n</value>
+      <footprint>Unda22:C_0805</footprint>
+      <datasheet>https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU</datasheet>
+      <fields>
+        <field name="MPN">C0805C104K5RACTU</field>
+        <field name="Footprint">Unda22:C_0805</field>
+        <field name="Datasheet">https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="CapVRev" description=""/>
+      <property name="MPN" value="C0805C104K5RACTU"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b5f28de7-6472-561d-baaa-91b7e9efa2ba</tstamps>
+    </comp>
+    <comp ref="C204">
+      <value>47p</value>
+      <footprint>Unda22:C_0805</footprint>
+      <datasheet>https://search.kemet.com/component-documentation/download/specsheet/C0805C470J5GACTU</datasheet>
+      <fields>
+        <field name="MPN">C0805C470J5GACTU</field>
+        <field name="Footprint">Unda22:C_0805</field>
+        <field name="Datasheet">https://search.kemet.com/component-documentation/download/specsheet/C0805C470J5GACTU</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="CapR" description=""/>
+      <property name="MPN" value="C0805C470J5GACTU"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fc3a43b4-078c-55eb-9df9-2d83c021aed8</tstamps>
+    </comp>
+    <comp ref="C205">
+      <value>10p</value>
+      <footprint>Unda22:C_0805</footprint>
+      <datasheet>https://search.kemet.com/component-documentation/download/specsheet/C0805C100J5GACTU</datasheet>
+      <fields>
+        <field name="MPN">C0805C100J5GACTU</field>
+        <field name="Footprint">Unda22:C_0805</field>
+        <field name="Datasheet">https://search.kemet.com/component-documentation/download/specsheet/C0805C100J5GACTU</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="CapR" description=""/>
+      <property name="MPN" value="C0805C100J5GACTU"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0852c94b-11ce-5279-9ded-c1fddbeec573</tstamps>
+    </comp>
+    <comp ref="C206">
+      <value>10p</value>
+      <footprint>Unda22:C_0805</footprint>
+      <datasheet>https://search.kemet.com/component-documentation/download/specsheet/C0805C100J5GACTU</datasheet>
+      <fields>
+        <field name="MPN">C0805C100J5GACTU</field>
+        <field name="Footprint">Unda22:C_0805</field>
+        <field name="Datasheet">https://search.kemet.com/component-documentation/download/specsheet/C0805C100J5GACTU</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Cap" description=""/>
+      <property name="MPN" value="C0805C100J5GACTU"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>122f8deb-0f3f-5ee7-ab5f-984d79891185</tstamps>
+    </comp>
+    <comp ref="C207">
+      <value>150n</value>
+      <footprint>Unda22:C_Film_5</footprint>
+      <datasheet>https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf</datasheet>
+      <fields>
+        <field name="MPN">MKS2C031501A00JSSD</field>
+        <field name="Footprint">Unda22:C_Film_5</field>
+        <field name="Datasheet">https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="CapV" description=""/>
+      <property name="MPN" value="MKS2C031501A00JSSD"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>316a827d-c628-540f-ac5d-dbd3cae5ef07</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>1N5819</value>
+      <footprint>Unda22:D_DO41</footprint>
+      <datasheet>https://www.vishay.com/docs/88525/1n5817.pdf</datasheet>
+      <fields>
+        <field name="MPN">1N5819-E3/54</field>
+        <field name="Footprint">Unda22:D_DO41</field>
+        <field name="Datasheet">https://www.vishay.com/docs/88525/1n5817.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Schottky" description=""/>
+      <property name="MPN" value="1N5819-E3/54"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>480dbc6a-b952-5767-85e4-f629296382c8</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>1N5819</value>
+      <footprint>Unda22:D_DO41</footprint>
+      <datasheet>https://www.vishay.com/docs/88525/1n5817.pdf</datasheet>
+      <fields>
+        <field name="MPN">1N5819-E3/54</field>
+        <field name="Footprint">Unda22:D_DO41</field>
+        <field name="Datasheet">https://www.vishay.com/docs/88525/1n5817.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Diode" description=""/>
+      <property name="MPN" value="1N5819-E3/54"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>082439e1-db1a-53c8-8f23-8413b26d4b3c</tstamps>
+    </comp>
+    <comp ref="D101">
+      <value>1N4148</value>
+      <footprint>Unda22:D_DO35</footprint>
+      <datasheet>https://www.vishay.com/docs/81857/1n4148.pdf</datasheet>
+      <fields>
+        <field name="MPN">1N4148-TAP</field>
+        <field name="Footprint">Unda22:D_DO35</field>
+        <field name="Datasheet">https://www.vishay.com/docs/81857/1n4148.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Diode" description=""/>
+      <property name="MPN" value="1N4148-TAP"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>539730ad-8cff-5b54-9248-892b881e4942</tstamps>
+    </comp>
+    <comp ref="D102">
+      <value>1N4148</value>
+      <footprint>Unda22:D_DO35</footprint>
+      <datasheet>https://www.vishay.com/docs/81857/1n4148.pdf</datasheet>
+      <fields>
+        <field name="MPN">1N4148-TAP</field>
+        <field name="Footprint">Unda22:D_DO35</field>
+        <field name="Datasheet">https://www.vishay.com/docs/81857/1n4148.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Diode" description=""/>
+      <property name="MPN" value="1N4148-TAP"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>59dc2b41-3282-56fa-a9db-1d5e8d5ec487</tstamps>
+    </comp>
+    <comp ref="D201">
+      <value>1N4148</value>
+      <footprint>Unda22:D_DO35</footprint>
+      <datasheet>https://www.vishay.com/docs/81857/1n4148.pdf</datasheet>
+      <fields>
+        <field name="MPN">1N4148-TAP</field>
+        <field name="Footprint">Unda22:D_DO35</field>
+        <field name="Datasheet">https://www.vishay.com/docs/81857/1n4148.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Diode" description=""/>
+      <property name="MPN" value="1N4148-TAP"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7fd65ebe-3fcc-5c20-8076-91702b2a8527</tstamps>
+    </comp>
+    <comp ref="D202">
+      <value>1N4148</value>
+      <footprint>Unda22:D_DO35</footprint>
+      <datasheet>https://www.vishay.com/docs/81857/1n4148.pdf</datasheet>
+      <fields>
+        <field name="MPN">1N4148-TAP</field>
+        <field name="Footprint">Unda22:D_DO35</field>
+        <field name="Datasheet">https://www.vishay.com/docs/81857/1n4148.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Diode" description=""/>
+      <property name="MPN" value="1N4148-TAP"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c9287942-ca34-5070-b625-215f713897ec</tstamps>
+    </comp>
+    <comp ref="H1">
+      <value>M3</value>
+      <footprint>Unda22:M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Hole" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86c05fd4-48ea-51b3-bdf7-9e199899beb9</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>M3</value>
+      <footprint>Unda22:M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Hole" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>641466b4-51fd-53cc-bdec-e12400f16716</tstamps>
+    </comp>
+    <comp ref="H3">
+      <value>M3</value>
+      <footprint>Unda22:M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Hole" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>07a5ee37-1b65-5ba2-aca4-8022ba365699</tstamps>
+    </comp>
+    <comp ref="H4">
+      <value>M3</value>
+      <footprint>Unda22:M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Hole" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b289114c-ae90-595e-81aa-726ab08c8efb</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>12V DC</value>
+      <footprint>Unda22:XH2</footprint>
+      <datasheet>https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</datasheet>
+      <fields>
+        <field name="MPN">B2B-XH-A(LF)(SN)</field>
+        <field name="Footprint">Unda22:XH2</field>
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Input" description=""/>
+      <property name="MPN" value="B2B-XH-A(LF)(SN)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>59e5e007-cd88-5489-b21a-3996a33a752d</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>LINE L</value>
+      <footprint>Unda22:Wire_5.08</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:Wire_5.08</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Input" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1ecf3cd2-0f03-5785-98a7-c2628e978833</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>LINE R</value>
+      <footprint>Unda22:Wire_5.08</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:Wire_5.08</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Input" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>39dbc82f-1831-5b6f-951c-5009ef3b0f49</tstamps>
+    </comp>
+    <comp ref="J4">
+      <value>METER L</value>
+      <footprint>Unda22:Wire_5.08</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:Wire_5.08</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Output" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>63eb7dbf-7372-5b18-a0a1-edabd8ceede3</tstamps>
+    </comp>
+    <comp ref="J5">
+      <value>METER R</value>
+      <footprint>Unda22:Wire_5.08</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:Wire_5.08</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Output" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fd425a83-da16-5ea4-afea-508532e30588</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>1k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12061K00BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResV" description=""/>
+      <property name="MPN" value="TNPW12061K00BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>710f0022-21c8-56ce-b87d-60563db9ec33</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>1k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12061K00BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResVRev" description=""/>
+      <property name="MPN" value="TNPW12061K00BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>914eb58a-e16f-5caf-b2a1-67de3fcdb6da</tstamps>
+    </comp>
+    <comp ref="R101">
+      <value>2.2k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12062K20BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW12062K20BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>644bd7bc-7896-570b-ae09-aac4bb92207b</tstamps>
+    </comp>
+    <comp ref="R102">
+      <value>47k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120647K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResVRev" description=""/>
+      <property name="MPN" value="TNPW120647K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b1912673-f44b-53b9-9211-8154cf4d4932</tstamps>
+    </comp>
+    <comp ref="R103">
+      <value>10k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120610K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW120610K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>505722e9-a1c7-563f-82d8-36392081227c</tstamps>
+    </comp>
+    <comp ref="R104">
+      <value>10k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120610K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW120610K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d0b58821-6c2a-56f3-8c07-da72c355aac6</tstamps>
+    </comp>
+    <comp ref="R105">
+      <value>20k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120620K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW120620K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e0f74055-a956-5d36-8c98-592eea546d85</tstamps>
+    </comp>
+    <comp ref="R106">
+      <value>10k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120610K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW120610K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>598fba1a-575b-51ab-8103-774933766bb3</tstamps>
+    </comp>
+    <comp ref="R107">
+      <value>20k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120620K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW120620K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>af753ec0-6b29-5789-a253-43fae80fe53a</tstamps>
+    </comp>
+    <comp ref="R108">
+      <value>100k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW1206100KBEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW1206100KBEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>16415b4e-06fa-545f-b06b-2a50d39b901f</tstamps>
+    </comp>
+    <comp ref="R109">
+      <value>10k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120610K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW120610K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c3c9f96e-70ba-5c32-89ca-0813204ea065</tstamps>
+    </comp>
+    <comp ref="R110">
+      <value>63.4k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120663K4BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW120663K4BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>57267173-fd9b-5d7e-a110-326a12872f51</tstamps>
+    </comp>
+    <comp ref="R111">
+      <value>5.23k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12065K23BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW12065K23BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>937edaa1-043c-595f-b353-20b35dbea8a5</tstamps>
+    </comp>
+    <comp ref="R113">
+      <value>634k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW1206634KBEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResV" description=""/>
+      <property name="MPN" value="TNPW1206634KBEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>681010e5-8f2b-5edb-bd04-96f62d5fd8b8</tstamps>
+    </comp>
+    <comp ref="R114">
+      <value>5.23k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12065K23BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW12065K23BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d841ae27-1abf-5cc6-914b-11ab21a3304e</tstamps>
+    </comp>
+    <comp ref="R115">
+      <value>5.23k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12065K23BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW12065K23BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4387b84c-0d02-5fb4-8d79-01bdf0056f20</tstamps>
+    </comp>
+    <comp ref="R116">
+      <value>5.23k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12065K23BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW12065K23BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7d1f4454-7cb7-5b58-9666-1f72d0070263</tstamps>
+    </comp>
+    <comp ref="R117">
+      <value>5.23k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12065K23BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW12065K23BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6748e913-1fd6-5e1a-9128-47cdf2708a16</tstamps>
+    </comp>
+    <comp ref="R118">
+      <value>5.23k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12065K23BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW12065K23BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>64f91275-0e3e-5e7c-894f-5ba64d303a61</tstamps>
+    </comp>
+    <comp ref="R119">
+      <value>10k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120610K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW120610K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e6efb1db-fcb8-523f-bc9d-76a02ec55abd</tstamps>
+    </comp>
+    <comp ref="R120">
+      <value>10k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120610K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW120610K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>45a4040c-8dce-5965-b1ac-4353340fb664</tstamps>
+    </comp>
+    <comp ref="R201">
+      <value>2.2k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12062K20BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW12062K20BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d0df1e1b-164b-5dc4-858d-9fe6882ebf77</tstamps>
+    </comp>
+    <comp ref="R202">
+      <value>47k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120647K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResVRev" description=""/>
+      <property name="MPN" value="TNPW120647K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1e4fdfff-9e09-5ad3-8009-75cbc45162d1</tstamps>
+    </comp>
+    <comp ref="R203">
+      <value>10k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120610K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW120610K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>22496d0e-9351-59c8-8fc4-f8e9eccb2a5b</tstamps>
+    </comp>
+    <comp ref="R204">
+      <value>10k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120610K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW120610K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eb73804a-a79d-5a9d-8309-ae9d50d4b073</tstamps>
+    </comp>
+    <comp ref="R205">
+      <value>20k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120620K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW120620K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>24f23032-c752-57b3-943e-c30586db01d2</tstamps>
+    </comp>
+    <comp ref="R206">
+      <value>10k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120610K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW120610K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>43d1aaca-725d-52d6-bda1-a20e8b1a06f2</tstamps>
+    </comp>
+    <comp ref="R207">
+      <value>20k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120620K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW120620K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2ac59ec2-eaa1-581d-a2e8-08dc2f48fd15</tstamps>
+    </comp>
+    <comp ref="R208">
+      <value>100k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW1206100KBEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW1206100KBEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f82225b9-f2c2-5bdd-85a9-e2f2b19780d8</tstamps>
+    </comp>
+    <comp ref="R209">
+      <value>10k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120610K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW120610K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3a5ecb19-efd3-52cf-868a-e06209bf0bf5</tstamps>
+    </comp>
+    <comp ref="R210">
+      <value>63.4k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120663K4BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW120663K4BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>70d42733-8a61-59ff-97e3-fd80894a337b</tstamps>
+    </comp>
+    <comp ref="R211">
+      <value>5.23k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12065K23BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW12065K23BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b33ab7c3-4772-56dd-a057-9d1b74094ce0</tstamps>
+    </comp>
+    <comp ref="R213">
+      <value>634k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW1206634KBEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResV" description=""/>
+      <property name="MPN" value="TNPW1206634KBEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c9156e4f-4b5b-5947-89cf-3788a2565cac</tstamps>
+    </comp>
+    <comp ref="R214">
+      <value>5.23k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12065K23BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW12065K23BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a4cb96ec-e497-51a8-a741-23bd61604451</tstamps>
+    </comp>
+    <comp ref="R215">
+      <value>5.23k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12065K23BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW12065K23BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d6db025-404f-55ec-b180-4360afad9023</tstamps>
+    </comp>
+    <comp ref="R216">
+      <value>5.23k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12065K23BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW12065K23BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>87dd7c89-5165-50c2-a877-7b23aaf90c7e</tstamps>
+    </comp>
+    <comp ref="R217">
+      <value>5.23k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12065K23BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW12065K23BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>07b97697-2a16-589d-8fd8-95121672655a</tstamps>
+    </comp>
+    <comp ref="R218">
+      <value>5.23k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW12065K23BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW12065K23BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e2ecd095-da49-5f09-863a-b55813c97e26</tstamps>
+    </comp>
+    <comp ref="R219">
+      <value>10k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120610K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="ResR" description=""/>
+      <property name="MPN" value="TNPW120610K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0b9f2c41-ad60-5221-85d8-0fbe851b93f6</tstamps>
+    </comp>
+    <comp ref="R220">
+      <value>10k</value>
+      <footprint>Unda22:R_1206</footprint>
+      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <fields>
+        <field name="MPN">TNPW120610K0BEEA</field>
+        <field name="Footprint">Unda22:R_1206</field>
+        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Res" description=""/>
+      <property name="MPN" value="TNPW120610K0BEEA"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6950d2ed-14b8-57fb-8f91-e084bffcd222</tstamps>
+    </comp>
+    <comp ref="RV1">
+      <value>5k</value>
+      <footprint>Unda22:3296W</footprint>
+      <datasheet>https://www.bourns.com/docs/product-datasheets/3296.pdf</datasheet>
+      <fields>
+        <field name="MPN">3296W-1-502LF</field>
+        <field name="Footprint">Unda22:3296W</field>
+        <field name="Datasheet">https://www.bourns.com/docs/product-datasheets/3296.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Trim" description=""/>
+      <property name="MPN" value="3296W-1-502LF"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>46a975dc-3592-5d85-9eb0-ab439c6314a2</tstamps>
+    </comp>
+    <comp ref="RV2">
+      <value>5k</value>
+      <footprint>Unda22:3296W</footprint>
+      <datasheet>https://www.bourns.com/docs/product-datasheets/3296.pdf</datasheet>
+      <fields>
+        <field name="MPN">3296W-1-502LF</field>
+        <field name="Footprint">Unda22:3296W</field>
+        <field name="Datasheet">https://www.bourns.com/docs/product-datasheets/3296.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Trim" description=""/>
+      <property name="MPN" value="3296W-1-502LF"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cd1b3d23-f339-56c1-b748-153ec600be86</tstamps>
+    </comp>
+    <comp ref="TP1">
+      <value>VCC</value>
+      <footprint>Unda22:Probe</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:Probe</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Test" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b53b2a84-98b0-5858-8235-fc58ef141d5f</tstamps>
+    </comp>
+    <comp ref="TP2">
+      <value>GND</value>
+      <footprint>Unda22:Probe</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:Probe</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Test" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4d17e517-35bf-51d8-879b-1bd6e107873f</tstamps>
+    </comp>
+    <comp ref="TP3">
+      <value>MID</value>
+      <footprint>Unda22:Probe</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:Probe</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Test" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>034f2d5c-96ce-57c8-bbaa-5555424ec19f</tstamps>
+    </comp>
+    <comp ref="TP4">
+      <value>ABS L</value>
+      <footprint>Unda22:Probe</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:Probe</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Test" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>477e0ef8-e5bd-53de-b7ac-b39a3834b91d</tstamps>
+    </comp>
+    <comp ref="TP5">
+      <value>ABS R</value>
+      <footprint>Unda22:Probe</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:Probe</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Test" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d0248605-778a-5ef8-8ed1-b651a47bed3f</tstamps>
+    </comp>
+    <comp ref="TP6">
+      <value>DRV L</value>
+      <footprint>Unda22:Probe</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:Probe</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Test" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8868a026-e8a0-5ae6-8b8e-0bc4910c3b56</tstamps>
+    </comp>
+    <comp ref="TP7">
+      <value>DRV R</value>
+      <footprint>Unda22:Probe</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Unda22:Probe</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="Test" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c124d635-f275-5748-b17e-84c5e2e64e5d</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>OPA4197ID</value>
+      <footprint>Unda22:SOIC14</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/opa4197.pdf</datasheet>
+      <fields>
+        <field name="MPN">OPA4197ID</field>
+        <field name="Footprint">Unda22:SOIC14</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/opa4197.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="OPA4197" description=""/>
+      <property name="MPN" value="OPA4197ID"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>26ecb3f7-9716-5b70-b1b2-374fec053ec2 93ba1aa8-b875-549f-9b83-9b0eecec82c3 ed7e613d-1b14-5c2b-9a42-f5e67bf74e0d 1aba0f99-b8f9-5b6a-9ae3-71e9bee457b5 1354b5a6-41d4-5a82-812e-4c48d305472b</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>OPA4197ID</value>
+      <footprint>Unda22:SOIC14</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/opa4197.pdf</datasheet>
+      <fields>
+        <field name="MPN">OPA4197ID</field>
+        <field name="Footprint">Unda22:SOIC14</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/opa4197.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22" part="OPA4197" description=""/>
+      <property name="MPN" value="OPA4197ID"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Unda22-VU.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d5ef0202-3a87-54e1-b9c8-9d0726e98c93 e535448c-64e7-545b-97f3-9ff97c695583 59e4b71d-7041-5781-b2ea-a85aad82800e b7c458d6-c990-5050-bcda-f713b905e245 407c175c-3118-5a3e-9769-878dfd3d7b66</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Unda22" part="Cap">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">Cap</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="CapR">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">CapR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="CapV">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">CapV</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="CapVRev">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">CapVRev</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="Diode">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">Diode</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="Hole">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">Hole</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="Unda22" part="Input">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Input</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="OPA4197">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">OPA4197</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="output"/>
+        <pin num="2" name="-" type="input"/>
+        <pin num="3" name="+" type="input"/>
+        <pin num="4" name="V+" type="power_in"/>
+        <pin num="5" name="+" type="input"/>
+        <pin num="6" name="-" type="input"/>
+        <pin num="7" name="" type="output"/>
+        <pin num="8" name="" type="output"/>
+        <pin num="9" name="-" type="input"/>
+        <pin num="10" name="+" type="input"/>
+        <pin num="11" name="V-" type="power_in"/>
+        <pin num="12" name="+" type="input"/>
+        <pin num="13" name="-" type="input"/>
+        <pin num="14" name="" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="Output">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Output</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="Polar">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">Polar</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="Res">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">Res</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="ResR">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">ResR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="ResV">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">ResV</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="ResVRev">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">ResVRev</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="Schottky">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">Schottky</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="Test">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">Test</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22" part="Trim">
+      <fields>
+        <field name="Reference">RV</field>
+        <field name="Value">Trim</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Unda22">
+      <uri>Unda22.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C103" pin="1" pintype="passive"/>
+      <node ref="C107" pin="1" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C203" pin="1" pintype="passive"/>
+      <node ref="C207" pin="1" pintype="passive"/>
+      <node ref="J1" pin="2" pintype="passive"/>
+      <node ref="J2" pin="2" pintype="passive"/>
+      <node ref="J3" pin="2" pintype="passive"/>
+      <node ref="J4" pin="2" pintype="passive"/>
+      <node ref="J5" pin="2" pintype="passive"/>
+      <node ref="R113" pin="1" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="R213" pin="1" pintype="passive"/>
+      <node ref="TP2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="V-" pintype="power_in"/>
+      <node ref="U2" pin="11" pinfunction="V-" pintype="power_in"/>
+    </net>
+    <net code="2" name="/L_ABS" class="Default">
+      <node ref="C105" pin="1" pintype="passive"/>
+      <node ref="R107" pin="1" pintype="passive"/>
+      <node ref="R108" pin="1" pintype="passive"/>
+      <node ref="TP4" pin="1" pintype="passive"/>
+      <node ref="U1" pin="8" pintype="output"/>
+    </net>
+    <net code="3" name="/L_AC" class="Default">
+      <node ref="C101" pin="2" pintype="passive"/>
+      <node ref="R102" pin="2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="+" pintype="input"/>
+    </net>
+    <net code="4" name="/L_AVG" class="Default">
+      <node ref="C102" pin="2" pintype="passive"/>
+      <node ref="C107" pin="2" pintype="passive"/>
+      <node ref="R108" pin="2" pintype="passive"/>
+      <node ref="R113" pin="2" pintype="passive"/>
+      <node ref="R119" pin="2" pintype="passive"/>
+    </net>
+    <net code="5" name="/L_BUF" class="Default">
+      <node ref="R103" pin="2" pintype="passive"/>
+      <node ref="R105" pin="1" pintype="passive"/>
+      <node ref="U1" pin="1" pintype="output"/>
+      <node ref="U1" pin="2" pinfunction="-" pintype="input"/>
+    </net>
+    <net code="6" name="/L_DRV" class="Default">
+      <node ref="C104" pin="1" pintype="passive"/>
+      <node ref="R110" pin="1" pintype="passive"/>
+      <node ref="RV1" pin="2" pintype="passive"/>
+      <node ref="RV1" pin="3" pintype="passive"/>
+      <node ref="TP6" pin="1" pintype="passive"/>
+      <node ref="U1" pin="14" pintype="output"/>
+    </net>
+    <net code="7" name="/L_FB" class="Default">
+      <node ref="C104" pin="2" pintype="passive"/>
+      <node ref="R109" pin="1" pintype="passive"/>
+      <node ref="R110" pin="2" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="-" pintype="input"/>
+    </net>
+    <net code="8" name="/L_HALF" class="Default">
+      <node ref="D102" pin="2" pintype="passive"/>
+      <node ref="R104" pin="1" pintype="passive"/>
+      <node ref="R106" pin="1" pintype="passive"/>
+    </net>
+    <net code="9" name="/L_IN" class="Default">
+      <node ref="J2" pin="1" pintype="passive"/>
+      <node ref="R101" pin="1" pintype="passive"/>
+    </net>
+    <net code="10" name="/L_INV" class="Default">
+      <node ref="C106" pin="1" pintype="passive"/>
+      <node ref="D101" pin="1" pintype="passive"/>
+      <node ref="R103" pin="1" pintype="passive"/>
+      <node ref="R104" pin="2" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="-" pintype="input"/>
+    </net>
+    <net code="11" name="/L_LIM0" class="Default">
+      <node ref="R111" pin="1" pintype="passive"/>
+      <node ref="RV1" pin="1" pintype="passive"/>
+    </net>
+    <net code="12" name="/L_LIM1" class="Default">
+      <node ref="R111" pin="2" pintype="passive"/>
+      <node ref="R114" pin="1" pintype="passive"/>
+    </net>
+    <net code="13" name="/L_LIM2" class="Default">
+      <node ref="R114" pin="2" pintype="passive"/>
+      <node ref="R115" pin="1" pintype="passive"/>
+    </net>
+    <net code="14" name="/L_LIM3" class="Default">
+      <node ref="R115" pin="2" pintype="passive"/>
+      <node ref="R116" pin="1" pintype="passive"/>
+    </net>
+    <net code="15" name="/L_LIM4" class="Default">
+      <node ref="R116" pin="2" pintype="passive"/>
+      <node ref="R117" pin="1" pintype="passive"/>
+    </net>
+    <net code="16" name="/L_LIM5" class="Default">
+      <node ref="R117" pin="2" pintype="passive"/>
+      <node ref="R118" pin="1" pintype="passive"/>
+    </net>
+    <net code="17" name="/L_M" class="Default">
+      <node ref="J4" pin="1" pintype="passive"/>
+      <node ref="R118" pin="2" pintype="passive"/>
+    </net>
+    <net code="18" name="/L_RC" class="Default">
+      <node ref="C101" pin="1" pintype="passive"/>
+      <node ref="R101" pin="2" pintype="passive"/>
+    </net>
+    <net code="19" name="/L_REF" class="Default">
+      <node ref="R120" pin="2" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="+" pintype="input"/>
+      <node ref="U1" pin="5" pinfunction="+" pintype="input"/>
+    </net>
+    <net code="20" name="/L_SNS" class="Default">
+      <node ref="R119" pin="1" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="+" pintype="input"/>
+    </net>
+    <net code="21" name="/L_SUM" class="Default">
+      <node ref="C105" pin="2" pintype="passive"/>
+      <node ref="R105" pin="2" pintype="passive"/>
+      <node ref="R106" pin="2" pintype="passive"/>
+      <node ref="R107" pin="2" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="-" pintype="input"/>
+    </net>
+    <net code="22" name="/L_SW" class="Default">
+      <node ref="C106" pin="2" pintype="passive"/>
+      <node ref="D101" pin="2" pintype="passive"/>
+      <node ref="D102" pin="1" pintype="passive"/>
+      <node ref="U1" pin="7" pintype="output"/>
+    </net>
+    <net code="23" name="/MID" class="Default">
+      <node ref="C102" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C202" pin="1" pintype="passive"/>
+      <node ref="D2" pin="2" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R102" pin="1" pintype="passive"/>
+      <node ref="R109" pin="2" pintype="passive"/>
+      <node ref="R120" pin="1" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R202" pin="1" pintype="passive"/>
+      <node ref="R209" pin="2" pintype="passive"/>
+      <node ref="R220" pin="1" pintype="passive"/>
+      <node ref="TP3" pin="1" pintype="passive"/>
+    </net>
+    <net code="24" name="/R_ABS" class="Default">
+      <node ref="C205" pin="1" pintype="passive"/>
+      <node ref="R207" pin="1" pintype="passive"/>
+      <node ref="R208" pin="1" pintype="passive"/>
+      <node ref="TP5" pin="1" pintype="passive"/>
+      <node ref="U2" pin="8" pintype="output"/>
+    </net>
+    <net code="25" name="/R_AC" class="Default">
+      <node ref="C201" pin="2" pintype="passive"/>
+      <node ref="R202" pin="2" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="+" pintype="input"/>
+    </net>
+    <net code="26" name="/R_AVG" class="Default">
+      <node ref="C202" pin="2" pintype="passive"/>
+      <node ref="C207" pin="2" pintype="passive"/>
+      <node ref="R208" pin="2" pintype="passive"/>
+      <node ref="R213" pin="2" pintype="passive"/>
+      <node ref="R219" pin="2" pintype="passive"/>
+    </net>
+    <net code="27" name="/R_BUF" class="Default">
+      <node ref="R203" pin="2" pintype="passive"/>
+      <node ref="R205" pin="1" pintype="passive"/>
+      <node ref="U2" pin="1" pintype="output"/>
+      <node ref="U2" pin="2" pinfunction="-" pintype="input"/>
+    </net>
+    <net code="28" name="/R_DRV" class="Default">
+      <node ref="C204" pin="1" pintype="passive"/>
+      <node ref="R210" pin="1" pintype="passive"/>
+      <node ref="RV2" pin="2" pintype="passive"/>
+      <node ref="RV2" pin="3" pintype="passive"/>
+      <node ref="TP7" pin="1" pintype="passive"/>
+      <node ref="U2" pin="14" pintype="output"/>
+    </net>
+    <net code="29" name="/R_FB" class="Default">
+      <node ref="C204" pin="2" pintype="passive"/>
+      <node ref="R209" pin="1" pintype="passive"/>
+      <node ref="R210" pin="2" pintype="passive"/>
+      <node ref="U2" pin="13" pinfunction="-" pintype="input"/>
+    </net>
+    <net code="30" name="/R_HALF" class="Default">
+      <node ref="D202" pin="2" pintype="passive"/>
+      <node ref="R204" pin="1" pintype="passive"/>
+      <node ref="R206" pin="1" pintype="passive"/>
+    </net>
+    <net code="31" name="/R_IN" class="Default">
+      <node ref="J3" pin="1" pintype="passive"/>
+      <node ref="R201" pin="1" pintype="passive"/>
+    </net>
+    <net code="32" name="/R_INV" class="Default">
+      <node ref="C206" pin="1" pintype="passive"/>
+      <node ref="D201" pin="1" pintype="passive"/>
+      <node ref="R203" pin="1" pintype="passive"/>
+      <node ref="R204" pin="2" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="-" pintype="input"/>
+    </net>
+    <net code="33" name="/R_LIM0" class="Default">
+      <node ref="R211" pin="1" pintype="passive"/>
+      <node ref="RV2" pin="1" pintype="passive"/>
+    </net>
+    <net code="34" name="/R_LIM1" class="Default">
+      <node ref="R211" pin="2" pintype="passive"/>
+      <node ref="R214" pin="1" pintype="passive"/>
+    </net>
+    <net code="35" name="/R_LIM2" class="Default">
+      <node ref="R214" pin="2" pintype="passive"/>
+      <node ref="R215" pin="1" pintype="passive"/>
+    </net>
+    <net code="36" name="/R_LIM3" class="Default">
+      <node ref="R215" pin="2" pintype="passive"/>
+      <node ref="R216" pin="1" pintype="passive"/>
+    </net>
+    <net code="37" name="/R_LIM4" class="Default">
+      <node ref="R216" pin="2" pintype="passive"/>
+      <node ref="R217" pin="1" pintype="passive"/>
+    </net>
+    <net code="38" name="/R_LIM5" class="Default">
+      <node ref="R217" pin="2" pintype="passive"/>
+      <node ref="R218" pin="1" pintype="passive"/>
+    </net>
+    <net code="39" name="/R_M" class="Default">
+      <node ref="J5" pin="1" pintype="passive"/>
+      <node ref="R218" pin="2" pintype="passive"/>
+    </net>
+    <net code="40" name="/R_RC" class="Default">
+      <node ref="C201" pin="1" pintype="passive"/>
+      <node ref="R201" pin="2" pintype="passive"/>
+    </net>
+    <net code="41" name="/R_REF" class="Default">
+      <node ref="R220" pin="2" pintype="passive"/>
+      <node ref="U2" pin="10" pinfunction="+" pintype="input"/>
+      <node ref="U2" pin="5" pinfunction="+" pintype="input"/>
+    </net>
+    <net code="42" name="/R_SNS" class="Default">
+      <node ref="R219" pin="1" pintype="passive"/>
+      <node ref="U2" pin="12" pinfunction="+" pintype="input"/>
+    </net>
+    <net code="43" name="/R_SUM" class="Default">
+      <node ref="C205" pin="2" pintype="passive"/>
+      <node ref="R205" pin="2" pintype="passive"/>
+      <node ref="R206" pin="2" pintype="passive"/>
+      <node ref="R207" pin="2" pintype="passive"/>
+      <node ref="U2" pin="9" pinfunction="-" pintype="input"/>
+    </net>
+    <net code="44" name="/R_SW" class="Default">
+      <node ref="C206" pin="2" pintype="passive"/>
+      <node ref="D201" pin="2" pintype="passive"/>
+      <node ref="D202" pin="1" pintype="passive"/>
+      <node ref="U2" pin="7" pintype="output"/>
+    </net>
+    <net code="45" name="/VCC" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C103" pin="2" pintype="passive"/>
+      <node ref="C203" pin="2" pintype="passive"/>
+      <node ref="D1" pin="1" pintype="passive"/>
+      <node ref="D2" pin="1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="TP1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="V+" pintype="power_in"/>
+      <node ref="U2" pin="4" pinfunction="V+" pintype="power_in"/>
+    </net>
+    <net code="46" name="/VIN" class="Default">
+      <node ref="D1" pin="2" pintype="passive"/>
+      <node ref="J1" pin="1" pintype="passive"/>
+    </net>
+  </nets>
+</export>

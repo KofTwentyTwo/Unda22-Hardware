@@ -1,6 +1,6 @@
 """Generate a single sheet with native KiCad symbols, wires and net names."""
 from parts import *
-import os,json,re
+import os,re
 layers=[]
 used={}
 def t(v):
@@ -41,7 +41,7 @@ def part_at(ref,x,y,a=0,dx=0,dy=-5):
         {prop} {pins}
         (instances (project "{NAME}" (path "/{root}" (reference "{ref}") (unit 1)))))""")
 note("UNDA22    /    POWER     +     DC DISTRIBUTION",15,14,2.3)
-note("REV A     /     12 V DC     /     3.50 A external load",145,14,1.55)
+note("REV A1    /     12 V DC     /     3.50 A external load",145,14,1.55)
 rule(18)
 note("01     INPUT AND REVERSE POLARITY PROTECTION",15,22,1.6)
 part_at("J1",19,42,180,0,7)
@@ -134,23 +134,20 @@ sch=f"""(kicad_sch
 (generator "eeschema")
 (uuid "{root}")
 (paper "A4")
-(title_block (title "Unda22   /   Power distribution") (date "2026-12-17") (rev "A") (company "Unda22") (comment 1 "12 V isolated supply only   /   Engineering prototype"))
+(title_block (title "Unda22   /   Power distribution") (date "2026-12-17") (rev "A1") (company "Unda22") (comment 1 "12 V isolated supply only   /   Engineering prototype"))
 (lib_symbols {chr(10).join(libs)})
 {chr(10).join(layers)}
 (sheet_instances (path "/" (page "1")))
 (embedded_fonts no))"""
-(BASE/(NAME+".kicad_sch")).write_text(sch)
+(BASE/(NAME+".kicad_sch")).write_text("\n".join(line.rstrip() for line in sch.splitlines())+"\n")
 for kind,ind in [('fp',2),('sym',0)]:
     libs=sorted(set(v[ind].split(':')[0] for v in parts.values()))
     hd=f"({kind}_lib_table\n"
     suffix='.pretty' if kind=='fp' else '.kicad_sym'
     key='KICAD9_FOOTPRINT_DIR' if kind=='fp' else 'KICAD9_SYMBOL_DIR'
     for n in libs:
+        if kind=='fp' and n in ('Power','Connector_Power'):
+            hd+='  (lib (name "'+n+'")(type "KiCad")(uri "${KIPRJMOD}/Power.pretty")(options "")(descr "Power A1 land patterns and legend"))\n'
+            continue
         hd+=f'  (lib (name "{n}")(type "KiCad")(uri "${{{key}}}/{n}{suffix}")(options "")(descr "KiCad 9"))\n'
     (BASE/(kind+"-lib-table")).write_text(hd+")\n")
-project=BASE/(NAME+".kicad_pro")
-data=json.loads(project.read_text())
-rules=data['board']['design_settings']['rules']
-rules.update(min_clearance=.25,min_track_width=.25,min_silk_clearance=.1,min_copper_edge_clearance=.5)
-data['net_settings']['classes'][0]['clearance']=.25
-project.write_text(json.dumps(data,indent=2)+"\n")

@@ -31,7 +31,17 @@ window.UNDA_U_CASE = {
     "bossDiameter": 7.2,
     "pilot": 2.5,
     "depth": 159,
-    "boardRear": 136
+    "boardRear": 136,
+    "boardRearByModule": {
+      "Core": 136,
+      "VU": 140.5,
+      "Power": 114
+    },
+    "componentHeightByModule": {
+      "Core": 24,
+      "VU": 17,
+      "Power": 22
+    }
   },
   "sizes": [
     {
@@ -64,5 +74,21 @@ window.UNDA_U_CASE = {
         "Power"
       ]
     }
-  ]
+  ],
+  "assemblyRevision": "B",
+  "meters": {
+    "candidate": "DER EE DE-1435",
+    "width": 39,
+    "height": 18,
+    "depth": 33,
+    "terminalAllowance": 8,
+    "maskWidth": 38,
+    "maskHeight": 17,
+    "maskSeat": 1.90,
+    "guideBond": 0.10,
+    "shimOuter": [39, 18],
+    "shimOpening": [35, 15.5],
+    "shimTrialFree": 2.20,
+    "shimInstalled": 2.00
+  }
 };

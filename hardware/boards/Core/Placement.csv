@@ -1,0 +1,42 @@
+Reference,Value,Part number,Footprint,Origin X mm right,Origin Y mm forward,Angle degrees CCW,Side,Assembly
+J1,12 V,B2B-XH-A(LF)(SN),Core:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,13,5,0,top,manual
+J2,SOURCE,B3B-XH-A(LF)(SN),Core:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,37.5,5,0,top,manual
+J3,FIXED,B3B-XH-A(LF)(SN),Core:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,57.5,5,0,top,manual
+J4,LEVEL,B6B-XH-A(LF)(SN),Core:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,33.75,16,0,top,manual
+J5,ENABLE,TSW-102-07-G-S,Core:PinHeader_1x02_P2.54mm_Vertical,69,49,0,top,manual
+J6,PHONES,,Connector_Wire:SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm,35.8,64,0,top,bare
+D1,SS14,SS14-E3/61T,Core:D_SMA,13,13,90,top,smt
+D2,SS14,SS14-E3/61T,Core:D_SMA,40,46,0,top,smt
+U1,OPA1688,OPA1688IDR,Core:SOIC-8_OPA1688,40,34,180,top,smt
+K1,G6K-2P,G6K-2P DC12,Core:Relay_DPDT_Omron_G6K-2P,37.46,51,0,top,manual
+Q1,MMBT3904,MMBT3904LT1G,Core:SOT-23,46.2,47,180,top,smt
+C1,220u,EEUFR1E221,Core:CP_Radial_D8.0mm_P3.50mm,19,14,0,top,manual
+C3,1000u,EEUFR1C102,Core:CP_Radial_D10.0mm_P5.00mm,21,32,180,top,manual
+C6,1000u,EEUFR1C102,Core:CP_Radial_D10.0mm_P5.00mm,27,40,-90,top,manual
+C7,1000u,EEUFR1C102,Core:CP_Radial_D10.0mm_P5.00mm,53,40,-90,top,manual
+C2,100n,C0805C104K5RACTU,Core:C_0805_2012Metric,34,38,0,top,smt
+C4,2u2,MKS2B042201F00JSSD,Core:C_Rect_L7.2mm_W5.0mm_P5.00mm,29,25,0,top,manual
+C5,2u2,MKS2B042201F00JSSD,Core:C_Rect_L7.2mm_W5.0mm_P5.00mm,51,25,180,top,manual
+R1,680R,RC1206FR-07680RL,Core:R_1206_3216Metric,14,23,0,top,smt
+R2,680R,RC1206FR-07680RL,Core:R_1206_3216Metric,21,23,0,top,smt
+R3,10K,RC1206FR-0710KL,Core:R_1206_3216Metric,28,19.8,180,top,smt
+R5,22K,RC1206FR-0722KL,Core:R_1206_3216Metric,34,30,0,top,smt
+R7,4R7,RC1206FR-074R7L,Core:R_1206_3216Metric,30,34.635,180,top,smt
+R9,220R,RC1206FR-07220RL,Core:R_1206_3216Metric,32,53.54,180,top,smt
+R15,470R,RC1206FR-07470RL,Core:R_1206_3216Metric,31,59.5,180,top,smt
+R4,10K,RC1206FR-0710KL,Core:R_1206_3216Metric,52,19.8,0,top,smt
+R6,22K,RC1206FR-0722KL,Core:R_1206_3216Metric,46,30,180,top,smt
+R8,4R7,RC1206FR-074R7L,Core:R_1206_3216Metric,50,35.905,0,top,smt
+R10,220R,RC1206FR-07220RL,Core:R_1206_3216Metric,48,53.54,0,top,smt
+R16,470R,RC1206FR-07470RL,Core:R_1206_3216Metric,49,59.5,0,top,smt
+R11,2K2,RC1206FR-072K2L,Core:R_1206_3216Metric,62,49,180,top,smt
+R12,100K,RC1206FR-07100KL,Core:R_1206_3216Metric,58.5,52.5,-90,top,smt
+R13,100R,RC1206FR-07100RL,Core:R_1206_3216Metric,50,2.5,0,top,smt
+R14,100R,RC1206FR-07100RL,Core:R_1206_3216Metric,50,7.5,0,top,smt
+H1,M3,,MountingHole:MountingHole_3.2mm_M3,4,4,0,top,bare
+H2,M3,,MountingHole:MountingHole_3.2mm_M3,76,4,0,top,bare
+H3,M3,,MountingHole:MountingHole_3.2mm_M3,4,66,0,top,bare
+H4,M3,,MountingHole:MountingHole_3.2mm_M3,76,66,0,top,bare
+TP1,VCC,,Core:TestPoint_THTPad_D2.0mm_Drill1.0mm,11,28,0,top,bare
+TP2,GND,,Core:TestPoint_THTPad_D2.0mm_Drill1.0mm,5,28,0,top,bare
+TP3,BIAS,,Core:TestPoint_THTPad_D2.0mm_Drill1.0mm,24.7,27.7,0,top,bare

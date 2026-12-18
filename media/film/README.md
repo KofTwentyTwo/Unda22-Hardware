@@ -4,6 +4,15 @@ The [two-minute film](../../website/assets/hardware.mp4) follows the [U-Case rai
 
 See the [chapters and credits](../../website/notes/film.md), [poster](../../website/assets/hardware-poster.jpg), [WebVTT](../../website/assets/hardware.en.vtt) and [SRT](film.en.srt). The [independent review](review/independent-review.md) covers the earlier 64-second cut.
 
+## Earlier mechanical studies
+
+To recover the 18 original fit-study meshes, use the pinned
+[CAD environment](../../mechanical/cad/requirements.txt) and run
+`python media/film/sleeves.py` from the repository root. The two sleeve
+meshes are exported from the original STEP models. The other files come
+from the tracked fit study. Keep the generated film copies out of Git.
+The U-Case and BENCH-01 drawings govern current mechanical review.
+
 ## Re-edit the text
 
 The separate edit ZIP contains the text-free 1080p30 Rec.709 picture and lossless stereo score in `clean.mkv`. Extract it alongside `cut.json`, `render.py` and `UndaType.cs`. On Windows with Segoe UI, Python 3.10+, .NET Framework, FFmpeg and FFprobe, run `python render.py cut.json new-cut`. Use a new directory. The output includes the MP4, PCM editing copy, SRT, WebVTT, contact sheet, poster and level report. The type and timing tools derive from the Unda22 video skill.

@@ -1,0 +1,22 @@
+Core A1 to VU B one-channel passive network, 1 V source
+* Include 100 ohm external source, full-volume pot with Core input branch and tap.
+Vsrc s 0 AC 1
+Rsrc s line 100
+Rpot line 0 10k
+R3 line att 10k
+C4 att vin 2.2u
+R5 vin 0 22k
+R13 line fixed 100
+R101 fixed film 2.2k
+C101 film ac 470n
+R102 ac 0 47k
+.control
+set wr_vecnames
+set wr_singlescale
+ac dec 100 10 100000
+let tap_db=db(v(fixed))
+let input_db=db(v(ac))
+wrdata response.txt tap_db input_db
+quit
+.endc
+.end

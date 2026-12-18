@@ -1,5 +1,5 @@
-ERC report (2026-12-17T15:45:04-0600, Encoding UTF8)
-Report includes: Errors, Warnings
+ERC report (2026-12-17T21:21:26-0600, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
 

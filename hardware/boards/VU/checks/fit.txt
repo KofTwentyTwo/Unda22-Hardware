@@ -1,0 +1,3 @@
+VU B. Reimported 92 x 99 x 16.6 mm including PCB, mm tolerance 0.002.
+67 fitted body reserves, no pairwise XY box overlap. Four M3 cuts.
+Hold physical fit. Excludes wires, plugs, tails, solder joints, tolerances and movements.

@@ -1,5 +1,6 @@
-88 pin assignments on 27 nets agree with the exported schematic.
-Seven plotted Gerber files present and terminated. Drill counts match 54 PTH and four NPTH.
+91 pin assignments on 27 nets agree with the exported schematic.
+Seven plotted Gerber files present and terminated. Drill counts match 57 PTH and four NPTH.
+33 fitted part references in STEP. Harness, panel parts and fasteners excluded.
 STEP assembly extents in mm including component leads, with production harnesses omitted.
 X 0.0 to 80.0   Y -70.0 to 0.0   Z -1.805 to 17.595
 Model checks only. Confirm clearances on actual housings, screws, solder joints and wires.

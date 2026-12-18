@@ -2,10 +2,13 @@
 import os
 from design import *
 import pcbnew as p
+# Fixed, board-specific seed keeps generated KiCad item IDs stable.
+p.KIID.SeedGenerator(220101)
 b=p.BOARD()
+b.GetDesignSettings().SetAuxOrigin(p.VECTOR2I(p.FromMM(100),p.FromMM(65)))
 tb=p.TITLE_BLOCK()
 tb.SetTitle("Unda22 Core headphone driver")
-tb.SetRevision("A")
+tb.SetRevision("A1")
 tb.SetCompany("Unda22")
 b.SetTitleBlock(tb)
 mm=p.FromMM
@@ -19,7 +22,8 @@ for name in sorted({n for part in parts.values() for n in part.nets}):
 pads={}
 for r,c in parts.items():
     lib,item=c.footprint.split(':')
-    fp=p.FootprintLoad(os.path.join(os.environ["KICAD9_FOOTPRINT_DIR"],lib+".pretty"),item)
+    base=root if lib=="Core" else Path(os.environ["KICAD9_FOOTPRINT_DIR"])
+    fp=p.FootprintLoad(str(base/(lib+".pretty")),item)
     assert fp,r
     fp.SetFPID(p.LIB_ID(lib,item))
     if r in ('C1','C3','C4','C5','C6','C7'):
@@ -37,8 +41,8 @@ for r,c in parts.items():
     fld=fp.Reference()
     fld.SetVisible(bool(c.label))
     if c.label:
-        fld.SetTextSize(dim(.88))
-        fld.SetTextThickness(mm(.14))
+        fld.SetTextSize(dim(1))
+        fld.SetTextThickness(mm(.15))
         fld.SetTextAngleDegrees(-c.rot)
         fld.SetPosition(at(*c.label))
     fp.Value().SetVisible(False)
@@ -57,9 +61,10 @@ def line(a,z,layer=p.Edge_Cuts,width=.1):
 points=[(0,0),(80,0),(80,70),(0,70),(0,0)]
 for aa,zz in zip(points,points[1:]):line(aa,zz)
 def silk(x,y,s,h=1):
+    h=max(h,1.0)
     t=p.PCB_TEXT(b)
     t.SetText(s);t.SetLayer(p.F_SilkS);t.SetPosition(at(x,y))
-    t.SetTextSize(dim(h));t.SetTextThickness(mm(.16 if h>=1 else .135))
+    t.SetTextSize(dim(h));t.SetTextThickness(mm(.16))
     b.Add(t)
 def track(net,*pts,w=.36,back=False):
     p0=None
@@ -83,13 +88,14 @@ def ground(ref,xy):
 track("VIN","J1.1","D1.2",w=.85)
 track("VCC","D1.1",(14,15),"C1.1",w=.85)
 track("VCC","D1.1",(11,17),(11,23),"R1.1",w=.72)
-track("VCC",(11,23),(11,38),(15.5,42.5),(23.5,42.5),w=.72)
+track("VCC",(11,23),"TP1.1",(11,38),(15.5,42.5),(23.5,42.5),w=.72)
 via("VCC",(23.5,42.5));via("VCC",(33.05,42.5))
 track("VCC",(23.5,42.5),(33.05,42.5),w=.8,back=True)
 track("VCC",(33.05,42.5),"C2.1",(33.05,37.405),(34.55,35.905),"U1.8",w=.55)
 track("VCC",(33.05,42.5),(34.5,42.5),(38,46),"D2.1",(38,50.46),"K1.1",w=.62)
 ground("C2.2",(36.3,38));ground("U1.4",(40.65,32.095))
 track("BIAS","R1.2",(18,23),"R2.1",w=.48)
+track("BIAS","TP3.1",(24.7,28.3),(23,30),w=.48)
 track("BIAS",(18,23),(18,25),(21,28),"C3.1",(23,30),"R5.1",w=.48)
 ground("R2.2",(24.3,23))
 for x,ref in [(32.5375,"R5.1"),(47.4625,"R6.1")]:
@@ -123,7 +129,7 @@ via("BASE",(56,49));via("BASE",(48.80,47.95))
 track("BASE",(56,49),(54.95,47.95),(48.80,47.95),back=True)
 track("BASE",(48.80,47.95),"Q1.1")
 ground("R12.2",(58.5,55.8))
-for args in [(14.0,1.25,"+12   G",.82),(40,1.25,"L   G   R",.82),(60,1.25,"L   G   R",.82),(40,10.35,"SOURCE",1),(64.5,12,"FIXED",1),(33.75,20.8,"L",.8),(36.25,20.8,"Lw",.8),(38.75,20.8,"G",.8),(41.25,20.8,"G",.8),(43.75,20.8,"Rw",.8),(46.25,20.8,"R",.8),(72.5,49,"EN",.86),(72.5,51.54,"G",.86),(40,67.25,"TIP     S     RING",.88),(14,52,"UNDA22",2.30),(14,55.8,"CORE  /  A",1.45),(14,59,"HEADPHONE",.98),(64,61,"3V3 ENABLE",1),(64,63.6,"WAIT 5 s",1),(64,66.2,"DUMMY LOAD",.95),(19,42.8,"BIAS",.9),(40,24.9,"LEVEL",.94)]:
+for args in [(14.0,1.25,"+12   G",.82),(40,1.25,"L   G   R",.82),(60,1.25,"L   G   R",.82),(40,10.35,"SOURCE",1),(64.5,12,"FIXED",1),(33.75,20.8,"L",.8),(36.25,20.8,"Lw",.8),(38.75,20.8,"G",.8),(41.25,20.8,"G",.8),(43.75,20.8,"Rw",.8),(46.25,20.8,"R",.8),(72.5,49,"EN",.86),(72.5,51.54,"G",.86),(40,67.25,"TIP     S     RING",.88),(14,52,"UNDA22",2.30),(14,55.8,"CORE  /  A1",1.45),(14,59,"BENCH-01",.98),(64,61,"3V3 ENABLE",1),(64,63.6,"WAIT 5 s",1),(64,66.2,"DUMMY LOAD",.95),(19,42.8,"BIAS",.9),(40,24.9,"LEVEL",.94)]:
     silk(*args)
 for y in (48.8,61.6):line((5,y),(23,y),p.F_SilkS,.22)
 z=p.ZONE(b)
@@ -131,12 +137,35 @@ z.SetLayer(p.B_Cu);z.SetNet(NET["GND"]);z.SetLocalClearance(mm(.32))
 z.SetMinThickness(mm(.25));z.SetPadConnection(p.ZONE_CONNECTION_THT_THERMAL)
 z.SetThermalReliefGap(mm(.35));z.SetThermalReliefSpokeWidth(mm(.45))
 poly=z.Outline();poly.NewOutline()
-for xy in points[:-1]:poly.Append(at(*xy))
+# Set the rear return back from all four fastener envelopes.
+for xy in [(1,8),(8,8),(8,1),(72,1),(72,8),(79,8),(79,62),(72,62),(72,69),(8,69),(8,62),(1,62)]:
+    poly.Append(at(*xy))
 b.Add(z)
-p.SaveBoard(str(root/(title+".kicad_pcb")),b)
+assert p.SaveBoard(str(root/(title+".kicad_pcb")),b,True)  # Leave the project rules intact.
+# KiCad 9 does not expose BOARD_STACKUP setters via pcbnew.
+# Insert the design stack before the reload and refill so the job comes from KiCad.
+board_file=root/(title+".kicad_pcb")
+data=board_file.read_text()
+assert data.count("(setup\n")==1
+stack="""(stackup
+        (layer "F.SilkS" (type "Top Silk Screen") (color "White"))
+        (layer "F.Paste" (type "Top Solder Paste"))
+        (layer "F.Mask" (type "Top Solder Mask") (color "Green") (thickness 0.01))
+        (layer "F.Cu" (type "copper") (thickness 0.035))
+        (layer "dielectric 1" (type "core") (thickness 1.51) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
+        (layer "B.Cu" (type "copper") (thickness 0.035))
+        (layer "B.Mask" (type "Bottom Solder Mask") (color "Green") (thickness 0.01))
+        (layer "B.Paste" (type "Bottom Solder Paste"))
+        (layer "B.SilkS" (type "Bottom Silk Screen"))
+        (copper_finish "ENIG") (dielectric_constraints no))"""
+board_file.write_text(data.replace("(setup\n","(setup\n"+stack+"\n"))
 b=p.LoadBoard(str(root/(title+".kicad_pcb")))
 b.BuildConnectivity()
 p.ZONE_FILLER(b).Fill(b.Zones())
-p.SaveBoard(str(root/(title+".kicad_pcb")),b)
-(root/"fp-lib-table").write_text('(fp_lib_table\n (version 7)\n'+''.join(' (lib (name "'+lib+'")(type "KiCad")(uri "${KICAD9_FOOTPRINT_DIR}/'+lib+'.pretty")(options "")(descr ""))\n' for lib in sorted({c.footprint.split(':')[0] for c in parts.values()}))+')\n')
+assert p.SaveBoard(str(root/(title+".kicad_pcb")),b,True)  # Leave the project rules intact.
+libraries=[]
+for lib in sorted({c.footprint.split(':')[0] for c in parts.values()}):
+    folder="${KIPRJMOD}" if lib=="Core" else "${KICAD9_FOOTPRINT_DIR}"
+    libraries.append(f' (lib (name "{lib}")(type "KiCad")(uri "{folder}/{lib}.pretty")(options "")(descr ""))')
+(root/"fp-lib-table").write_text("\n".join(["(fp_lib_table"," (version 7)",*libraries,")",""]))
 bom()

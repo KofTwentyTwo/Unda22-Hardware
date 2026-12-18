@@ -89,7 +89,7 @@ function draw(){
   const screw=(x,y)=>{dot(x,y,1.75,sheet);path('M'+(x-.87)+' '+(y+.54)+'l1.74 -1.08',ink,.55)};
   for(const x of [-21.3,440]){
     rect(x,0,21.3,height,1.6,'#dddcd4');
-    for(let i=0;i<p.rows.length;i++)for(const y of [6.35,38.1])rect(x+4.65,i*step+y-2.7,12,5.4,2.7,sheet);
+    for(let i=0;i<p.rows.length;i++)for(const y of [6.35,38.1])rect((x<0?-12.55:452.55)-5.2,i*step+y-3.6,10.4,7.2,3.5,sheet);
   }
   const ports=[];
   for(const [j,row] of p.rows.entries()){
@@ -102,7 +102,7 @@ function draw(){
       for(const k of [x+3.5,x+w-5.5])for(const l of [y+3.5,y+40.7])screw(k,l);
       const mid=edge+(wide?110:right?0:110);
       if(name==='Vent'){
-        for(let a=12;a<=208;a+=4)path('M'+(edge+a)+' '+(cy-11)+'v22','#c8c8be',1.65);
+        for(let a=10;a<=210;a+=4)if(Math.abs(a-110)>31)path('M'+(edge+a)+' '+(cy-11)+'v22','#c8c8be',1.65);
         label(edge+60,cy-13,'VENT',6.7);
       }else{
         const offsets=wide?(name==='Amp'?[1]:[-1,1]):[right?1:-1];
@@ -141,11 +141,11 @@ function draw(){
           rect(axis-27,cy-16,54,32,2,'#f0efe9',quiet,.55);
           continue;
         }
-        rect(axis-28.5,cy-17.8,57,35.6,1.7,'#f7f8f4',quiet);
+        rect(axis-28.5,cy-17.4,57,34.8,1.7,'#f7f8f4',quiet);
         for(const dx of [-26,26])for(const dy of [-8.5,8.5])dot(axis+dx,cy+dy,1.35,sheet,quiet);
       }
     }else{
-      for(const y of [top+4.35,top+length-4.35])dot(axis,y,1.65,'#181b16','#d8d8ce',.5);
+      for(const y of [top+5,top+length-5])dot(axis,y,1.65,'#181b16','#d8d8ce',.5);
       label(axis,Y+2.3,axis===110?'A':'B',7,sheet);
     }
   }
@@ -157,7 +157,7 @@ function draw(){
       path(d,colors[kind],kind==='amp'?2.25:1.82,dash);
     }
     for(const [x,y] of ports){
-      rect(x-5.4,y-10.8,10.8,21.6,1,ink);
+      rect(x-5.9,y-11.3,11.8,22.6,1,ink);
       for(const dx of [-1.7,1.7])for(let k=0;k<8;k++)dot(x+dx,y-7.875+2.25*k,.55,'#dcd8bc','#dcd8bc',0);
     }
   }else label(220,Y+2.35,'Unda22',7.5,sheet);

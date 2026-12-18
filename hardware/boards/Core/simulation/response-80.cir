@@ -1,6 +1,6 @@
-Core A | response | ideal closed-loop buffer, maximum volume, 80 ohm loads
+Core A1 | response | ideal closed-loop buffer, maximum volume, 80 ohm loads
 * 11.7 V assumed after D1. Relay switch timing is imposed externally.
-* VCC, input sources and buffers ideal. No IC leakage, slew, limiting, noise or parasitics.
+* Input sources and buffers ideal. No IC leakage, output limiting, noise or parasitics.
 VREG VCC 0 DC 11.7
 VCTL CTL 0 DC 1
 VLEFT LINE_L 0 DC 0 AC 2

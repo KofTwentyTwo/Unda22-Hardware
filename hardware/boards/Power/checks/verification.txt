@@ -1,3 +1,5 @@
+PASS   32 fitted references in STEP. Envelope X 0.0 to 152.0, Y -62.0 to 0.0, Z -1.805 to 22.605 mm.
+STEP omits mated harnesses and fasteners. Q1, VH, fuses and C2 use clearance models.
 PASS   68 pins checked. Six separate output nets each pass through a branch fuse.
 PASS   Gerber profile 152 x 62 mm, 7 complete layers, 30 paste flashes, return pour, 39 plated drills and 4 M3 holes.
 PASS   36 positive copper segments extracted at 35 um and 70 C. Total external DC load 3.500 A.

@@ -1,0 +1,6 @@
+DockCoupon 01 / 56.6 x 23 mm / FR4 ENIG 1.60 mm / two 35 um copper layers
+36 pads including mechanical tabs, 22 paste flashes, 14 plated and 6 nonplated drills.
+32 straight copper segments compared by endpoints, width, net and layer. Mask flash centers checked.
+Minimum 0.30 mm nominal clearance from OD 4 fastener to each trace.
+2 G90 advisories after Excellon headers. Absolute drill positions matched.
+Unpowered study only. Supplier review, physical mating, insulation and continuity outstanding.

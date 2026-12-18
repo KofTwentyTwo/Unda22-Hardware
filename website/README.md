@@ -1,6 +1,6 @@
 # Unda22 · First review
 
-Extract the folder and open [index.html](index.html) in a modern browser. The website, audio, fonts, drawings and desk planner work locally. No server or installation is required. [Windows downloads](https://git.kof22.com/KofTwentyTwo/Unda22/releases) go through Releases. Mac, iOS and Android are coming soon.
+From a source checkout run `python tools/build_downloads.py` at the repository root first. In the prepared website folder open [index.html](index.html) in a modern browser. The website, audio, fonts, drawings and desk planner work locally. No server or installation is required. [Windows downloads](https://git.kof22.com/KofTwentyTwo/Unda22/releases) go through Releases. Mac, iOS and Android are coming soon.
 
 ## Listen
 

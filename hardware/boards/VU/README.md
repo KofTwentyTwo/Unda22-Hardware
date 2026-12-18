@@ -1,71 +1,79 @@
-# Unda22 stereo VU driver · Rev A
+# Unda22 stereo VU driver · PCB B · BENCH-01
 
-This is an unbuilt two-channel bench prototype for a regulated 12 V DC supply. It accepts fixed-level unbalanced audio. Each driver measures the average absolute signal and drives a bare moving-coil meter. Calibration uses **1.228 Vrms at 1 kHz for 0 VU**. A linear 100 µA movement places 0 VU at 70.79% of travel and +3 VU at full scale. Actual meter damping, artwork, panel openings and mechanical fit need verification with the chosen movements.
+**Hold fabrication and first power.** Proposed scope is one unpowered engineering sample. The board, wiring and fixture have no physical test record. The electrical plan uses two 649 Ω dummy resistors. Keep moving coils, lamps, headphones, speakers and powered accessories disconnected.
 
-## Open and inspect
+Open the [KiCad project](Unda22-VU.kicad_pro), [schematic](Unda22-VU.kicad_sch), [layout](Unda22-VU.kicad_pcb), [schematic PDF](Unda22-VU-schematic.pdf) or [assembly view](checks/assembly.png). The [manufacturing record](manufacturing.md) covers the purchasing list, positioning, footprint review, fabrication data and rebuild.
 
-Open [Unda22-VU.kicad_pro](Unda22-VU.kicad_pro) in KiCad 9. The local libraries, [schematic](Unda22-VU.kicad_sch), [PCB](Unda22-VU.kicad_pcb), [schematic PDF](Unda22-VU-schematic.pdf), [assembly PDF](Unda22-VU-assembly.pdf), [BOM](BOM.csv) and [body placement](placement.csv) accompany the project. The assembly PDF shows the board in its upper-left corner. The assembly drawing and placement table use the component side.
+## Interface changes
 
-The [fabrication archive](Unda22-VU-RevA-fabrication.zip) mirrors the [fabrication directory](fabrication). It contains Gerbers for two copper and two mask layers, top and blank bottom legend, top paste, an Edge.Cuts profile, the Gerber job and separate plated and nonplated Excellon files. Use a 1.6 mm FR-4 stack with nominal 35 µm copper. The 92 × 99 mm rectangle has its rear-left corner at KiCad (0, 0). Positive y points toward the meters. The four 3.2 mm holes are centered at x = 5 or 87 mm and y = 5 or 94 mm. Allow at least 4 mm beneath for trimmed leads and standoffs. The tallest selected part envelope is 17 mm above the PCB. Check harness bends under the lid.
+**Do not reuse the Rev A meter harness, scale or 100 µA movements.** J4 and J5 now return to ground. The half-supply reference stays inside the instrument. The earlier lighting connections J6 and J7 have been removed. Both channels sense a common-ground line source, independently of any volume control. All connections are made unpowered.
 
-All components mount on top. Only U1 and U2 use surface mounting. The SOIC pin-1 mark faces the rear left. Fit each axial diode with its band on the left square pad. Both electrolytics have their positive lead on the left. The 10.16 mm resistor footprints take horizontal metal-film parts. Select 5 mm pitch polyester film capacitors within the BOM envelope, preferably 5% for C102 and C202. Verify the actual lead diameters and case sizes against the drawing before procurement. Connector entries named Wire_5.08 are direct solder lands with 1.35 mm finished holes. Provide chassis strain relief. TP1 through TP7 are plated probe holes.
+| Board point | Pin 1 | Pin 2 | Proposed limits and mate |
+| --- | --- | --- | --- |
+| J1 | +12 V | GND | JST XHP-2, keyed vertical. Regulated isolated source. 11.0–12.6 V at the pins for analysis, 12.0 V with a 50 mA ceiling and 4 V/s ramps in both directions on the proposed fixture. |
+| J2 and J3 | L and R respectively | GND | Soldered shielded pairs up to 200 mm. DC-free sine source, 0–2 Vrms per input, total source impedance ≤200 Ω. |
+| J4 and J5 | L and R limited drive | GND | Soldered pairs up to 200 mm. Each feeds an isolated 649 Ω ±0.1% resistive dummy. Never inject an external voltage here. |
+| TP1, TP2, TP3 | Protected VCC, GND, MID | — | TP2 is the probe reference. A ground clip on TP3 would short the bias. |
+| TP4 and TP5 | L and R absolute value | — | Measure relative to MID by subtraction using two channels referenced to TP2. |
+| TP6 and TP7 | L and R driver voltages | — | Upstream of current limiting. Use high-impedance probes only. |
 
-## Wiring
+The proposed Core J3 connection is pins 1, 2, 3 to VU J2.1, both input returns, J3.1 respectively. Only one receiver is considered. Each input presents about 49.2 kΩ in band. A 100 Ω tap gives 0.99797 of the source terminal voltage, so 1.2305 Vrms there gives about 1.228 Vrms at the VU input. With Core's original 10 kΩ control at maximum and 32 kΩ signal path, this combination loads each source channel by about 6.60 kΩ. Reconcile the actual Core assembly and any additional receivers before integration. The tap can remain live with Core off. Mute and disconnect the source when VU loses power. Check shield currents, lost returns and powered/unpowered loading separately.
 
-| Connection | Pad 1 | Pad 2 | Use |
-|---|---|---|---|
-| J1 | +12 V | GND | JST B2B-XH-A, no boss, vertical |
-| J2, J3 | Signal | GND | Left and right fixed-level line outputs |
-| J4, J5 | Meter positive | MID | Left and right 100 µA DC movements |
-| J6, J7 | LED anode | GND | One optional warm-white LED per meter |
+The 200 mA system allocation and a fused Power output cannot enforce the 50 mA bench ceiling. Keep Power disconnected for first power. D1 provides series polarity protection. A 1 kΩ divider pair draws up to 6.3 mA nominal at 12.6 V. Eight channels at the [OPA4197 typical 1 mA per amplifier](https://www.ti.com/lit/ds/symlink/opa4197.pdf) give about 14 mA total at idle. Allow for resistor networks, both outputs, component variation and inrush. The 100 µF input capacitor alone needs 1.2 mC at 12 V. A 50 mA limit gives at least 24 ms of charging time, before accounting for other loads.
 
-Use a keyed XHP-2 at each end of the power lead and four SXH-001T-P0.6 contacts on suitable 24 AWG stranded wire. Wire pin 1 to pin 1 and verify polarity by continuity. The square pad identifies pin 1 on each connector. Allow 50 mA for the board during bench testing. Typical estimated steady draw with both LEDs is approximately 22–24 mA, including the divider and amplifiers. The 200 mA system allocation provides margin. D1 blocks reversed supply polarity. A current-limited supply is required for the bench test.
+## Meter drive
 
-Use short shielded line cables fed from a common-ground line driver with source impedance below 200 Ω. Keep them away from the supply harness. Limit sine input to 2 Vrms during initial evaluation and mute before switching power. Speaker outputs, bridged outputs and mains connections are outside the design.
+The [DER EE DE-1435](https://www.deree.com.tw/de-1435.html) is the proposed 39 × 18 × 33 mm option. Request a vertical 500 µA DC movement with 650 Ω winding, custom plate and no lamp. Confirm the exact order code, bare winding, polarity, damping, terminal projection, insulation, overload limits and plate drawing. The listed 12 V, 55 mA lamp would exceed this board's entire bench current ceiling. No lamp driver is fitted.
 
-**Both movement terminals must remain insulated from the chassis, ground and LED leads.** MID sits near 6 V. Grounding MID can damage the meters. Choose passive 100 µA full-scale DC movements, nominal 1 kΩ coil resistance, 0.5–1.5 kΩ acceptable subject to recalibration. Confirm polarity and the manufacturer's allowed pulse current before fitting. A movement with an internal rectifier or active driver requires a different interface. For the 108 × 41 mm front panel, check the combined bezel width, depth, terminals and lighting clearance against the actual panel drawing. No particular meter model has been fit-tested.
+The intended scale places 0 VU at **200 µA** and +3 VU at **282.5 µA**, about 40% and 56.5% of ideal linear travel. The unused upper travel makes room for excess signal and the passive current limit. Check readability with the actual movement before accepting that trade. The 1 kHz reference is 1.228 Vrms measured at the board. This is a sine-calibrated average detector. True RMS accuracy, standard VU ballistics and the panel fit remain unqualified.
 
-## Circuit
+For the left channel, R101, C101 and R102 set a nominal 6.88 Hz high-pass corner. U1A buffers the input around MID. U1B and D101/D102 create a negative half-wave. U1C adds this to the buffered input with the required weighting to recover an absolute value above MID. R108/R113 and C102/C107 average the signal. The split capacitance follows MID during rail changes and reduces output motion. R119 and R120 isolate stored charge from the amplifier input pins. Check input voltage and current transients against [TI §6.1](https://www.ti.com/lit/ds/symlink/opa4197.pdf#page=5) during brownout and rapid restart.
 
-R1, R2 and C2 establish a bypassed half-supply reference. D2 discharges the reference toward the protected rail during turn-off. The feedback networks and movements inject some DC into MID. A shift of a few tenths of a volt under signal is expected. C103 and C203 bypass the ICs locally.
+U1D subtracts MID. R110/R109 and R113/R108 are both 6.34. The filter time constant is (100 kΩ ∥ 634 kΩ) × 1.15 µF = 99.3 ms. The right channel is identical.
 
-Both channels share the same reference numbering pattern. The following expressions use the left channel. R101, C101 and R102 give approximately 48 kΩ midband input impedance and a 7.05 Hz high-pass corner with a low-impedance source. U1A buffers this signal. Relative to MID, let x be its output. U1B and the two 1N4148s produce −max(x, 0). U1C sums x and twice the half-wave term with inversion to recover |x|. Use 0.1% parts for R103 through R107 and their right-channel equivalents. C105 and C106 provide high-frequency feedback.
+    Mean above MID ≈ Vrms × (47 / 49.2) × (2√2 / π)
+    Driver voltage ≈ 6.34 × mean above MID
+    Load current ≈ driver voltage / (31.38 kΩ + trim + load)
 
-R108 and C102 form an 82 ms low-pass section. U1D sets the gain to 1 + (12 kΩ + RV1) / 10 kΩ, nominally 2.2 to 4.7. RV1 pins 2 and 3 are tied so a wiper fault leaves a feedback path. R111 limits coil current. A first-order estimate for a midband sine is
+At 0 VU the ideal driver gives 6.696 V. A 649 Ω dummy requires about 1.451 kΩ trim. The 5 kΩ rheostat has its wiper strapped to pin 3 so a detached wiper leaves full resistance. Six separate 5.23 kΩ resistors follow it. Each intermediate node connects just two adjacent terminals. The [netlist check](source/checks.py) rejects additional connections.
 
-    Iavg = Vrms × (47 / 48) × (2√2 / π) × gain / (56.2 kΩ + Rcoil)
+| Modeled fault | Result or control |
+| --- | --- |
+| Driver at 12.6 V and zero trim | At −0.2% resistance guard the 649 Ω load takes 394.17 µA. |
+| Any one limiting resistor shorted | 471.09 µA into 649 Ω. Even with zero load resistance, 12.6 V / (5 × 5.23 kΩ × 0.998) = 482.80 µA. This assumes five intact sections and a bounded rail. |
+| Meter positive touches local GND | Grounding the output bypasses the dummy and leaves the resistor chain in the drive path. There is no return path from the MID capacitor through the dummy. |
+| Open load or wiper | Open load current approaches zero. A nominal 5 kΩ fallback wiper path gives about 341 µA at the stuck rail. |
+| 12.6 V forced onto a meter lead | **Stop.** An external fault after the chain can force 19.41 mA into 649 Ω. Segregate and insulate the pairs, prohibit interchangeable powered mates and obtain a reviewed keyed or captive harness. |
+| Broken ground, reversed load, overvoltage, multiple bridges or bypass | Outside the calculated protection. Keep equipment disconnected and resolve before movement use. |
 
-For a 1 kΩ coil the calculated RV setting is 15.41 kΩ at 1.228 Vrms. A 2 Vrms source can typically be assigned 0 VU near the low-gain end. The lowest gain required for that alignment falls just outside the conservative range in some tolerance combinations. Available positive output swing compresses the top of the scale near +3 VU. A 6 V differential across 57.2 kΩ gives approximately 105 µA. A fault or power transient can exceed full scale. The resistor alone cannot guarantee protection under every fault. Confirm current on a dummy load first. This circuit provides a sine-calibrated average reading. It carries no true-RMS or standardized VU ballistics claim.
+## Evidence and limits
 
-## Bring-up and calibration
+[32,768 analytical corners](checks/verification.txt) give 782–1,987 Ω required trim and 9.574 V maximum driver demand at +3 dB. The low-line design allowance is 11.0 − 0.60 − 0.50 = 9.90 V, leaving 0.326 V. The diode and amplifier losses are engineering allowances to verify under load. The corner study uses ±0.2% resistor guard, ±5% input film, a 585–715 Ω trial load range, 0–200 Ω source and MID at 5.0–6.5 V. These are analysis parameters, including a provisional coil range.
 
-1. With power off, inspect the IC pins, diode bands, capacitor polarity, header orientation, mounting hardware and harness continuity. Check for shorts between VIN, VCC, MID and GND. Start both trimmers near minimum resistance between pins 1 and 2. Use a nonconductive adjustment tool.
-2. Leave the meters and lighting disconnected. Fit a 1.00 kΩ 0.1% dummy resistor across each meter connector. Short each line input to its own return. Set a regulated supply to 12.0 V and 50 mA limit, then power J1. Brief capacitor charging is expected. Stop if current limiting persists, a component heats or rail polarity is wrong.
-3. Wait at least 3 seconds. Measure TP1 near 11.5–11.9 V and TP3 near half of TP1 relative to TP2. At idle, target below 1 mV across each dummy resistor. Check power-up and power-down peaks before connecting delicate movements. Use a differential probe or two ground-referenced scope channels with subtraction. Attach grounded scope clips only to TP2 or another GND point.
-4. Apply a 1 kHz sine to one channel at a time, increasing gradually to 1.228 Vrms measured at the board. TP4 and TP5 show the left and right full-wave waveforms above MID. Expect roughly 1.70 V peak and 1.08 V mean above MID. TP6 and TP7 are the respective driver outputs. Adjust RV1 and RV2 for 70.8 mV DC across each 1 kΩ dummy, or about 4.05 V between the driver and MID. Turning clockwise should increase gain. Verify roughly 7.1 mV at −20 dB and check the quiet channel for unwanted motion.
-5. Power down, verify rail discharge and replace each dummy with a verified movement. Start at low signal, repeat calibration at the dial's 0 VU mark and stop before the pointer strikes its end stop. Confirm idle position, transient behavior and needle settling with tone bursts. Use a single diffuse white LED rated at least 10 mA on each optional lighting output. R112 and R212 supply approximately 4 mA each for a 3 V LED.
+The [simulation quantities](checks/measurements.csv) come from four generated ngspice decks. The [active stereo deck](checks/stereo.cir) at nominal bias gives 199.61 µA left and 19.94 µA right with a −20 dB right input. The left response reaches 126.0 µA at 99 ms and 190.0 µA at 300 ms. The [DC fault deck](checks/faults.cir) tests current limiting and miswire exposure.
 
-## Verification record
+### Quiet supply transitions
 
-KiCad 9.0.8 reported [zero ERC issues](checks/ERC.txt) and [zero DRC violations, unconnected pads or schematic parity issues](checks/DRC.txt). The [drill report](checks/drill.txt) details the plated holes and the four nonplated mounting holes. Electrical and physical verification of assembled hardware remains outstanding.
+**Fast startup fails the 20 µA limit.** With both inputs grounded, C101 and C201 must charge as MID rises. Each 470 nF input and its 2.2 kΩ and 47 kΩ resistors have a time constant of 23.1 ms. The rectifier sees an error between the bias and the coupled input even with no sound. The [power envelope](checks/shutdown.cir) now includes both RC networks and adds the absolute tracking error to the imposed mean tone at each rectifier. This sum is a conservative approximation for the ideal mean with tone present. The earlier quiet estimates that omitted input charging are invalid.
 
-An [independent calculation](checks/verification.txt) checked 4,096 combinations of resistor and input capacitor tolerance endpoints, coil resistance and source impedance for each sensitivity. The 1.228 Vrms target needed 14.17–16.84 kΩ trim with ideal active stages. The 2 Vrms target needed 0.20–1.85 kΩ. The nominal input network contributes 0.51 dB loss at 20 Hz relative to the passband. This calculation excludes detector bandwidth and meter dynamics.
+At 12.6 V a 10 ms source command gives 56.33–61.76 µA startup and 11.95–15.17 µA shutdown across nominal and four averaging-capacitor variants. That deck also exercises low line, overload, a dip and restart. The separate [quiet fixture model](checks/ramp.cir) uses grounded inputs throughout, a 50 mA source ceiling and two 649 Ω dummies. It tests each direction after settling. Values below are model peaks in either channel at 12.0 V.
 
-The [two-channel ngspice deck](checks/stereo.cir) uses the same connection table as the PCB. The [transient log](checks/transient.log) records a 1 kHz sine at 1.228 Vrms left and 0.1228 Vrms right, 1 kΩ loads, 15.4064 kΩ trims and a 12 V supply. Values are modeled averages from 490 to 500 ms unless stated otherwise.
+| Linear command time each way | Trim | Startup | Shutdown | Against 20 µA |
+| --- | --- | --- | --- | --- |
+| 10 ms | 5 kΩ | 50.84 µA | 11.51 µA | Startup fails |
+| 10 ms | 1.451 kΩ | 56.23 µA | 12.72 µA | Startup fails |
+| 1 s | 1.451 kΩ | 24.75 µA | 21.92 µA | Both fail |
+| 3 s | 1.451 kΩ | 8.48 µA | 7.95 µA | Below in model |
+| 3 s | 5 kΩ | 7.66 µA | 7.19 µA | Below in model |
 
-| Check | Modeled result |
-|---|---|
-| Left and right current | 70.55 µA and 7.046 µA |
-| Left current near 82 and 300 ms | 44.70 µA and 68.90 µA |
-| Left absolute signal above MID | 1.082 V mean |
-| Protected rail and MID | 11.737 V and 5.950 V |
-| Left LED current | 3.97 mA |
-| Shutdown peak MID above VCC | 0.208 V |
+The proposed controlled ramp is **4 V/s in both directions**. At 12.6 V in 3.15 s and near-zero trim, 16 runs with opposite input capacitance endpoints across the two channels give 32 channel cases. C1 and C2 vary ±20%, input and averaging films ±5%. The largest modeled startup and shutdown currents are 9.81 and 9.27 µA. These runs assume nominal resistors and ideal grounded inputs. Verify the entire ramp including the supply's turn-on threshold and any steps on enable or disable. Actual interrupted power, brownout, rapid restart and direct connection to Power remain blocked pending a separate protection and test review.
 
-The op amps use a single dominant pole, 10 MHz gain-bandwidth, 20 V/µs slew limit and approximate rail clipping. The diode models are generic. Initial bias is preset. The [separate shutdown model](checks/shutdown.cir) uses a resistive IC load and a generic Schottky model. Its [result](checks/shutdown.log) is a design check at nominal temperature. Accuracy across temperature, startup, op-amp stability with board parasitics, component spread, needle damping, channel isolation and electromagnetic compatibility require bench evaluation.
+The active model uses generic diodes and single-pole amplifiers. The envelope drives ideal stages even below the permitted supply range. Both omit real silicon recovery, clamp currents, tolerance correlations, enclosure coupling, thermal behavior, cable parasitics and movement dynamics. Treat every result above as calculation or simulation.
 
-The editable project can be used directly. For regeneration, work in a copy. Run `bash source/release.sh` with KiCad 9 CLI and its pcbnew Python bindings available. This replaces generated CAD, BOM and fabrication files using the saved routes. Run `python3 source/route.py` first only if rebuilding those routes. Run `python3 source/model.py` to regenerate the stereo deck and `ngspice -b -o checks/transient.log checks/stereo.cir` or `ngspice -b -o checks/shutdown.log checks/shutdown.cir` to repeat the simulations. Run `python3 source/checks.py` afterward to check the numerical results, audit CAD reports, count drilled holes and rebuild the fabrication archive.
+## Proposed bench sequence after separate approval
 
-## Manufacturer references
-
-The [TI OPA4197 datasheet](https://www.ti.com/lit/ds/symlink/opa4197.pdf) establishes the SOIC-14 pinout, supply range and nominal AC parameters. [Vishay 1N4148](https://www.vishay.com/docs/81857/1n4148.pdf) and [Vishay 1N5819](https://www.vishay.com/docs/88525/1n5817.pdf) provide diode dimensions, ratings and polarity. [Bourns 3296W](https://www.bourns.com/docs/product-datasheets/3296.pdf) defines the trim code, pin pattern and wiper direction. The [JST XH family drawing](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf) specifies the matching housing, contacts, wire range and header footprint.
+1. Reconcile sample ID, actual parts and rework against BENCH-01. Check the [unpowered inspection](manufacturing.md), calibrated instruments, current limit and immediate disconnect. Qualify a programmable isolated supply with a representative passive load and capture both ramps before attaching this board. Reject steps, overshoot or uncontrolled enable and disable. No movement or system harness may be connected.
+2. Use 20–25 °C ambient, two 649 Ω dummies and a prewired source that holds both inputs at ground when muted. Start at maximum measured trim resistance. After a separate sample-specific power decision, arm simultaneous supply and output captures. Set the isolated source to zero with a 50 mA ceiling. Ramp linearly to 12.0 V in 3.0 s. Hold at least 3 s after reaching the target. Disconnect if it stays in current limit beyond 250 ms, settles outside 10–22 mA after that hold, shows reversed polarity, oscillation or a component temperature above 50 °C.
+3. Expect TP1 at 11.4–12.0 V, TP3 within 0.20 V of half TP1, and under 3 mV across either dummy at idle. Capture both currents from startup through discharge. Stop if quiet transitions exceed 20 µA, any output reaches 500 µA or a rail exceeds the stated device limits.
+4. Starting at 0.1 Vrms and 1 kHz, increase one channel to 1.228 Vrms at its input. Adjust the trimmer for 129.8 ±1.3 mV across the measured 649 Ω dummy. Expect about 12.98 mV at −20 dB. Check the quiet channel stays under 3 mV. Repeat with both channels active, then check 1.735 Vrms gives 183.4 mV within 5%. Stop on compression below this point. Record the actual gain, noise, settling, temperature and calibration uncertainty.
+5. For normal shutdown return both inputs to grounded mute, wait at least 3 s and verify idle. Ramp linearly from 12.0 V to zero in 3.0 s. Capture through discharge with the same 20 µA quiet stop. Disconnect power and verify TP1 and TP3 each below 0.5 V before handling. In an emergency disconnect immediately. Quarantine mismatches. Require separate controlled fixture plans for abnormal power loss, miswiring, injection and short tests. Do not inject 12 V onto a movement.

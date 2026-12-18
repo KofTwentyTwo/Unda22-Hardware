@@ -33,6 +33,7 @@ pp=[('1',-5,0,0,4.4),('2',5,0,180,4.4)]
 define('Cap','C',cap,pp,False,False)
 define('Polar','C',cap+string(-2.25,-1.4,'+',1.65),pp,False,False)
 define('Schottky','D',poly((-1.4,0),(1.4,-1.7),(1.4,1.7),(-1.4,0),fill='outline')+poly((-2.1,-1.25),(-2.1,-1.7),(-1.4,-1.7),(-1.4,1.7),(-.7,1.7),(-.7,1.25)),[('K',-5,0,0,3.6),('A',5,0,180,3.6)],False,True)
+define('Probe','TP','(circle (center 0 -1.27)(radius 1.27)(stroke(width 0.25)(type default))(fill(type none)))',[('~',0,2,90,2)],False,False)
 define('Mount','H','(circle (center 0 0)(radius 1.8)(stroke(width 0.45)(type default))(fill(type none)))',[])
 for sym,n in [('XH2',2),('XH3',3),('Tap3',3),('XH6',6),('Wire3',3),('Header2',2)]:
     geom=rect(-3,-2*n,6,4*n)
@@ -64,7 +65,7 @@ def put(r,x,y,rot=0,txt=None):
     loc[r]=[(x+xx*co+yy*si,y-xx*si+yy*co) for _,xx,yy,*_ in pins[c.symbol]]
     tx,ty=txt or ((x+5,y-1) if rot==-90 else (x,y-5))
     s=f'(symbol (lib_id "Core:{c.symbol}") (at {pt(x,y)} {rot%360}) (unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "{uid(r)}")\n'
-    if r.startswith('H') or r=='J6': s=s.replace('(in_bom yes)','(in_bom no)')
+    if assembly(c)=="bare": s=s.replace('(in_bom yes)','(in_bom no)')
     if rot==-90:
         s+=prop('Reference',r,x+3.8,y)+prop('Value',c.value,x+6.1,y)
     else:
@@ -96,7 +97,7 @@ def text(x,y,txt,h=1.35):
     out.append(f'(text {q(txt)} (exclude_from_sim no) (at {pt(x,y)} 0) {font(h,"left")}(uuid "{uid("txt"+str(len(out)))}"))')
 def rule(x,y,x2):
     out.append(f'(polyline(pts(xy {pt(x,y)})(xy {pt(x2,y)}))(stroke(width 0.25)(type default))(fill(type none))(uuid "{uid("line"+str(len(out)))}"))')
-text(15,16,"UNDA22    /    CORE   A",2.8)
+text(15,16,"UNDA22    /    CORE   A1",2.8)
 text(75,16,"STEREO HEADPHONE DRIVER     /     12 V ANALOGUE BOARD     /     PROTOTYPE",1.95)
 rule(15,21,315)
 text(15,27,"01    SOURCE   /   LEVEL",1.65)
@@ -112,7 +113,7 @@ join('R14.2','J3.3');lab('FIX_R',(59,47))
 tag('J2.2',32,43);tag('J3.2',67,43,180)
 put('J4',20,81,txt=(20,64))
 for i,t in enumerate(loc['J4'],1):tag(f'J4.{i}',34,t[1])
-text(46,69,'J4 goes to a dual 10k log pot')
+text(46,69,'J4 to LevelCard BENCH-01 via W7')
 text(46,76,'1 / 6     L / R clockwise ends')
 text(46,83,'2 / 5     L / R wipers')
 text(46,90,'3 / 4     grounded ends')
@@ -169,6 +170,11 @@ text(15,199,"Provide a low impedance line source up to 2 Vrms and a current limi
 text(15,206,"No automatic delay or DC fault detector. Test with EN low before connecting a controller.")
 text(164,177,"M3    /    3.2 mm NPTH",1.55)
 for i in range(4):put(f"H{i+1}",165+i*12,191,txt=(165+i*12,184))
+text(220,177,"BENCH-01    /    PROBE POINTS",1.55)
+for i in range(3):
+    r,x=f"TP{i+1}",225+i*20
+    put(r,x,192,txt=(x,184))
+    tag(r+".1",x,196)
 define('FedRail','#FLG',poly((-2,-3),(0,-4),(2,-3),(0,-2),(-2,-3)),[('~',0,0,90,2,'power_out')],False,False)
 lib['FedRail']=lib['FedRail'].replace('(in_bom yes)','(in_bom no)').replace('(on_board yes)','(on_board no)')
 for r,x,y in [('#FLG01',68,126),('#FLG02',37,136)]:
@@ -180,5 +186,5 @@ assert set(parts)==set(loc)
 def symbols(prefix):return '\n'.join('(symbol "'+prefix+k+'" '+val for k,val in lib.items())
 (root/"Core.kicad_sym").write_text('(kicad_symbol_lib (version 20231120)(generator "unda22")\n'+symbols("")+')\n')
 (root/"sym-lib-table").write_text('(sym_lib_table (version 7)(lib (name "Core")(type "KiCad")(uri "${KIPRJMOD}/Core.kicad_sym")(options "")(descr "Unda22 Core")))\n')
-head=f'(kicad_sch (version 20231120)(generator "unda22")(uuid "{sheet}")(paper "A3") (title_block(title "Unda22  /  Core headphone driver") (rev "A")(company "Analogue prototype")(comment 1 "Bench evaluation only"))\n(lib_symbols\n'+symbols("Core:")+')\n'
+head=f'(kicad_sch (version 20231120)(generator "unda22")(uuid "{sheet}")(paper "A3") (title_block(title "Unda22  /  Core headphone driver") (rev "A1")(company "Analogue prototype")(comment 1 "Bench evaluation only"))\n(lib_symbols\n'+symbols("Core:")+')\n'
 (root/(title+".kicad_sch")).write_text(head+'\n'.join(out)+'\n(sheet_instances(path "/"(page "1"))))\n')
