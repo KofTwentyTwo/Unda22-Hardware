@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unda22 · Rack connections</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:14px/1.4 var(--font-sans,system-ui);color:var(--foreground,CanvasText)}
+main{max-width:920px;margin:auto}
+*{box-sizing:border-box}
+.controls,.choice,.labels,.foot,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.controls,.labels,.foot{justify-content:space-between;gap:10px}
+button{cursor:pointer;font:inherit;font-weight:520;color:inherit;background:none;min-height:35px;padding:6px 10px;border:1px solid var(--border,#92928a);border-radius:7px}
+button:hover{border-color:currentColor}
+.choice button[aria-pressed=true]{background:var(--foreground,CanvasText);color:var(--background,Canvas)}
+button:focus-visible{outline:2px solid #bc6b26;outline-offset:2px}
+.drawing{margin:12px 0 10px;padding:16px;color:#202420;background:#f6f4ee;border-radius:var(--radius,10px)}
+.labels,.foot,.legend{font:500 11px/1.35 var(--font-mono,ui-monospace,monospace)}
+.labels{text-transform:uppercase;letter-spacing:.07em;border-bottom:1px solid #aea99e;padding-bottom:10px}
+.foot{border-top:1px solid #aea99e;padding-top:10px}
+.legend{gap:6px 16px}
+.key:before{content:"";display:inline-block;width:17px;height:3px;margin-right:6px;vertical-align:middle;background:currentColor}
+.dc{color:#a94b11}.sound{color:#006961}.amp{color:#7e3712}
+.amp:before{background:none;border-top:3px dashed currentColor;height:0}
+svg{display:block;width:100%;height:auto}
+#desc{margin:0;font-size:14px;line-height:1.5}
+#order{margin:7px 0 0;font:12px/1.6 var(--font-mono,monospace);color:var(--muted-foreground,inherit)}
+#cover{font-size:13px}
+@media(max-width:590px){button{font-size:12px;padding:6px 8px}.labels,.foot,.legend{font-size:10px;gap:5px 10px}.choice{gap:4px}#cover{min-height:30px}.drawing{padding:16px}.controls{gap:6px}}
+</style>
+<main>
+  <div class="controls">
+    <div class="choice" role="group" aria-label="Rack arrangement">
+      <button data-view="rack" aria-pressed="true">3U · Full system</button>
+      <button data-view="meters" aria-pressed="false">1U · Four singles</button>
+      <button data-view="first" aria-pressed="false">1U · Core + VU</button>
+    </div>
+    <button id="cover">Fit covers</button>
+  </div>
+  <div class="drawing">
+    <div class="labels"><span>Unda22 &nbsp; / &nbsp; rear view</span><span id="measure"></span></div>
+    <svg id="drawing" xmlns="http://www.w3.org/2000/svg" role="img" aria-describedby="desc order"></svg>
+    <div class="foot"><div class="legend" id="legend"></div><span>Proposed routing</span></div>
+  </div>
+  <div aria-live="polite"><p id="desc"></p><p id="order"></p></div>
+</main>
+<script>
+const plans={
+  rack:{
+    rows:[['Scope','VU','Player'],['Core','Spectrum','Vent'],['Power','Amp']],
+    note:'Player sends audio to Core. Core sends volume-controlled audio back across to Amp. Separate DC pairs feed Player and Amp. A rack bracket supports the right dock across the vent.',
+    routes:[
+      ['dc','M93 111.125V66.675 M93 107H101V34H127V22.225 M93 118H120V73H127 M93 111.125H84V22.225H93'],
+      ['dc','M93 103H105V16H313V22.225'],
+      ['amp','M127 111.125H110V20H335V111.125H347'],
+      ['audio','M313 22.225V25H116V61H93V66.675 M93 70H124V29H327V111.125H347'],
+      ['audio','M93 66.675H127 M93 66.675H89V22.225H93 M93 62H97V40H133V25H127'],
+      ['control','M313 22.225H347']
+    ]
+  },
+  meters:{
+    rows:[['Core','Spectrum','Scope','VU']],
+    note:'Core feeds Spectrum locally. Two separate stereo feeds cross to Scope and VU. Four singles fill the row, so each needs a DC feed from adapters or a Power module elsewhere. Core needs a buffered meter output stage for this arrangement.',
+    routes:[
+      ['dc','M93 22.225V36H105V50 M127 22.225V36H115V50 M313 22.225V36H325V50 M347 22.225V36H335V50'],
+      ['audio','M93 22.225H127 M93 16H313 M93 28H347']
+    ]
+  },
+  first:{
+    rows:[['Core','VU','Power']],
+    note:'This is the first rack I would build. Only two separate DC pairs cross the bridge. Core and VU share a short local stereo lead. USB-C stays at the far left and the supply plugs in on the right.',
+    routes:[
+      ['dc','M313 17H93V22.225 M313 28H127'],
+      ['audio','M93 22.225H127']
+    ]
+  }
+};
+const $=id=>document.getElementById(id);
+let layout='rack',closed=false;
+const step=44.45,bay=110,span=61.6,portOffset=17;
+const ink='#323630',sheet='#f6f4ee',quiet='#a9aaa0',orange='#bf581c',teal='#02786c';
+function draw(){
+  const p=plans[layout],height=p.rows.length*step,Y=step/2;
+  let art='';
+  const rect=(x,y,w,h,r,fill,stroke=ink,b=.72)=>art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+b+'"/>';
+  const dot=(x,y,r,fill=ink,s=ink,w=.5)=>art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+  const path=(d,c=ink,w=.65,a='')=>art+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" '+a+'/>';
+  const label=(x,y,t,size=8,c=ink,weight=600)=>art+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+size+'" font-weight="'+weight+'" fill="'+c+'">'+t+'</text>';
+  const screw=(x,y)=>{dot(x,y,1.75,sheet);path('M'+(x-.87)+' '+(y+.54)+'l1.74 -1.08',ink,.55)};
+  for(const x of [-21.3,440]){
+    rect(x,0,21.3,height,1.6,'#dddcd4');
+    for(let i=0;i<p.rows.length;i++)for(const y of [6.35,38.1])rect(x+4.65,i*step+y-2.7,12,5.4,2.7,sheet);
+  }
+  const ports=[];
+  for(const [j,row] of p.rows.entries()){
+    let edge=0;
+    for(const name of row){
+      const wide=['Player','Amp','Power','Vent'].includes(name),w=wide?220:110;
+      const x=edge+1,y=j*step+.125,cy=y+22.1,right=edge%220!==0;
+      rect(x,y,w-2,44.2,2,'#d7d6ce');
+      rect(x+1.55,y+1.55,w-5.1,41.1,1.4,'#fffdf7',quiet,.5);
+      for(const k of [x+3.5,x+w-5.5])for(const l of [y+3.5,y+40.7])screw(k,l);
+      const mid=edge+(wide?110:right?0:110);
+      if(name==='Vent'){
+        for(let a=12;a<=208;a+=4)path('M'+(edge+a)+' '+(cy-11)+'v22','#c8c8be',1.65);
+        label(edge+60,cy-13,'VENT',6.7);
+      }else{
+        const offsets=wide?(name==='Amp'?[1]:[-1,1]):[right?1:-1];
+        for(const sign of offsets)ports.push([mid+sign*portOffset,cy]);
+        if(name==='Power'){
+          label(edge+47,cy+3,'Power',9);
+          rect(x+154-6.7,cy-6,13.4,12,1.4,ink);
+          rect(x+154-4.5,cy-3.8,9,7.6,1,sheet);
+          label(edge+186,cy+2.3,'DC IN',7);
+        }else if(name==='Amp'){
+          label(edge+49,cy-10,'Amp',9);
+          for(const dx of [28,47,171,190]){
+            dot(x+dx,cy+0,5.4,[28,190].includes(dx)?'#ac4127':ink);
+            dot(x+dx,cy,2.5,'#181b16','#dddcd4',.75);
+          }
+          label(edge+182,cy-10,'SPEAKERS',6.4);
+        }else if(name==='Core'){
+          label(edge+41,cy-11.2,'Core',9);
+          rect(x+30-5.1,cy-2.3,10.2,4.6,1.9,ink);
+          label(edge+54,cy+2.4,'USB-C',6.9);
+        }else if(name==='Player')label(edge+164,cy-11.2,'Player',9);
+        else label(edge+(right?68:42),cy-11.2,name,8.6);
+      }
+      edge+=w;
+    }
+  }
+  const length=height-step+39.6,top=Y-19.8;
+  const body=closed?ink:'#e3e5db';
+  rect(110+span/2-1,Y-9,220-span+2,18,1,body);
+  for(const axis of [110,330]){
+    rect(axis-span/2,top,span,length,3.5,body);
+    if(!closed){
+      for(let j=0;j<p.rows.length;j++){
+        const cy=Y+j*step;
+        if(axis===330&&j===1){
+          rect(axis-27,cy-16,54,32,2,'#f0efe9',quiet,.55);
+          continue;
+        }
+        rect(axis-28.5,cy-17.8,57,35.6,1.7,'#f7f8f4',quiet);
+        for(const dx of [-26,26])for(const dy of [-8.5,8.5])dot(axis+dx,cy+dy,1.35,sheet,quiet);
+      }
+    }else{
+      for(const y of [top+4.35,top+length-4.35])dot(axis,y,1.65,'#181b16','#d8d8ce',.5);
+      label(axis,Y+2.3,axis===110?'A':'B',7,sheet);
+    }
+  }
+  if(!closed){
+    const colors={dc:orange,amp:'#853512',audio:teal,control:'#636967'};
+    for(const [kind,d] of p.routes){
+      const dash=kind==='amp'?'stroke-dasharray="4 2.9"':'';
+      path(d,'#fbfaf5',3.1);
+      path(d,colors[kind],kind==='amp'?2.25:1.82,dash);
+    }
+    for(const [x,y] of ports){
+      rect(x-5.4,y-10.8,10.8,21.6,1,ink);
+      for(const dx of [-1.7,1.7])for(let k=0;k<8;k++)dot(x+dx,y-7.875+2.25*k,.55,'#dcd8bc','#dcd8bc',0);
+    }
+  }else label(220,Y+2.35,'Unda22',7.5,sheet);
+  for(const x of [110,330]){
+    path('M'+x+' -19V-2',ink,.52);
+    path('M'+(x-2.1)+' -12l4.2 -5',ink);
+  }
+  path('M110 -14.5H174M266 -14.5H330',ink,.55);
+  label(220,-11.65,'220 mm centers',8.35);
+  for(const x of [0,440])path('M'+x+' '+(height+4)+'v11',ink,.56);
+  path('M0 '+(height+10)+'H155 M285 '+(height+10)+'H440',ink,.55);
+  label(220,height+12.9,'4 × 110 mm bays',8.35);
+  $('drawing').setAttribute('viewBox','-24 -26 488 '+(height+47));
+  $('drawing').setAttribute('aria-label',p.rows.map(row=>row.join(', ')).join('. ')+'. '+(closed?'Covers in place.':'Covers removed.'));
+  $('drawing').innerHTML=art;
+  $('measure').textContent=p.rows.length+'U   ·   19″ rack';
+  $('legend').innerHTML=closed?'Two docks and one removable bridge':'<span class="key dc">DC pairs</span><span class="key sound">Stereo</span>'+(layout==='rack'?'<span class="key amp">Amp DC</span>':'');
+  $('cover').textContent=closed?'Show wiring':'Fit covers';
+  $('order').textContent='From the front  ·  '+p.rows.map(row=>row.slice().reverse().join(' + ')).join('  /  ');
+  $('desc').textContent=p.note;
+  document.querySelectorAll('[data-view]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.view===layout)));
+}
+document.querySelectorAll('[data-view]').forEach(el=>el.onclick=()=>{layout=el.dataset.view;draw()});
+$('cover').onclick=()=>{closed=!closed;draw()};
+draw();
+</script>
+</html>

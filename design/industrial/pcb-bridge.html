@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unda22 · PCB bridge study</title>
+<style>
+body{margin:0;color:var(--foreground,CanvasText);font:14px/1.45 var(--font-sans,system-ui)}
+main{max-width:900px;margin:auto}
+nav,header{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+button{border:1px solid var(--border,#aaa);font:inherit;cursor:pointer;color:inherit;background:none;border-radius:6px;padding:6px 11px}
+button[aria-pressed=true]{background:var(--foreground,CanvasText);color:var(--background,Canvas)}
+button:hover{border-color:currentColor}
+figure{margin:11px 0;padding:16px;border-radius:var(--radius,8px);color:#20251e;background:#f7f5ee}
+header{justify-content:space-between;border-bottom:1px solid #b3b2a8;padding-bottom:9px;font:11px var(--font-mono,monospace);letter-spacing:.06em;text-transform:uppercase}
+svg{width:100%;height:auto;display:block}
+figcaption{border-top:1px solid #b3b2a8;padding-top:9px;font-size:13px;line-height:1.45}
+@media(max-width:500px){button{padding:7px;font-size:12px}header{font-size:10px}}
+</style>
+<main>
+<nav aria-label="Inspect the bridge">
+<button aria-pressed="true">PCB bridge</button><button>Bridge off</button><button>Closed</button><button>Depth</button>
+</nav>
+<figure>
+<header><span>Unda22 &nbsp; / &nbsp; PCB study</span><span id="view"></span></header>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 179" role="img" aria-describedby="note"></svg>
+<figcaption id="note" aria-live="polite"></figcaption>
+</figure>
+</main>
+<script>
+const descriptions=[
+  'One board plugs onto both docks from behind. The two teal lines represent independent stereo links. The two amber lines represent DC feeds with dedicated returns.',
+  'With power disconnected, lift the bridge straight back. The two matching sockets face you. Rack hardware holds both docks in place.',
+  'A removable cap covers the board. USB-C, the DC inlet and both speaker outputs stay accessible. The rack carries the load.',
+  'Two 1.6 mm boards and an 8 mm connector stack use 11.2 mm. The model leaves 2.3 mm for mounting and clearance. The existing clips and plugs need redesign.'
+];
+const ink='#292d28',paper='#f7f5ee',green='#224e43',gold='#d9b272',light='#dfebe2';
+let out;
+function box(x,y,w,h,fill,stroke=ink,r=1,sw=.63){
+  out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+}
+function line(d,c=ink,w=.55){
+  out+='<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';
+}
+function text(x,y,s,size=8,col=ink,bold=500){
+  out+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" font-weight="'+bold+'" font-family="Arial, sans-serif" fill="'+col+'">'+s+'</text>';
+}
+function screw(x,y){
+  box(x-1.55,y-1.55,3.1,3.1,paper,ink,1.55);
+  line('M'+(x-.85)+' '+(y+.6)+'l1.7 -1.2');
+}
+function rear(mode){
+  out+='<g transform="translate(20 31)">';
+  for(const x of [-18,440]){
+    box(x,0,18,133.35,'#deddd6');
+    for(let j=0;j<3;j++)for(const y of [6.35,38.1])box(x+4,j*44.45+y-2.4,10,4.8,paper,ink,2.4);
+  }
+  const rows=[['Scope','VU','Player'],['Core','Spectrum','Vent'],['Power','Amp']];
+  rows.forEach((row,i)=>{
+    let x=0;
+    const y=i*44.45+.125;
+    for(const name of row){
+      const w=['Player','Amp','Power','Vent'].includes(name)?220:110;
+      box(x+1,y,w-2,44.2,'#e9e7dd',ink,2);
+      box(x+2.5,y+1.5,w-5,41.2,'#fffef9','#aeafa7',1.3);
+      for(const xx of [x+4.5,x+w-4.5])for(const yy of [y+3.5,y+40.7])screw(xx,yy);
+      if(name==='Vent'){
+        for(let a=12;a<210;a+=4)line('M'+(x+a)+' '+(y+10)+'v24','#b7b8af',1.7);
+      }else{
+        text(x+(name==='Player'?167:x%220===110?68:44),y+10,name,8.2,ink,600);
+        if(name==='Core'){box(x+26,y+21,10,5,ink,ink,2);text(x+55,y+26,'USB-C',6.9)}
+        if(name==='Power'){box(x+148.3,y+16,13.4,12,ink);box(x+151,y+19,8,6,paper);text(x+185,y+25,'DC IN',7)}
+        if(name==='Amp')for(const a of [29,48,172,191]){
+          box(x+a-5,y+17,10,10,a===29||a===191?'#a64729':ink,ink,5);
+          box(x+a-2,y+20,4,4,ink,paper,2);
+        }
+      }
+      x+=w;
+    }
+  });
+  const closed=mode===2;
+  for(const axis of [110,330]){
+    box(axis-30.8,2.425,61.6,128.5,closed?ink:'#dfdfd8',ink,3);
+    if(!closed){
+      box(axis-27,5,54,123,green,ink,1.5);
+      for(let i=0;i<3;i++){
+        const y=22.225+44.45*i;
+        if(i===1&&axis===330)continue;
+        for(const dx of [-17,17]){
+          if(i===2&&axis===330&&dx<0)continue;
+          box(axis+dx-5,y-10,10,20,'#1c332d','#80a995');
+          for(let n=0;n<8;n++)for(const col of [-2.1,2.1])box(axis+dx+col-.65,y-8.35+n*2.2,1.3,1.3,gold,gold,.25,.1);
+        }
+      }
+      for(const dx of [-7,-4.2,-1.4,1.4,4.2,7])line('M'+(axis+dx)+' 26V109',dx<0?'#418274':'#568369',1.5);
+      box(axis-10.5,17,21,10.45,paper,ink,.8);
+      box(axis-8,19.5,16,5.45,ink);
+      for(let i=0;i<10;i++)line('M'+(axis-6.75+i*1.5)+' 20.8v2.8',gold,.55);
+    }
+    for(const y of [7,126])screw(axis,y);
+  }
+  if(!mode){
+    box(95,12.225,250,20,'#286153',ink,1.25);
+    for(const y of [15.5,18.1,26.1,28.7])line('M114 '+y+'H326',y<20?'#85d3bf':'#edb36c',y<20 ? .9 : 1.55);
+    text(220,24.1,'Unda22    /    Bridge',5.4,light,600);
+    for(const x of [110,330]){box(x-10.5,17,21,10.45,'none',light,1,.55);for(const dx of [-12.6,12.6])box(x+dx-.65,21.575,1.3,1.3,gold,gold,.65,.1)}
+  }
+  if(closed){box(105,10.225,230,24,ink);text(220,25.1,'Unda22',8.6,paper,600)}
+  for(const x of [110,330])line('M'+x+' -2V-16m-2 5l4 -5');
+  line('M110 -13.5H174 M266 -13.5H330');
+  text(220,-10.5,'220 mm centers',8.8,ink,600);
+  out+='</g>';
+}
+function section(){
+  // Section through one proposed board-to-board interface. Model distances in mm.
+  const start=50,scale=17;
+  let x=start;
+  for(const [w,c,label,num,high] of [[6.6,'#d8d9d1','Carrier','6.6',0],[1.6,green,'Dock PCB','1.6',1],[8,'#d6ad70','Connector','8',0],[1.6,green,'Bridge PCB','1.6',1],[2.3,'#fffef9','Free','2.3',0],[2,ink,'Cover','2.0',1]]){
+    const center=x+w*scale/2;
+    box(x,67,w*scale,42,c,ink,0);
+    line('M'+center+' '+(high?67:109)+'v'+(high?-16:16));
+    text(center,high?31:138,label,9);
+    text(center,high?44:151,num+' mm',9.5,ink,650);
+    x+=w*scale;
+  }
+}
+const buttons=[...document.querySelectorAll('button')];
+function render(i){
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+  out='';
+  if(i===3)section();else rear(i);
+  const svg=document.querySelector('svg');
+  svg.innerHTML=out;
+  svg.setAttribute('aria-label',i===3?'Nominal depth behind the panel, before fasteners':'Rear of a three-row rack, '+buttons[i].textContent);
+  document.getElementById('view').textContent=i===3?'Section  /  nominal':'3U  /  rear view';
+  document.getElementById('note').textContent=descriptions[i];
+}
+buttons.forEach((b,j)=>b.onclick=()=>render(j));
+render(0);
+</script>
+</html>

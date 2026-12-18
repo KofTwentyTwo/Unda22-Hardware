@@ -8,6 +8,8 @@ On the U-Case the centerline is 22.1 mm above the case bottom. The display outli
 
 The [dock register](dock.json) sets inward-facing port centers 17 mm either side of the two-bay centerline. Use one reversible meter panel, a row carrier and a removable central cover. Keep the external power input, USB-C port and speaker posts clear of the cover. The snap-on meter adapter occupies the dock port during standalone use. The [fit study](../../manufacturing/dock/README.md) explains the two pitches, reserved port envelopes and retention details still to resolve.
 
+See the [desk and rack renderings](pcb-views/index.html) with the PCBs exposed and covered. For four bays across, compare [three rack arrangements](rack-bridge.html), the [PCB bridge study](pcb-bridge.html) and [fit notes and cable sources](rack-bridge.md). The horizontal bridge and side exits are pending fit trials.
+
 ## Earlier Series A envelope
 
 A listener should find the same resistance, fingertip radius and actuation point every time they reach for a control. One shared dial and one shared pushbutton serve the whole system. Change the legend to give a control another job. Do not scale, recolor, relight or substitute the physical part on a single module.

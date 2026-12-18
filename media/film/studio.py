@@ -707,7 +707,7 @@ def tinystudio():
 
 dock=json.loads((standard.parent/'dock.json').read_text(encoding='utf-8'))
 ports={}
-def rear_unit(name,X,Z):
+def rear_unit(name,X,Z,*,flipped=None,rack_mount=False):
     global papa
     papa=link('Rear | '+name,None,(X,0,Z))
     w=218 if name in ('Player','Power','Amp') else 108
@@ -717,7 +717,7 @@ def rear_unit(name,X,Z):
     else:rails(w)
     model=name if name in dock['panels'] else 'Meter'
     plate=printed(name+' | rear','../dock/'+model+'-rear',w/2,3,axis,collar)
-    flip=(w==108 and X>0)
+    flip=(w==108 and X>0) if flipped is None else flipped
     if flip:plate.rotation_euler.y=pi
     for cx in dock['panels'][model]:
         socket(108-cx if flip else cx,axis)
@@ -726,13 +726,13 @@ def rear_unit(name,X,Z):
             cyl('Captive bush',dx,.28,axis+shift,1.3,.6,gun,.08)
             cyl('Thread insert',dx,-.02,axis+shift,.91,.16,shadow,.035)
     if name in ('Scope','VU','Spectrum'):
-        label(name.upper(),70 if flip else 38,-.024,axis,3.31,space=1.24)
+        label(name.upper(),70 if flip else 38,-.024,axis+(15 if rack_mount and name=='VU' else 0),3.31,space=1.24)
     elif name=='Player':
-        label('PLAYER',38,-.03,axis,3.31,space=1.24)
+        label('PLAYER',38,-.03,axis+(15 if rack_mount else 0),3.31,space=1.24)
         label('UNDA22',180,-.03,axis,3.01,space=1.32)
     elif name=='Core':label('CORE',55,-.024,axis,3.31,space=1.24)
     elif name=='Power':label('POWER',58,-.024,axis,3.31,space=1.24)
-    pads(w)
+    if not rack_mount:pads(w)
     group='paired' if name=='Player' else '2-bay' if w>108 else '1-bay'
     far=printed(name+' | front',group+'/'+name+'-front',w/2,3+D,axis,collar)
     far.rotation_euler.z=pi
@@ -1060,4 +1060,4 @@ def start():
         frames=range(a,b,args.step)
     else:frames=list(map(int,args.frames.split(',')))
     for i in frames:render(i)
-start()
+if __name__=='__main__':start()

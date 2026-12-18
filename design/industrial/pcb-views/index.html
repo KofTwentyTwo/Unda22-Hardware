@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unda22 · The PCB dock</title>
+<style>
+*{box-sizing:border-box}
+body{font:14px/1.4 var(--font-sans,system-ui);margin:0;color:var(--foreground,CanvasText)}
+main{max-width:1300px;margin:auto}
+section+section{margin-top:20px}
+header,nav,h2{display:flex;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;gap:8px;margin:0 0 10px}
+h2{margin:0;font-size:16px;font-weight:580;gap:9px}
+small{font:11px/1.3 var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.02em;color:var(--muted-foreground,inherit)}
+nav{gap:4px}
+button{color:inherit;cursor:pointer;background:none;font:500 13px/1.3 var(--font-sans,system-ui);border:1px solid var(--border,#a2a29c);border-radius:6px;min-height:34px;padding:5px 11px}
+button:hover{border-color:currentColor}
+button[aria-pressed=true]{background:var(--foreground,CanvasText);color:var(--background,Canvas)}
+button:focus-visible{outline:2px solid var(--ring,#c86218);outline-offset:2px}
+.photo{aspect-ratio:16/9;overflow:hidden;border-radius:var(--radius,9px)}
+img{width:100%;height:auto;display:block}
+[hidden]{display:none!important}
+@media(max-width:540px){header{display:block}h2{margin-bottom:8px}button{font-size:11.5px;padding:5px 7px}nav{gap:3px}}
+body{max-width:1360px;margin:24px auto;padding:0 3% 4%;background:#f7f5ef;color:#191b19}button[aria-pressed=true]{color:#f7f5ef;background:#191b19}section+section{margin-top:32px}footer{border-top:1px solid #aba89c;padding-top:16px;margin-top:28px;color:#555751}</style>
+<main>
+<section aria-label="Desktop"><header><h2>Desktop <small>Five rows</small></h2><nav aria-label="Desktop views"><button type="button" data-shot="open" aria-pressed="true">PCB</button><button type="button" data-shot="closed" aria-pressed="false">Covered</button><button type="button" data-shot="front" aria-pressed="false">Front</button><button type="button" data-shot="detail" aria-pressed="false">Detail</button></nav></header><div class="photo"><img data-view="open" src="./desk-open.jpg" alt="Five rows of printed rear panels with a single vertical green circuit board centered across the modules." width="3200" height="1800">
+<img hidden data-view="closed" src="./desk-closed.jpg" alt="A graphite cover spans the stack, leaving the speaker outputs, DC input and USB-C socket accessible." width="3200" height="1800">
+<img hidden data-view="front" src="./desk-front.jpg" alt="Player, stereo meters, Spectrum, Core, Amp and Power on a walnut desk beside a speaker." width="3200" height="1800">
+<img hidden data-view="detail" src="./desk-detail.jpg" alt="The desktop board spans Scope, VU, Core and Spectrum. The two-bay carriers sit behind it." width="3200" height="1800"></div></section>
+<section aria-label="19″ rack"><header><h2>19″ rack <small>3U</small></h2><nav aria-label="19″ rack views"><button type="button" data-shot="open" aria-pressed="true">PCB</button><button type="button" data-shot="closed" aria-pressed="false">Covered</button><button type="button" data-shot="removed" aria-pressed="false">Bridge off</button><button type="button" data-shot="front" aria-pressed="false">Front</button><button type="button" data-shot="detail" aria-pressed="false">Detail</button></nav></header><div class="photo"><img data-view="open" src="./rack-open.jpg" alt="A horizontal green bridge connects two upright PCBs across the top of a three-unit rack." width="3200" height="1800">
+<img hidden data-view="closed" src="./rack-closed.jpg" alt="Two graphite side covers and a thin crossbar conceal the boards, with one DC lead and two speaker leads attached." width="3200" height="1800">
+<img hidden data-view="removed" src="./rack-removed.jpg" alt="The horizontal PCB is removed, exposing its two mating sockets above the vertical boards." width="3200" height="1800">
+<img hidden data-view="front" src="./rack-front.jpg" alt="A nineteen-inch rack with Player, VU and Scope above a vent, Spectrum and Core. Amp and Power occupy the bottom row." width="3200" height="1800">
+<img hidden data-view="detail" src="./rack-detail.jpg" alt="A close view of the horizontal bridge and its two mounting positions." width="3200" height="1800"></div></section>
+<footer>Unda22 · PCB dock study. The desk uses one vertical board. The rack uses two with a 250 × 20 mm bridge on 220 mm centers. These are rendered assemblies. The board layouts, connectors and covers still need physical and electrical checks.</footer>
+</main>
+<script>
+for(const section of document.querySelectorAll('section')){
+  const buttons=Array.from(section.querySelectorAll('button'));
+  const photos=Array.from(section.querySelectorAll('img'));
+  buttons.forEach(btn=>{
+    btn.onclick=()=>{
+      for(const b of buttons)b.setAttribute('aria-pressed',String(b===btn));
+      for(const im of photos)im.hidden=im.dataset.view!==btn.dataset.shot;
+    };
+  });
+}
+</script>
+</html>
