@@ -104,14 +104,12 @@ internal static class UndaType
             g.DrawLine(p,x,y,x+(a-x)*Sat(v),y+(b-y)*Sat(v));
         }
     }
-    static void Dock(string title,float start,float end) {
-        bool open=start<96;
-        Shade(-1,-1,973,-1,Fade(ink,.955f),Fade(ink,0));
-        string[] body=open?new[]{"Power and audio follow","separate paths inside."}:
-            new[]{"One lead for power.","One for each speaker."};
-        RequireFit(title,semibold,55,-1,765);
-        Line(title,semibold,55,-1,102,476,white,start,end);
-        for(int i=0;i<2;i++)Line(body[i],display,43,-.5f,104,559+i*56,silver,start+.27f+i*.08f,end);
+    static void Dock(string title,string body,float start,float end) {
+        Shade(-1,-1,978,-1,Fade(ink,.965f),Fade(ink,0));
+        RequireFit(title,semibold,49,-1,808);
+        RequireFit(body,display,41,-.5f,839);
+        Line(title,semibold,49,-1,102,476,white,start,end);
+        Line(body,display,41,-.5f,104,554,silver,start+.27f,end);
     }
     static void Overlay(){
         if(t>81&&t<86){
@@ -125,7 +123,7 @@ internal static class UndaType
             }
         }
         if(t>=115 || (t>=3.5f && t<8) || (t>=61 && t<70))return;
-        string tag=t<3.5f?"VU":t<18?"CORE":t<22?"CORE   /   HEADPHONE DRIVER":t<29?"VU   /   DRIVER BOARD":t<35?"VU   /   ASSEMBLY":t<40.5f?"CORE   +   VU":t<45?"24 BANDS":t<50?"SPECTRUM":t<55?"OSCILLOSCOPE   +   VECTORSCOPE":t<61?"ENGINEERING DESK":t<76?"PLAYER":t<81?"PLAYER   +   AMP":t<86?"FRONT VIEW":t<92?"POWER":t<101?"REAR VIEW":t<106?"AMP   +   MONITOR":t<111?"RACK   /   3U":"LISTENING ROOM";
+        string tag=t<3.5f?"VU":t<18?"CORE":t<22?"CORE   /   HEADPHONE DRIVER":t<29?"VU   /   DRIVER BOARD":t<35?"VU   /   ASSEMBLY":t<40.5f?"CORE   +   VU":t<45?"24 BANDS":t<50?"SPECTRUM":t<55?"OSCILLOSCOPE   +   VECTORSCOPE":t<61?"ENGINEERING DESK":t<76?"PLAYER":t<81?"PLAYER   +   AMP":t<86?"FRONT VIEW":t<92?"POWER":t<96.5f?"DESK   /   REAR":t<101?"3U RACK   /   REAR":t<106?"AMP   +   MONITOR":t<111?"RACK   /   3U":"LISTENING ROOM";
         Shade(-1,-1,-1,164,Fade(ink,.78f),Fade(ink,0));
         Type(tag,semibold,28,2,91,76,amber,.98f);
     }
@@ -153,13 +151,13 @@ internal static class UndaType
             Line("James Maes  ·  KofTwentyTwo",display,31,.4f,443,826,silver,start+.62f,end+.65f,true);
         } else {
             bool two=kind=="pair";
-            if(kind=="routing"){Dock(txt,start,end);return;}
+            if(kind=="routing"){Dock(txt,detail,start,end);return;}
             float em=txt.Length>43?54:59;
             float yy=(t>=81&&t<86)?955:895;
             if(t>=35&&t<40.5f)yy=937;
             if(t>=29&&t<35)yy=931;
             if(t>=45&&t<55)yy=923;
-            if(t>=101&&t<111)yy=917;
+            if(t>=96.5f&&t<111)yy=917;
             if(kind=="detail")yy=895;
             Shade(-1,two?578:yy-233,-1,yy-40,Fade(ink,0),Fade(ink,.84f*opacity));
             Shade(-1,yy-40,-1,1082,Fade(ink,.84f*opacity),Fade(ink,.94f*opacity));

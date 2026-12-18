@@ -12,7 +12,7 @@ Start with one [U-Case 1 rail kit](manufacturing/u-case/README.md) and an unpowe
 - [Industrial design](design/industrial/README.md) defines shared controls and alignment. The [stock rail dimensions](design/industrial/u-case-1.json) take precedence over earlier tubing experiments in [mechanical](mechanical/README.md).
 - [Hardware](hardware/README.md) includes the Core analog driver, VU and low-voltage Power layouts. [Firmware](firmware/README.md) and the [system planner](software/stack.py) track proposed interfaces.
 - The [rear dock](manufacturing/dock/README.md) adds removable row carriers, a reversible meter panel and desk or rack covers. Try the [dock kit](website/downloads/Unda22-dock.zip) with the rail samples. Connector openings remain provisional.
-- The [review site](website/index.html) includes the gallery, interactive layout planner and [two-minute film](media/film/README.md). The rear assembly appears at 1:32.
+- The [review site](website/index.html) includes the gallery, interactive layout planner and [two-minute film](media/film/README.md). The film shows the [desk dock](website/index.html#rear-dock) at 1:32 and the [rack bridge](website/index.html#rack-bridge) at 1:36.5. The [PCB covers](manufacturing/bridge-covers/README.md) have a separate unpowered fit kit.
 
 Spectrum, Scope, Linux SBC Player, Amp and the passive Monitor pair remain concepts. The project aims to publish buildable open designs. Hardware licensing, physical qualification and release are pending.
 

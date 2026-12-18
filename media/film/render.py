@@ -51,7 +51,7 @@ def schedule(spec, duration):
         if (kind == "end" and abs(end-duration) > .01):
             raise ValueError("Finish end on the final frame.")
         text, detail = cue["text"].strip(), cue.get("detail", "").strip()
-        if not text or bool(detail) != (kind in {"focus", "pair", "end"}):
+        if not text or bool(detail) != (kind in {"focus", "pair", "end", "routing"}):
             raise ValueError(f"Check text and detail for cue {i+1}")
         lines = [text] + ([detail] if detail else [])
         if any(any(ord(c) < 32 for c in line) or "-->" in line or "<" in line for line in lines):
@@ -80,7 +80,7 @@ def sidecars(base, cues):
             number = f"{index}\n" if ext == "srt" else ""
             position = f" line:{pos}" if ext == "vtt" else ""
             blocks.append(f"{number}{stamp(start, separator)} --> {stamp(end, separator)}{position}\n{text}")
-        (base.parent / (base.name + ".en." + ext)).write_text("\n\n".join(blocks)+"\n", encoding="utf-8")
+        (base.parent / (base.name + ".en." + ext)).write_text("\n\n".join(blocks)+"\n", encoding="utf-8", newline="\n")
 
 
 def compose(spec, source, folder, rows, length, frames):

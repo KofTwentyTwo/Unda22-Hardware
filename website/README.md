@@ -24,7 +24,7 @@ All eight hardware products are proposals. Core starts with USB playback and hea
 
 ### Product pictures
 
-Choose [Rear dock](index.html#rear-dock) in the gallery to see the external connections, bare plates and adapter. [Fit the cover](assets/rear-dock.mp4) plays a nine-second silent close-up. The assembled views use the printed part geometry. Open a view to inspect the full resolution. See [film credits](notes/film.md) for visual sources and the engineering scope.
+Choose [Desk dock](index.html#rear-dock) or [Rack bridge](index.html#rack-bridge) to see the finished covers, the boards underneath and the fronts. Connections shows the bare plates and standalone adapter. [Fit covers](assets/rear-dock.mp4) plays a nine-second silent sequence from the film. The [PCB cover download](downloads/Unda22-bridge-covers.zip) includes separate artwork and the new rack cover shapes for unpowered checks. Open a view to inspect the full resolution. See [film credits](notes/film.md) for visual sources and the engineering scope.
 
 ## App references and credits
 

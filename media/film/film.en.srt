@@ -85,11 +85,11 @@ Power · One input, six feeds
 
 22
 00:01:32,000 --> 00:01:36,500
-Separate paths carry DC power and stereo audio.
+The desktop cover slides over the board.
 
 23
 00:01:36,500 --> 00:01:41,000
-One supply lead and one cable per speaker.
+Two side covers and a cap conceal the boards.
 
 24
 00:01:41,000 --> 00:01:46,000
@@ -97,7 +97,7 @@ Amp powers the left and right Monitor speakers.
 
 25
 00:01:46,000 --> 00:01:51,000
-A three-row rack with space above Amp.
+A vent sits above Amp in the three-row rack.
 
 26
 00:01:51,000 --> 00:01:55,000

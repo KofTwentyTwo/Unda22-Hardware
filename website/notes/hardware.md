@@ -1,6 +1,6 @@
 # Unda22 hardware · first design review
 
-Start with Core and headphones. Add one meter or all three. [See the rear dock close](../assets/rear-dock.mp4) over the connections for the full system. These notes cover what still needs verification before manufacturing.
+Start with Core and headphones. Add one meter or all three. [Watch the covers fit](../assets/rear-dock.mp4) on a desk and in a rack. These notes cover what still needs verification before manufacturing.
 
 ## Revision A
 
@@ -31,9 +31,13 @@ Prototype Core and VU together. Either should work with an existing system, inde
 
 ## Behind the stack
 
-In the [rear view](../assets/gallery/connected.jpg), the left and right speaker cables leave at the outside edges of Amp. The third cable feeds Power. Using a computer adds a USB cable to Core. [Remove the cover](../assets/gallery/open-dock.jpg) to reach each row separately. DC branches run beside separate audio lines. Power supplies Amp on a dedicated pair.
+In the [desk view](../assets/gallery/desk-closed.jpg), the left and right speaker cables leave at the outside edges of Amp. The third cable feeds Power. Using a computer adds a USB cable to Core. [Remove the cover](../assets/gallery/desk-open.jpg) to see one board connecting all five rows. DC branches run beside separate audio lines. Power supplies Amp on a dedicated pair.
 
-Each visual module uses the same rear plate. Turn it half a turn for the opposite column. For a single meter, the [standalone adapter](../assets/gallery/adapter.jpg) replaces the dock and takes a stereo source and power. The [fit samples](../downloads/Unda22-dock.zip) reserve space for these connectors. Pin assignments, keying, current capacity, signal isolation, retention and clearances still need validation. The layout planner checks space. The dock files cover the paired desk layout and a three-row rack cover. Four columns need a second dock and a link between the two.
+Each visual module uses the same rear plate. Turn it half a turn for the opposite column. For a single meter, the [standalone adapter](../assets/gallery/adapter.jpg) replaces the dock and takes a stereo source and power. The [fit samples](../downloads/Unda22-dock.zip) reserve space for these connectors. Pin assignments, keying, current capacity, signal isolation, retention and clearances still need validation. The layout planner checks space. The original download covers the paired desk layout and a plain three-row rack shell. Its wiring study predates the PCB bridge.
+
+In the [3U rack](../assets/gallery/rack-closed.jpg), two upright boards sit 220 mm apart. A [250 × 20 mm bridge](../assets/gallery/rack-open.jpg) mates with [two sockets](../assets/gallery/rack-removed.jpg) across the top row. The covers have openings in their inner walls and a separate 256 mm cap. The cap adds 2.4 mm beyond the uprights. Allow 22.7 mm from the rear lip before cable clearance.
+
+Use the [PCB cover samples](../downloads/Unda22-bridge-covers.zip) for an unpowered fit check. The models show the nominal envelopes. The tightest clearance to the cap returns is 0.69 mm before tolerances. Check the printed parts, support, connector alignment and cap retention on the bench. The connector shapes and traces are illustrative. The passive boards need layout, matching module connectors and electrical tests. Each board set must match the row spacing and module order.
 
 ## Check the fit at full scale
 

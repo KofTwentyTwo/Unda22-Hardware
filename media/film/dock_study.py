@@ -2,6 +2,7 @@
 
 Usage in media/film with UNDA_RENDER_WORK set to the studio cache
     python dock_study.py --set rack --shot open --frames 3101 --width 3200 --samples 64
+    python dock_study.py --set rack --shot closed --frames 3615:3750 --width 1920 --folder pcb-motion
 All dimensions are in millimeters. Copper and contacts are visual studies only.
 """
 from math import pi, cos, sin, radians
@@ -21,6 +22,9 @@ assert args.set in ('rack','desk')
 assert args.shot in ('open','closed','front','detail','removed')
 front=args.shot=='front'
 closed=args.shot=='closed'
+motion=':' in args.frames
+if motion:assert closed or front
+cover_groups={}
 step=dock['rackStep'] if rack else dock['deskStep']
 rows=3 if rack else 5
 bottom=24.0 if rack else dock['pad']
@@ -219,6 +223,7 @@ def badge(x,y,z,scale=1):
 
 def covers():
     h=dock['height']+(rows-1)*step
+    cover_groups['sleeve']=s.papa=link('Cover | vertical',None)
     for x in centers:
         file=str(s.root/'pcb-parts'/('left' if x<0 else 'right')) if rack else '../dock/desk-5'
         capbody=s.printed('Dock in PA12',file,x,-22.1,mid,spine)
@@ -226,14 +231,17 @@ def covers():
         for sign in (-1,1):
             screw(x,-21.63,mid+sign*(h/2-4.35),2.41)
         if not rack:
-            badge(x,-22.185,top-5.8)
-            label('Unda22',x,-22.16,top-15.2,4.2,ash,space=1.01)
+            badge(x,-22.185,top-6.4,1.42)
+            label('Unda22',x,-22.16,top-19.1,7.4,ash,space=1.01)
+    s.papa=None
     if rack:
+        cover_groups['bridge']=s.papa=link('Cover | horizontal',None)
         # A cap covers both service openings. Side returns sit in the gap between covers.
         part=s.printed('Crossbar cap',str(s.root/'pcb-parts/bridge'),0,-24.5,top,spine)
         part.rotation_euler.x=-pi/2
-        badge(-12,-24.59,top,.826)
-        label('Unda22',5,-24.55,top,4.25,ash,space=1.01)
+        badge(-14.4,-24.59,top,1.42)
+        label('Unda22',9.6,-24.55,top,7.4,ash,space=1.01)
+        s.papa=None
 
 def solid(name,x,y,z,w,d,h,mat,bevel):
     corners=[(u*w/2,v*d/2,t*h/2) for t in (-1,1) for u,v in ((-1,-1),(1,-1),(1,1),(-1,1))]
@@ -338,7 +346,8 @@ def rear_assembly():
                 path=bpy.data.objects[name].data.splines[0].bezier_points
                 assert len(path)==len(points)
                 for vertex,coords in zip(path,points):vertex.co=s.V(coords)
-    elif rack:
+    if closed and not motion:return
+    if rack:
         vertical(-110,[('DC 1-5','AMP DC'),('CORE','SPECTRUM'),('SCOPE','VU')])
         vertical(110,[(None,'AMP'),(None,None),('PANEL','PLAYER')])
         if args.shot!='removed':crosspiece()
@@ -415,8 +424,8 @@ def view():
     camera.data.clip_start=.002
     camera.data.clip_end=20
     camera.data.dof.aperture_blades=9
-    S.frame_set(int(args.frames)+1)
-    for ch,o in s.needles:o.rotation_euler.y=1.28*(s.clock[int(args.frames)][int(ch=='R')]-.71)
+    if motion:return
+    set_frame(int(args.frames))
     if rack:
         if args.shot=='detail':
             s.position(camera,(-239,-364,229),(-47,-9,top-10),(-90,-14,top),62,19)
@@ -428,12 +437,49 @@ def view():
         else:
             s.position(camera,(314,-832,308),(0,10,mid-1),(0,-8,mid+8),57,10)
 
+def set_frame(i):
+    S.frame_set(i+1)
+    for ch,o in s.needles:o.rotation_euler.y=1.28*(s.clock[i][int(ch=='R')]-.71)
+
+def movement():
+    """Same boards and external leads throughout. Seat the covers along Y."""
+    a,b=map(int,args.frames.split(':'))
+    S.render.image_settings.file_format='JPEG'
+    S.render.image_settings.quality=99
+    def ease(v):
+        u=min(1,max(0,v))
+        return u*u*u*(10+u*(6*u-15))
+    for i in range(a,b,args.step):
+        set_frame(i)
+        t=(i-a)/(b-a-1)
+        u=ease(.13+.74*t)
+        if rack:
+            if front:
+                s.position(S.camera,(-214+236*u,-969+37*u,245-78*u),(0,12,mid-34),(0,-7,mid),56,17)
+            else:
+                s.position(S.camera,(-326+165*u,-920+6*u,254-70*u),(0,12,mid-31),(0,-7,mid),56,21)
+        else:
+            s.position(S.camera,(162-93*u,-868+41*u,286-49*u),(-131,8,mid+2),(0,-15,mid),57,11)
+        if closed:
+            # Approach from above, clear of the board stack, then push home.
+            z=(281 if rack else 393)*(1-ease((t-.19)/(.29 if rack else .38)))
+            y=-52*(1-ease((t-(.48 if rack else .57))/.16))
+            cover_groups['sleeve'].location=s.V((0,y,z))
+            if rack:
+                z=205*(1-ease((t-.47)/.22))
+                y=-67*(1-ease((t-.69)/.14))
+                cover_groups['bridge'].location=s.V((0,y,z))
+        S.render.filepath=str((s.out/f'{args.set}-{i:04d}.jpg').resolve())
+        bpy.ops.render.render(write_still=True)
+        print('Frame',i,flush=True)
+
 def main():
     with (s.root/'long/clock.csv').open() as f:
         s.clock=[(float(r['x']),float(r['y'])) for r in csv.DictReader(f)]
     populate()
     room()
     view()
+    if motion:return movement()
     filename=s.out/(args.set+'-'+args.shot)
     if args.save:bpy.ops.wm.save_as_mainfile(filepath=str(filename.resolve())+'.blend',relative_remap=True)
     S.render.image_settings.compression=62

@@ -24,15 +24,22 @@ def export(part,name):
     cq.exporters.export(part,str(path),tolerance=.012,angularTolerance=.08)
     mesh=trimesh.load_mesh(path)
     assert mesh.is_volume and len(mesh.split())==1
-    mesh.apply_translation(-mesh.bounds[0])
+    # Use the same flat, positive print coordinates for both exchange formats.
+    shift=-mesh.bounds[0]
+    cq.exporters.export(part.translate(cq.Vector(*shift)),str(out/(name+'.step')))
+    mesh.apply_translation(shift)
     mesh.export(path)
+    exchanged=cq.importers.importStep(str(out/(name+'.step')))
+    assert exchanged.val().isValid() and len(exchanged.solids().vals())==1
+    assert abs(exchanged.val().Volume()-part.val().Volume())<.001
     print(name,mesh.extents.round(3))
 
 blank=cq.importers.importStep(str(project/'mechanical/dock/rack-3.step'))
 shells={}
 for side,name in [(1,'left'),(-1,'right')]:
     # Local Y folds down when the existing upright shell is fitted over the rear.
-    cut=cq.Workplane('XY',origin=(side*8,-step,-1)).rect(49,21.6).extrude(9).edges('|Z').fillet(.72)
+    # Open through the inner return so the shell can pass over a fitted PCB.
+    cut=cq.Workplane('XY',origin=(side*8,-step,-1)).rect(49,21.6).extrude(spec['depth']+2).edges('|Z').fillet(.72)
     modified=blank.cut(cut)
     assert modified.val().Volume()<blank.val().Volume()
     shells[side]=modified
@@ -57,7 +64,9 @@ for side in (1,-1):
     old=blank.val().translate(offset)
     new=shells[side].val().translate(offset)
     assert old.intersect(test_board).Volume()>0
-    assert new.distance(test_board)>.79
+    # Sweep the full shell depth on the rear insertion axis.
+    sweep=cq.Solid.makeBox(250,20,outer,cq.Vector(-125,y-10,outer-stack))
+    assert new.distance(sweep)>.79
     assert new.distance(cover)>.07
 print('Nominal board to return clearance',round(cover.distance(test_board),3))
 assert cover.distance(test_board)>.68

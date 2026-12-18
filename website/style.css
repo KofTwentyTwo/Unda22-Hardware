@@ -240,11 +240,11 @@ dialog::backdrop{background:#12131287}
 .photo-main img{display:block;width:100%;height:auto}
 .photo-main figcaption{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline;font-size:14px;line-height:1.4;padding-top:12px}
 .photo-main figcaption span:first-child,#photo-nav button{font:var(--track);text-transform:uppercase}
-#photo-nav{display:flex;flex-direction:column;counter-reset:photo;align-self:start;background:none}
+#photo-nav{display:flex;flex-direction:column;counter-reset:photo;align-self:start;align-items:stretch;row-gap:clamp(4px,1.55vw,24px);background:none}
 #photo-nav button{counter-increment:photo;text-align:left;color:var(--muted);border:0;border-top:1px solid var(--line);padding:12px 0;background:none}
 #photo-nav button::before{content:counter(photo,decimal-leading-zero);margin-right:1.2em;color:var(--muted)}
 #photo-nav button[aria-pressed=true],#photo-nav button:hover{border-top-color:currentColor;color:var(--red)}
-@media(max-width:940px){.photostudy{display:flex;flex-direction:column;gap:12px}#photo-nav{display:grid;width:100%;grid-template-columns:repeat(3,1fr);column-gap:14px}.photo-main figcaption{display:block} .photo-main figcaption span{display:block;margin-bottom:5px}}
+@media(max-width:940px){.photostudy{display:flex;flex-direction:column;gap:12px}#photo-nav{display:grid;width:100%;grid-template-columns:repeat(3,1fr);gap:10px 14px}.photo-main figcaption{display:block} .photo-main figcaption span{display:block;margin-bottom:5px}}
 @media(max-width:650px){#photo-nav{grid-template-columns:1fr 1fr}#photo-nav button{font-size:10px;line-height:1.35;padding:10px 0}#photo-nav button::before{margin-right:.7em}}
 @media(max-height:560px){
   #film{width:min(94vw,calc((91dvh - 78px) * 16 / 9))}
@@ -259,9 +259,10 @@ dialog::backdrop{background:#12131287}
   .product-info .actions{gap:12px}
   .film-head,.film-bottom{padding:8px 12px}
 }
-#rear-dock{scroll-margin-top:18px}
+#rear-dock,#rack-bridge{scroll-margin-top:18px}
 #dock-clip{display:block;aspect-ratio:16/9;width:100%;background:var(--ink)}
 #photo-sets{gap:12px 28px;flex-wrap:wrap;margin-top:26px}
+#photo-sets button{min-height:26px}
 #photo-nav button{font-size:12px;line-height:1.4}
 .product-info .actions{margin:0 0 20px}
 #product>.close{top:10px;right:10px}

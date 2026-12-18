@@ -187,11 +187,12 @@
     else if(n)notes.push('Use individual adapters or add Power later.');
     if(view==='desk'&&has('power')&&has('amp')&&has('player'))notes.push('Three cables leave the stack. One supplies Power and one goes to each speaker.');
     if(n&&view==='rack')notes.push('Allow for a rack carrier, clearances and ventilation.');
-    if(n&&columns===4&&has('power'))notes.push('Two pairs of bays need a separate link between docks.');
+    if(n>2&&columns===4&&has('power'))notes.push(rack?'A PCB bridge carries power and audio between the two docks. Match the board to the module order.':'Link the two docks with a bridge matched to the layout.');
     $('#connections').textContent=notes.join(' ')||'Select any combination to see the space it would need.';
     $('#save').disabled=!selected.size;
     const names=products.filter(p=>has(p.id)).map(p=>'Unda22 '+p.name+' — '+p.category);
-    summary=['Unda22     /     Listening system',!n?'Monitor pair':view==='desk'?'Desk stack':view==='wide'?'Wide desk':'19-inch rack',dimensions,what,'',...names,'',...layout,'',...notes,'',n?'Case depth 169.6 mm over printed ends. The dock adds 20.3 mm. Rack fit needs testing. Allow extra space for controls, cables, feet and airflow. Confirm actual dimensions and electrical compatibility before a build.':'Allow for speaker placement and cable clearance.'].join('\r\n');
+    const dockDepth=columns===4&&n>2?'Allow 22.7 mm for the dock with the bridge cap.':'The dock adds 20.3 mm.';
+    summary=['Unda22     /     Listening system',!n?'Monitor pair':view==='desk'?'Desk stack':view==='wide'?'Wide desk':'19-inch rack',dimensions,what,'',...names,'',...layout,'',...notes,'',n?'Case depth 169.6 mm over printed ends. '+dockDepth+' Rack fit needs testing. Allow extra space for controls, cables, feet and airflow. Confirm actual dimensions and electrical compatibility before a build.':'Allow for speaker placement and cable clearance.'].join('\r\n');
   }
   function choose(key){
     selected=new Set(presets[key]||[]);

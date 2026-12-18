@@ -25,29 +25,58 @@
       "quarter-inch",
       "Headphones",
       "The 6.35 mm socket is secured with a washer and a hex nut. Mute sits one button away."
-    ],
-    [
-      "rack-rails",
-      "19-inch rack",
-      "Four bays across, with a vented panel above Amp. The same modules sit in a desk stack or a rack carrier."
     ]
   ],
-  "Rear dock": [
+  "Desk dock": [
     [
-      "connected",
-      "Connected",
-      "With Player as the source, three cables leave the stack. One feeds Power. The other two run to the left and right speakers."
+      "desk-closed",
+      "Cover on",
+      "One graphite cover follows the center seam. With Player as the source, only three cables leave the stack. One feeds Power and one runs to each speaker."
     ],
     [
-      "open-dock",
+      "desk-open",
       "Cover off",
-      "The removable 61.6 mm cover spans the center seam. Two screws hold it in place."
+      "A single circuit board connects all five rows. The desk pads set the spacing between rows at 47.65 mm."
     ],
     [
-      "dock-detail",
-      "Inside",
-      "One carrier per row holds the plugs in line. Separate paths carry the DC feeds and audio. Amp has a dedicated power branch."
+      "desk-detail",
+      "Board detail",
+      "The dock meets each module beside the seam. Separate paths carry power and stereo audio. Core’s USB-C port stays within reach."
     ],
+    [
+      "desk-front",
+      "Front",
+      "Player spans the top row. The three meters sit beside Core, with Amp and Power below."
+    ]
+  ],
+  "Rack bridge": [
+    [
+      "rack-closed",
+      "Covers on",
+      "Two vertical covers and the Unda22 cap conceal the boards. The speaker terminals, power inlet and vent stay clear."
+    ],
+    [
+      "rack-open",
+      "Covers off",
+      "A 250 × 20 mm circuit board links the two docks across the top row. Power and audio cross the gap without patch cables."
+    ],
+    [
+      "rack-removed",
+      "Bridge off",
+      "Lift off the bridge to see the two sockets, 220 mm apart. Each upright board serves two bays."
+    ],
+    [
+      "rack-detail",
+      "Bridge detail",
+      "The board extends 15 mm past each socket center. The rack frame supports the modules."
+    ],
+    [
+      "rack-front",
+      "Front",
+      "The same seven modules fit across four bays in a 19-inch rack. Three rows take 3U, with a vent above Amp."
+    ]
+  ],
+  "Connections": [
     [
       "ports",
       "Bare panels",
@@ -148,10 +177,10 @@
     movie.id='dock-clip';
     movie.controls=movie.muted=movie.playsInline=true;
     movie.src='assets/rear-dock.mp4';
-    movie.setAttribute('aria-label','Fitting the rear dock, nine seconds, silent');
+    movie.setAttribute('aria-label','Fitting the desk and rack covers, nine seconds, silent');
     movie.setAttribute('aria-describedby','photo-copy');
-    label.textContent='Rear dock / Assembly';
-    caption.textContent='The cover slides over five row carriers. One supply lead and two speaker cables stay outside. USB-C remains accessible on Core.';
+    label.textContent='Desk + rack / 0:09';
+    caption.textContent='First the desk cover slides over the five-row board. In the rack, two covers slide over the upright boards and the cap closes over the bridge.';
     full.hidden=true;
     full.after(movie);
     for(const btn of viewNav.children)btn.setAttribute('aria-pressed',String(btn.hasAttribute('data-clip')));
@@ -162,7 +191,7 @@
     const [src,name,copy]=groups[group][index];
     photo.src=full.href='assets/gallery/'+src+'.jpg';
     photo.alt=name+'. '+copy;
-    full.setAttribute('aria-label','Open full-resolution view of '+name);
+    full.setAttribute('aria-label','Open full-resolution view of '+group+' / '+name);
     label.textContent=group+' / '+name;
     caption.textContent=copy;
     Array.from(viewNav.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
@@ -170,22 +199,27 @@
   function choose(group){
     Array.from(groupNav.children).forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)));
     viewNav.replaceChildren(...groups[group].map((entry,i)=>control(entry[1],()=>show(group,i))));
-    if(group==='Rear dock'){
-      const play=control('Fit the cover  ·  0:09',clip);
+    if(group==='Desk dock'||group==='Rack bridge'){
+      const play=control('Fit covers · 0:09',clip);
       play.dataset.clip='';
       viewNav.append(play);
     }
     show(group,0);
   }
   for(const group of Object.keys(groups))groupNav.append(control(group,()=>choose(group)));
-  document.querySelector('#visit-dock').addEventListener('click',()=>{
-    choose('Rear dock');
-    groupNav.querySelector('[aria-pressed=true]').focus({preventScroll:true});
-  });
+  const destinations={'#rear-dock':'Desk dock','#rack-bridge':'Rack bridge'};
   function fromAddress(){
-    if(location.hash==='#rear-dock')choose('Rear dock');
+    if(destinations[location.hash])choose(destinations[location.hash]);
+  }
+  for(const [hash,group] of Object.entries(destinations)){
+    for(const link of document.querySelectorAll('a[href="'+hash+'"]')){
+      link.addEventListener('click',event=>{
+        if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+        choose(group);
+        groupNav.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      });
+    }
   }
   addEventListener('hashchange',fromAddress);
-  choose('System');
-  fromAddress();
+  choose(destinations[location.hash]||'System');
 })();

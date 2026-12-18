@@ -157,15 +157,16 @@
       "start": 92,
       "end": 96.5,
       "style": "routing",
-      "text": "One removable dock.",
-      "caption": "Separate paths carry DC power and stereo audio."
+      "text": "One board connects all five rows.",
+      "detail": "Power and audio travel on separate paths.",
+      "caption": "The desktop cover slides over the board."
     },
     {
       "start": 96.5,
       "end": 101,
-      "style": "routing",
-      "text": "Three leads leave the stack.",
-      "caption": "One supply lead and one cable per speaker."
+      "style": "line",
+      "text": "One bridge replaces the patch cables.",
+      "caption": "Two side covers and a cap conceal the boards."
     },
     {
       "start": 101,
@@ -179,7 +180,7 @@
       "end": 111,
       "style": "line",
       "text": "Four bays across a 19-inch rack.",
-      "caption": "A three-row rack with space above Amp."
+      "caption": "A vent sits above Amp in the three-row rack."
     },
     {
       "start": 111,
