@@ -88,6 +88,17 @@ The [route model](../manufacturing/desk-bridge/budget.csv) puts the Amp over
 that power path pending redesign. There is no measured result for either
 branch. All BENCH-01 gates and quantities above remain unchanged.
 
+## Separate POWER-01 study
+
+The [dedicated Amp branch](../manufacturing/power-path/README.md)
+addresses the failed dock budget with a separate feed and return. The new
+[loss model](../manufacturing/power-path/loop.csv) excludes the old J7
+connector and requires a lower rack crossing. It does not qualify either
+previous kit or the existing covers. The [P1.1 study](../manufacturing/power-path/protection/README.md)
+fails a simulated short. Keep every source and load disconnected. The
+[decision record](../manufacturing/power-path/review.md) covers only the
+new passive variants and the electrically separate schematic study.
+
 ## Remaining product work
 
 Core still needs a DAC, USB interface, hardware DC fault supervisor, sequenced

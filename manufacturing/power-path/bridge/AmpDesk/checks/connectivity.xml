@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>AmpDesk.kicad_sch</source>
+    <date>2026-12-18T14:56:29-0600</date>
+    <tool>Eeschema 9.0.8+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Unda22 / AmpDesk</title>
+        <company/>
+        <rev>01</rev>
+        <date/>
+        <source>AmpDesk.kicad_sch</source>
+        <comment number="1" value="Unpowered fit and continuity study"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="H1">
+      <value>Hole3.4</value>
+      <footprint>AmpPath:Hole3.4</footprint>
+      <fields>
+        <field name="Footprint">AmpPath:Hole3.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="AmpPath" part="Hole3.4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="AmpDesk.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0072b096-7abd-5a68-b351-795ed61073e0</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>Hole2.4</value>
+      <footprint>AmpPath:Hole2.4</footprint>
+      <fields>
+        <field name="Footprint">AmpPath:Hole2.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="AmpPath" part="Hole2.4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="AmpDesk.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e35e0f2f-bd0e-55de-a6e5-a0e18ead17a6</tstamps>
+    </comp>
+    <comp ref="H3">
+      <value>Hole3.4</value>
+      <footprint>AmpPath:Hole3.4</footprint>
+      <fields>
+        <field name="Footprint">AmpPath:Hole3.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="AmpPath" part="Hole3.4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="AmpDesk.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1237645d-ac85-5781-a90b-771b36efbf15</tstamps>
+    </comp>
+    <comp ref="H4">
+      <value>Hole2.4</value>
+      <footprint>AmpPath:Hole2.4</footprint>
+      <fields>
+        <field name="Footprint">AmpPath:Hole2.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="AmpPath" part="Hole2.4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="AmpDesk.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a1a3764e-6682-5de2-bb07-427359ea104c</tstamps>
+    </comp>
+    <comp ref="H7">
+      <value>Hole2.4</value>
+      <footprint>AmpPath:Hole2.4</footprint>
+      <fields>
+        <field name="Footprint">AmpPath:Hole2.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="AmpPath" part="Hole2.4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="AmpDesk.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>784e9f17-474e-59bc-84ae-22df9ce8d972</tstamps>
+    </comp>
+    <comp ref="H8">
+      <value>Hole2.4</value>
+      <footprint>AmpPath:Hole2.4</footprint>
+      <fields>
+        <field name="Footprint">AmpPath:Hole2.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="AmpPath" part="Hole2.4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="AmpDesk.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1c67bf93-cc39-53f2-8b3b-939e9b32863e</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>ClampBridge</value>
+      <footprint>AmpPath:ClampBridge</footprint>
+      <fields>
+        <field name="Footprint">AmpPath:ClampBridge</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="AmpPath" part="ClampBridge" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="AmpDesk.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5e93b2a9-bfce-5943-9044-9dfbc3980eb8</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>ClampBridge</value>
+      <footprint>AmpPath:ClampBridge</footprint>
+      <fields>
+        <field name="Footprint">AmpPath:ClampBridge</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="AmpPath" part="ClampBridge" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="AmpDesk.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>072cd63a-790a-59e1-a8fe-849aad4e9599</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="AmpPath" part="ClampBridge">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">ClampBridge</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="AmpPath" part="Hole2.4">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">Hole2.4</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="AmpPath" part="Hole3.4">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">Hole3.4</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="AmpPath">
+      <uri>AmpPath.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/AMP_12" class="Default">
+      <node ref="J1" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/AMP_RET" class="Default">
+      <node ref="J1" pin="2" pintype="passive"/>
+      <node ref="J2" pin="2" pintype="passive"/>
+    </net>
+  </nets>
+</export>

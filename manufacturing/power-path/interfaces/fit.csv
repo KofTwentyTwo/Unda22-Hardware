@@ -1,0 +1,61 @@
+Group,Check,Calculated_mm,Floor_mm
+Drawing,Guide radial play after 0.12 offset,0.0450,0.0450
+Drawing,Half-turn diametral interference,0.5300,0.5300
+Drawing,Guide lead before posts including tip chamfer,0.7930,0.7900
+Drawing,Guide lead after axial skew and tip break,0.5430,0.5400
+Drawing,M3 shank radial play after 0.20 offset,0.0750,0.0750
+Drawing,Post edge to copper edge,0.5055,0.5000
+Drawing,Post bearing band before edge breaks,0.3750,0.3750
+Drawing,Opposing screw tip gap,0.7500,0.7500
+Drawing,M3 gross penetration,3.2000,3.2000
+Drawing,M3 full overlap after 1.20 lead losses,2.0000,2.0000
+Drawing,M2.5 radial play after 0.10 offset,0.0500,0.0500
+Drawing,Ear edge reserve,0.1000,0.1000
+Drawing,M2.5 gross penetration,4.3500,4.3500
+Drawing,M2.5 full overlap after 1.20 lead losses,3.1500,3.1500
+Drawing,M2.5 recess,1.7500,1.7500
+Drawing,Seat channel after 0.20 protrusion,0.0700,0.0700
+Drawing,Backing web between post wells,0.6424,0.6400
+Drawing,Opposite exposed mask openings,1.2924,1.2900
+Drawing,Large key bore to bridge profile,0.5250,0.5250
+Single end,Wrong face at any rotation,0.3024,0.2600
+Single end,Correct face rotated 5 to 355 degrees,0.3024,0.3000
+AmpRack,Registration budget left after yaw,0.0013,0.0010
+AmpDesk,Registration budget left after yaw,0.0029,0.0010
+AmpPort,Registration budget left after yaw,0.0020,0.0010
+Seat,"Lower screw to base (-3.25, 3.25)",1.2000,1.2000
+Seat,"Back driver to base (-3.25, 3.25)",1.7000,1.7000
+Seat,"Lower screw to base (3.25, -3.25)",1.2000,1.2000
+Seat,"Back driver to base (3.25, -3.25)",1.7000,1.7000
+Seat,"Underside probe to backing (-17, 3.25)",1.3000,1.3000
+Seat,"Underside probe to backing (17, -3.25)",1.3000,1.3000
+AmpDesk J1,Shell sweep to bridge,2.3950,2.3000
+AmpDesk J1,Shell sweep to card,0.7000,0.7000
+AmpDesk J1,"Shell sweep to M3 (-3.25, 27.075)",1.0950,1.0000
+AmpDesk J1,"Shell sweep to M3 (3.25, 20.575)",1.0950,1.0000
+AmpDesk J1,"Guide radial room (-7.5, -7.6)",0.2000,0.2000
+AmpDesk J1,"Guide radial room (7.5, 7.6)",0.2000,0.2000
+AmpDesk J1,"Guide radial room (-8.6, 7.6)",0.2000,0.2000
+AmpDesk J2,Shell sweep to bridge,2.3950,2.3000
+AmpDesk J2,Shell sweep to card,0.7000,0.7000
+AmpDesk J2,"Shell sweep to M3 (-3.25, -20.575)",1.0950,1.0000
+AmpDesk J2,"Shell sweep to M3 (3.25, -27.075)",1.0950,1.0000
+AmpDesk J2,"Guide radial room (-7.5, -7.6)",0.2000,0.2000
+AmpDesk J2,"Guide radial room (7.5, 7.6)",0.2000,0.2000
+AmpDesk J2,"Guide radial room (-8.6, 7.6)",0.2000,0.2000
+AmpRack J1,Shell sweep to bridge,1.2000,1.2000
+AmpRack J1,Shell sweep to card,0.7000,0.7000
+AmpRack J1,"Shell sweep to M3 (-113.25, 3.25)",5.0697,1.0000
+AmpRack J1,"Shell sweep to M3 (-106.75, -3.25)",5.0697,1.0000
+AmpRack J1,"Guide radial room (-7.5, -7.6)",0.2000,0.2000
+AmpRack J1,"Guide radial room (7.5, 7.6)",0.2000,0.2000
+AmpRack J1,"Guide radial room (-8.6, 7.6)",0.2000,0.2000
+AmpRack J2,Shell sweep to bridge,1.2000,1.2000
+AmpRack J2,Shell sweep to card,0.7000,0.7000
+AmpRack J2,"Shell sweep to M3 (106.75, 3.25)",5.0697,1.0000
+AmpRack J2,"Shell sweep to M3 (113.25, -3.25)",5.0697,1.0000
+AmpRack J2,"Guide radial room (-7.5, -7.6)",0.2000,0.2000
+AmpRack J2,"Guide radial room (7.5, 7.6)",0.2000,0.2000
+AmpRack J2,"Guide radial room (-8.6, 7.6)",0.2000,0.2000
+AmpRack,Cap sweep to bridge,1.2400,1.2400
+AmpRack,Cap to assembled parts,1.2400,1.2400

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="297mm" height="210mm" viewBox="0 0 297 210">
+  <title>Unda22 • Amp path 01 • Bare board drawing</title>
+  <desc>Front views of the long bridge, short bridge and one of two terminal boards. The supply is orange and its isolated return is teal. All three boards drawn full size, A4 landscape.</desc>
+  <style>
+    text {font-family:"Segoe UI",Arial,sans-serif;font-size:3.1px;fill:#132d40}
+    .title {font-size:6px;font-weight:700}
+    .h {font-weight:700;font-size:3.9px}
+    .s {font-size:2.8px}
+    .measure {font-size:3px;font-family:Consolas,monospace}
+    .c {text-anchor:middle}
+    .r {text-anchor:end}
+    .hold {fill:#9f3328;font-weight:700}
+    .board {fill:#e7eff2;stroke:#15374a;stroke-width:.25}
+    .feed {stroke:#c35421;fill:none;stroke-linecap:round}
+    .return {stroke:#197b83;fill:none;stroke-linecap:round}
+    .hole {stroke:#132d40;stroke-width:.20;fill:#fff}
+    .construction {stroke:#4c6e81;stroke-width:.15;stroke-dasharray:1,.7;fill:none}
+    .rule {stroke:#8aa0ac;stroke-width:.2;fill:none}
+    .dim {fill:none;stroke:#244c5e;stroke-width:.2}
+    .gold {fill:#e7b752;stroke:#132d40;stroke-width:.15}
+  </style>
+  <defs>
+    <g id="joint">
+      <circle class="gold" r="3.75"/>
+      <circle class="hole" r="1.8"/>
+    </g>
+    <g id="clamp">
+      <use xlink:href="#joint" x="-3.25" y="-3.25"/>
+      <use xlink:href="#joint" x="3.25" y="3.25"/>
+      <circle class="hole" cx="-7.5" cy="7.6" r="1.7"/>
+      <circle class="hole" cx="7.5" cy="-7.6" r="1.2"/>
+      <circle class="hole" cx="-8.6" cy="-7.6" r="1.2"/>
+      <path class="construction" d="M-3 0H3 M0 -3V3"/>
+    </g>
+    <g id="terminal">
+      <circle class="gold" r="1.6"/>
+      <circle class="hole" r=".75"/>
+    </g>
+  </defs>
+  <rect width="297" height="210" fill="#fff"/>
+  <path class="dim" d="M6 6H291V204H6Z M6 23H291 M6 185H291"/>
+  <text x="12" y="15" class="title">UNDA22   /   Amp path 01</text>
+  <text x="12" y="20">Bare board layouts   •   Front copper faces the opposing board   •   X right, Y down from each upper left</text>
+  <text x="285" y="14" class="h r hold">HOLD   /   NO POWER</text>
+  <text x="285" y="20" class="r">01   ·   2026-12-18   ·   mm   ·   A4 at 100%</text>
+
+  <text x="12" y="30" class="h">AR-01   /   Rack</text>
+  <path class="feed" stroke-width="1.6" d="M178 28.7h8"/>
+  <text x="189" y="30">Pin 1   AMP_12</text>
+  <path class="return" stroke-width="1.6" d="M227 28.7h8"/>
+  <text x="238" y="30">Pin 2   AMP_RET</text>
+
+  <g transform="translate(23.5 42)">
+    <rect width="250" height="20" class="board"/>
+    <path class="feed" stroke-width="3.6" d="M11.75 6.75H231.75"/>
+    <path class="feed" stroke-width="6" d="M29 6.75H221"/>
+    <path class="return" stroke-width="3.6" d="M18.25 13.25H238.25"/>
+    <path class="return" stroke-width="6" d="M29 13.25H221"/>
+    <use xlink:href="#clamp" x="15" y="10"/>
+    <use xlink:href="#clamp" x="235" y="10"/>
+    <text x="3" y="11">J1</text>
+    <text x="247" y="11" class="r">J2</text>
+    <text x="125" y="2.95" class="c s">6.00 wide between X 29 and X 221   •   3.60 wide to each end</text>
+    <path class="construction" d="M15 -7V10 M235 -7V10"/>
+    <path class="dim" d="M15 -5H235 M16 -6l-2 2 M236 -6l-2 2 M0 21v7 M250 21v7 M0 26H250 M-1 27l2 -2 M249 27l2 -2 M-1 0h-6 M-1 20h-6 M-5 0V20 M-6 1l2 -2 M-6 21l2 -2"/>
+    <text class="measure c" x="125" y="-6.3">220.00 centers</text>
+    <text class="measure c" x="125" y="25">250.00</text>
+    <text class="measure c" transform="translate(-6.5 10) rotate(-90)">20.00</text>
+    <text x="15" y="25" class="s c">J1   •   Power</text>
+    <text x="235" y="25" class="s c">J2   •   Amp</text>
+  </g>
+
+  <path class="rule" d="M12 74H285 M78 78V181 M167 78V181"/>
+  <text x="12" y="82" class="h">AD-01   /   Desk</text>
+  <text x="84" y="82" class="h">AP-01   /   Terminal</text>
+  <text x="173" y="82" class="h">Fabrication   /   Both faces</text>
+
+  <g transform="translate(28 94)">
+    <rect width="32" height="67.65" class="board"/>
+    <path class="feed" stroke-width="3.6" d="M12.75 6.75V54.4"/>
+    <path class="feed" stroke-width="6" d="M12.75 24V43.65"/>
+    <path class="return" stroke-width="3.6" d="M19.25 13.25V60.9"/>
+    <path class="return" stroke-width="6" d="M19.25 24V43.65"/>
+    <use xlink:href="#clamp" x="16" y="10"/>
+    <use xlink:href="#clamp" x="16" y="57.65"/>
+    <text x="2" y="11">J1</text>
+    <text x="2" y="58.65">J2</text>
+    <path class="construction" d="M16 10H39 M16 57.65H39"/>
+    <path class="dim" d="M-1 0h-6 M-1 67.65h-6 M-5 0V67.65 M-6 1l2 -2 M-6 68.65l2 -2 M37 10V57.65 M36 11l2 -2 M36 58.65l2 -2 M0 -1V-6 M32 -1V-6 M0 -4H32 M-1 -3l2 -2 M31 -3l2 -2"/>
+    <text class="measure c" x="16" y="-5.3">32.00</text>
+    <text class="measure c" transform="translate(-6.5 33.825) rotate(-90)">67.65</text>
+    <text class="measure c" transform="translate(41 33.825) rotate(-90)">47.65 centers</text>
+  </g>
+  <text x="12" y="169">6.00 wide from Y 24 to Y 43.65.</text>
+  <text x="12" y="174">Turn about X for the rear view.</text>
+  <text x="12" y="179">J1 is below J2 when installed.</text>
+
+  <g transform="translate(98 94)">
+    <rect width="56.6" height="23" class="board"/>
+    <path class="feed" stroke-width="3.6" d="M11.3 14.75H25.05"/>
+    <path class="return" stroke-width="3.6" d="M31.55 8.25H45.3"/>
+    <use xlink:href="#terminal" x="11.3" y="14.75"/>
+    <use xlink:href="#terminal" x="45.3" y="8.25"/>
+    <use xlink:href="#clamp" transform="translate(28.3 11.5) scale(1 -1)"/>
+    <circle class="hole" r="1.425" cx="2.3" cy="3"/>
+    <circle class="hole" r="1.425" cx="54.3" cy="3"/>
+    <circle class="hole" r="1.425" cx="2.3" cy="20"/>
+    <circle class="hole" r="1.425" cx="54.3" cy="20"/>
+    <text x="11.3" y="20" class="c">W1</text>
+    <text x="45.3" y="4.8" class="c">W2</text>
+    <path class="dim" d="M-1 0h-6 M-1 23h-6 M-5 0V23 M-6 1l2 -2 M-6 24l2 -2 M0 -1V-6 M56.6 -1V-6 M0 -4H56.6 M-1 -3l2 -2 M55.6 -3l2 -2"/>
+    <text class="measure c" x="28.3" y="-5.3">56.60</text>
+    <text class="measure c" transform="translate(-6.5 11.5) rotate(-90)">23.00</text>
+  </g>
+  <text x="84" y="125">Two identical boards per span. Straight 3.60 rails.</text>
+  <text x="84" y="131">J1 center   (28.30, 11.50)</text>
+  <text x="84" y="137">W1   (11.30, 14.75)    W2   (45.30, 8.25)</text>
+  <text x="84" y="143">Four ear holes at J1 ±26.00 and ±8.50.</text>
+  <path class="rule" d="M84 148H161"/>
+  <text x="84" y="155" class="h">Bridge centers</text>
+  <text x="84" y="161">Rack   (15, 10) and (235, 10)</text>
+  <text x="84" y="167">Desk   (16, 10) and (16, 57.65)</text>
+  <text x="84" y="173">J1 is the Power end. J2 is the Amp end.</text>
+  <text x="84" y="179">The hole centers and guide keys turn together.</text>
+
+  <text x="173" y="90" class="s">Feature</text>
+  <text x="222" y="90" class="s">Finished Ø</text>
+  <text x="247" y="90" class="s">Flash Ø</text>
+  <text x="268" y="90" class="s">Mask Ø</text>
+  <path class="rule" d="M173 92H285 M173 119H285"/>
+  <g class="measure">
+    <text x="173" y="97">Posts   PTH</text><text x="222" y="97">3.60</text><text x="247" y="97">7.50</text><text x="268" y="97">7.70</text>
+    <text x="173" y="103">W1, W2   PTH</text><text x="222" y="103">1.50</text><text x="247" y="103">3.20</text><text x="268" y="103">3.40</text>
+    <text x="173" y="109">Guides   NPTH</text><text x="222" y="109">3.40 / 2.40</text><text x="247" y="109">—</text><text x="268" y="109">as bore</text>
+    <text x="173" y="115">Ears   NPTH</text><text x="222" y="115">2.85</text><text x="247" y="115">—</text><text x="268" y="115">as bore</text>
+  </g>
+  <text x="173" y="125">All finished bores ±0.05. Profile ±0.10 from centerlines.</text>
+  <text x="173" y="131">FR-4   •   1.60 ±0.10 pad to pad   •   ENIG   •   No paste</text>
+  <text x="173" y="137">105 µm Cu each face, 90 µm minimum. Walls ≥25 µm.</text>
+  <path class="rule" d="M173 143H285"/>
+  <text x="173" y="150" class="h">Offsets at each bridge center</text>
+  <text x="173" y="157">Pin 1   (−3.25, −3.25)     Pin 2   (+3.25, +3.25)</text>
+  <text x="173" y="164">Ø2.40   (+7.50, −7.60)   and   (−8.60, −7.60)</text>
+  <text x="173" y="171">Ø3.40   (−7.50, +7.60)     Reverse Y only for AP-01.</text>
+  <text x="173" y="178">See the process notes for position and registration limits.</text>
+
+  <text x="12" y="193" class="h">ONE BRIDGE   +   TWO AP-01</text>
+  <text x="12" y="199">Scale 1:1   •   Verify both axes before use   •   Copper shown under mask   •   Do not use the chassis for return</text>
+  <path class="dim" d="M228 195h50 M228 192v6 M278 192v6 M253 193v4"/>
+  <text class="c" x="253" y="192">50.00 mm</text>
+</svg>

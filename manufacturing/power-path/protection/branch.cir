@@ -1,0 +1,48 @@
+Unda22 P1.1 branch sensitivity, operating assumptions from case.inc
+* SPDX-License-Identifier: CERN-OHL-P-2.0
+* time zero = supervised, manually armed, initially discharged load.
+.include case.inc
+* Source with 4 A ceiling. Cbus is charged and INSIDE the current limiter.
+* Reverse test alone commands a stiff falling rail that can sink current.
+Vline line 0 PWL(0 {vin} 50m {vin} 50.0001m {after} 51m {after} 51.1m {vin})
+Bsource 0 j7 I=min(4,max(-sink,(v(line)-v(j7))/0.1m))
+Cbus j7 0 {storage}
+R1 j7 raw {rs}
+Iaux raw 0 7m
+* Transfer approximation for U1. Q1's positive regulating drop is constant.
+* In reverse assume Q1 initially hard on at 1 milliohm. No reverse limiting.
+* Rother includes both conductors, contacts, wiring and Q2.
+Bceiling ceiling 0 V=max(0,(time-2m)*slew)
+Bpath raw rail I=v(trip)>1 ? 0 : (v(rev)>1 ? 0 :
++ max(0,(min(v(ceiling),v(raw)-vreg)-v(rail))/rother)
++ +min(0,(v(raw)-v(rail))/(rother+1m)))
+* Integrate elapsed detection time at 1 V per assumed response period.
+* Crossing 1 V retains shutdown through end of trace. No firmware or retry.
+Bsense sense 0 V=v(j7,raw)/rs
+Btrip 0 trip I=v(trip)>1 ? 0 : ((v(sense)>ith || v(raw)<uv || v(raw)>ov) ? 1u/delay : -v(trip))
+Ctrip trip 0 1u
+Rhold trip 0 1T
+* Reverse turn-off surrogate only. The independent Q1 comparator is
+* represented at its late threshold, -16 mV across a 1 mOhm conducting Q1.
+Brev 0 rev I=v(rev)>1 ? 0 : ((v(sense)-7m)<-16 ? 1u/2u : -v(rev))
+Crev rev 0 1u
+Rreverse rev 0 1T
+* Endpoint lump. Bleeder is available only with the pair intact.
+R17 rail 0 4.7k
+Cbulk rail 0 {bulk}
+Vdemand demand 0 PWL(0 20m 45m 20m 46m {normal} 50m {normal} 50.0001m {fault} 51m {fault} 51.1m {normal})
+Bload rail 0 I=min(1,max(0,v(rail)))*v(demand)
+Vshort ctl 0 PWL(0 0 50m 0 50.0001m {shorted} 51m {shorted} 51.0001m 0)
+Bshort rail 0 I=v(ctl)*v(rail)/0.1
+* Upstream energy after shunt includes positive path feed only.
+Bpwr watts 0 V=max(0,(v(sense)-7m))*v(raw)
+.options method=gear reltol=1e-5 abstol=1e-10
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=16
+tran 0.5u 53m 0 0.5u
+wrdata trace.txt v(j7) v(raw) v(rail) v(sense) v(trip) v(rev) v(watts) v(ctl)
+quit
+.endc
+.end

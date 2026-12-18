@@ -1,0 +1,26 @@
+Drill report for AmpPort.kicad_pcb
+Created on 2026-12-18T14:56:40-0600
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  B.Cu                      back
+
+
+Drill file 'AmpPort-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  1.500mm  0.0591"  (2 holes)
+    T2  3.600mm  0.1417"  (2 holes)
+
+    Total plated holes count 4
+
+
+Drill file 'AmpPort-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  2.400mm  0.0945"  (2 holes)
+    T2  2.850mm  0.1122"  (4 holes)
+    T3  3.400mm  0.1339"  (1 hole)
+
+    Total unplated holes count 7

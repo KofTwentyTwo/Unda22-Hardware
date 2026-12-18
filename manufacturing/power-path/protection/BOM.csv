@@ -1,0 +1,32 @@
+Refs,Quantity,Value,Manufacturer,MPN,Package,Function,Source
+U1,1,LM74900-Q1,Texas Instruments,LM74900QRGERQ1,RGE-24,Reverse control and OV load disconnect,https://www.ti.com/lit/ds/symlink/lm74910-q1.pdf
+U2,1,INA301A3,Texas Instruments,INA301A3IDGKR,DGK-8,100 V/V current monitor and latched trip,https://www.ti.com/lit/ds/symlink/ina301.pdf
+U3,1,TPS7B6950-Q1,Texas Instruments,TPS7B6950QDBVRQ1,DBV-5,Always on 5 V control rail,https://www.ti.com/lit/ds/symlink/tps7b69-q1.pdf
+U4,1,SN74HCS74,Texas Instruments,SN74HCS74PWR,PW-14,Manual edge and asynchronous shutdown,https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf
+U5,1,TPS3808G01,Texas Instruments,TPS3808G01DBVR,DBV-6,5 V control rail supervisor,https://www.ti.com/lit/ds/symlink/tps3808.pdf
+U6,1,TPS3700,Texas Instruments,TPS3700DDCR,DDC-6,Input window detector,https://www.ti.com/lit/ds/symlink/tps3700.pdf
+U7,1,SN74HCS08,Texas Instruments,SN74HCS08PWR,PW-14,Schmitt debounce and supervisor gates,https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf
+Q1 Q2,2,CSD17573Q5B,Texas Instruments,CSD17573Q5B,SON 5x6,Opposed 30 V N-channel power switches,https://www.ti.com/lit/ds/symlink/csd17573q5b.pdf
+D1,1,BAS16,Nexperia,"BAS16,215",SOT-23,Isolate control reservoir,https://assets.nexperia.com/documents/data-sheet/BAS16.pdf
+D2,1,5.0SMDJ13A,Littelfuse,5.0SMDJ13A,SMC,RAW transient clamp K to RAW,https://www.littelfuse.com/assetdocs/littelfuse_tvs_diode_5_0smdj_datasheet.pdf?assetguid=2b2f4a8c-2e81-4894-8d41-3d748bb79e68
+D3,1,STPS60L45CW,STMicroelectronics,STPS60L45CW,TO-247,Dual freewheel common K and live tab to PROT,https://www.st.com/resource/en/datasheet/stps60l45c.pdf
+S1,1,ARM NO,Omron,B3U-1000P,3x2.5 SMT,Local fixture arming only,https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf
+R1,1,10m 0.1%,Vishay,WSK2512R0100BEA,2512 4-terminal,Kelvin current shunt 1 W,https://www.vishay.com/docs/30108/wsk2512.pdf
+R2,1,21k 0.1%,Vishay,TNPW080521K0BEEA,0805,Limit programming 25 ppm/K,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R15,1,470R 1%,Vishay,CRCW1206470RFKEA,1206,Key current,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R4,1,470R 1%,Vishay,CRCW2010470RFKEF,2010,Limit control reservoir charging,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R5 R17,2,4k7 1%,Vishay,CRCW12064K70FKEA,1206,Regulator minimum load and rail bleed,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R6,1,100k 0.1%,Vishay,TNPW0805100KBEEA,0805,Auxiliary sense 25 ppm/K,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R7 R9 R11,3,10k 0.1%,Vishay,TNPW080510K0BEEA,0805,Sense dividers 25 ppm/K,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R8,1,270k 0.1%,Vishay,TNPW0805270KBEEA,0805,Low threshold 25 ppm/K,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R10,1,316k 0.1%,Vishay,TNPW0805316KBEEA,0805,High threshold 25 ppm/K,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R12 R14,2,10k 1%,Vishay,CRCW120610K0FKEA,1206,Fault pull-up and enable pull-down,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R13 R18 R19,3,27k 1%,Vishay,CRCW120627K0FKEA,1206,Enable divider and POR and OV pull-ups,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R3 R16,2,3k3 1%,Vishay,CRCW12063K30FKEA,1206,Gate slew network and key pull-up,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R20 R21,2,100k 1%,Vishay,CRCW1206100KFKEA,1206,Reset delay and boot edge,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R22,1,220k 1%,Vishay,CRCW1206220KFKEA,1206,Release debounce,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R23,1,51R 1%,Vishay,CRCW120651R0FKEA,1206,Unused CS positive input feed pending TI clarification,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+C3 C17 C18,3,100n 50V,TDK,CGA6P2C0G1H104J250AA,1210,C0G 5% pump and logic timing,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA6P2C0G1H104J250AA
+C1 C2 C5 C6 C8 C9 C10 C11 C12 C19,10,100n 50V,TDK,CGA3E2X7R1H104K080AA,0603,X7R 10% bypass and key,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA3E2X7R1H104K080AA
+C4,1,47n 50V,TDK,CGA6M2C0G1H473J200AA,1210,C0G 5% gate slew,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA6M2C0G1H473J200AA
+C7 C13 C14 C15 C16,5,10u 16V,TDK,CGA6M3X7R1C106K200AB,1210,X7R 10% LDO output and local bulk,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA6M3X7R1C106K200AB

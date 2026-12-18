@@ -1,0 +1,5 @@
+Reference,Contact,Net,Land_X_mm,Land_Y_mm
+J1,1,AMP_12,25.050,14.750
+J1,2,AMP_RET,31.550,8.250
+W1,1,AMP_12,11.300,14.750
+W2,1,AMP_RET,45.300,8.250

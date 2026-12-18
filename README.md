@@ -50,6 +50,16 @@ review archive. The [rail calculation](manufacturing/desk-bridge/budget.csv)
 exceeds the Amp drop allocation in both layouts. The
 [review](manufacturing/desk-bridge/review.md) keeps fabrication and power on hold.
 
+## POWER-01 amplifier branch
+
+The [amp supply study](manufacturing/power-path/README.md) separates the
+amplifier current from the signal dock. It includes two layouts, three
+routed boards, keyed seats, a [parts list](manufacturing/power-path/assembly.csv)
+and a separate [protection schematic](manufacturing/power-path/protection/README.md).
+Both spans meet the calculated DC allocation only with a revised interface
+and unverified contacts. The protection design fails a short-circuit
+simulation. [Fabrication and power remain on hold](manufacturing/power-path/review.md).
+
 ## First build
 
 Start with one [U-Case 1 rail kit](manufacturing/u-case/README.md) and an unpowered Core. The [supplier comparison](manufacturing/u-case/sourcing.md) includes the exact order code, competing extrusions, sheet suppliers and sample quote requests for PCBWay and JLC3DP. Print the ends, tray, button and dial. Use the [three test pieces](manufacturing/u-case/README.md) before committing to a full run.

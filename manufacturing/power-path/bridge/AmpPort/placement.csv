@@ -1,0 +1,11 @@
+Reference,Part,Side,X_mm,Y_mm,Rotation_deg,Fit
+J1,ClampPort,Top,28.300,11.500,0,Bare
+H1,Hole3.4,Top,20.800,3.900,0,Bare
+H2,Hole2.4,Top,35.800,19.100,0,Bare
+H7,Hole2.4,Top,19.700,19.100,0,Bare
+W1,Terminal,Top,11.300,14.750,0,Bare
+W2,Terminal,Top,45.300,8.250,0,Bare
+H3,Hole2.85,Top,2.300,3.000,0,Bare
+H4,Hole2.85,Top,54.300,3.000,0,Bare
+H5,Hole2.85,Top,2.300,20.000,0,Bare
+H6,Hole2.85,Top,54.300,20.000,0,Bare

@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "Guard")(type "KiCad")(uri "${KIPRJMOD}/Guard.kicad_sym")(options "")(descr "Unda22 P1"))
+)

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1485 1050">
+  <title>AMP contact interface 01 • Keyed cold fixture</title>
+  <desc>Installed AmpPort rear and mating bridge front with mirrored Y, axial section through a single joint, guide and bore locations and true-size inspection patterns.</desc>
+  <style>
+    text { font: 17px 'Segoe UI',sans-serif; fill:#152d40 }
+    .title {font-size:32px;font-weight:700}
+    .heading {font-size:21px;font-weight:700}
+    .label {font-size:16px;font-weight:600}
+    .small {font-size:15px}
+    .mono {font: 17px Consolas, monospace}
+    .ref {font-size:16px;font-weight:700;fill:#a12819}
+    .datum {stroke:#4c6e81;stroke-width:1;stroke-dasharray:5 4;fill:none}
+    .line {stroke:#2c4757;stroke-width:1.4;fill:none}
+    .panel {fill:#f6f9fb;stroke:#c2d0d8}
+    .pcb {fill:#d9eae4;stroke:#214e49;stroke-width:1.5}
+    .metal {fill:#dac18c;stroke:#755c30;stroke-width:1.5}
+    .steel {fill:#bdcbd1;stroke:#435a64;stroke-width:1.5}
+    .hole {fill:white;stroke:#244153;stroke-width:.1}
+    .key {fill:#4f7696;stroke:#183950;stroke-width:.08}
+    .positive {fill:#efb080;stroke:#943712;stroke-width:.10}
+    .return {fill:#a9cee2;stroke:#265370;stroke-width:.10}
+  </style>
+  <defs>
+    <g id="pattern">
+      <circle class="positive" cx="-3.25" cy="3.25" r="3.75"/>
+      <circle class="return" cx="3.25" cy="-3.25" r="3.75"/>
+      <circle class="hole" cx="-3.25" cy="3.25" r="1.8"/>
+      <circle class="hole" cx="3.25" cy="-3.25" r="1.8"/>
+      <circle class="hole" cx="-7.5" cy="-7.6" r="1.7"/>
+      <circle class="hole" cx="7.5" cy="7.6" r="1.2"/>
+      <circle class="hole" cx="-8.6" cy="7.6" r="1.2"/>
+    </g>
+    <g id="w">
+      <circle r="1.6" class="positive"/><circle r=".75" class="hole"/>
+    </g>
+    <g id="ear"><circle r="1.425" class="hole"/></g>
+    <g id="labels">
+      <text x="-48.75" y="54.75" text-anchor="middle" class="label">1</text>
+      <text x="48.75" y="-42.75" text-anchor="middle" class="label">2</text>
+    </g>
+  </defs>
+  <rect width="1485" height="1050" fill="white"/>
+  <text x="42" y="57" class="title">Amp power joint   /   01</text>
+  <text x="477" y="55" class="heading">AP-01   ×   AD-01  or  AR-01</text>
+  <text x="1444" y="54" text-anchor="end" class="ref">HOLD    •    ISOLATED COLD FIXTURE ONLY</text>
+  <path class="line" d="M42 79H1443"/>
+  <text x="44" y="119" class="heading">A   /   AmpPort F.Cu   ·   installed rear   ·   3:1</text>
+  <text x="965" y="119" class="heading">B   /   Bridge F.Cu   ·   3:1</text>
+  <g transform="translate(490 334)">
+    <g transform="scale(15)">
+      <rect x="-28.3" y="-11.5" width="56.6" height="23" fill="#edf6f1" stroke="#214e49" stroke-width=".10"/>
+      <path d="M-17 3.25H-3.25" stroke="#f3ceaf" stroke-width="3.6"/>
+      <path d="M17 -3.25H3.25" stroke="#c7dce9" stroke-width="3.6"/>
+      <use href="#pattern"/>
+      <use href="#w" x="-17" y="3.25"/>
+      <circle class="return" cx="17" cy="-3.25" r="1.6"/><circle class="hole" cx="17" cy="-3.25" r=".75"/>
+      <use href="#ear" x="-26" y="-8.5"/><use href="#ear" x="26" y="-8.5"/>
+      <use href="#ear" x="-26" y="8.5"/><use href="#ear" x="26" y="8.5"/>
+      <circle class="key" cx="-7.5" cy="-7.6" r="1.5"/>
+      <circle class="key" cx="7.5" cy="7.6" r="1"/>
+      <circle class="key" cx="-8.6" cy="7.6" r="1"/>
+    </g>
+    <path class="datum" d="M-435 0H435M0 -180V180"/>
+    <use href="#labels"/>
+  </g>
+  <text x="151" y="212" class="label">Ø3.00 guide</text>
+  <path class="line" d="M263 207H334L354 220"/>
+  <text x="693" y="455" class="label">Ø2.00 guide</text>
+  <path class="line" d="M621 448H684"/>
+  <text x="151" y="455" class="label">Ø2.00 guide H7</text>
+  <path class="line" d="M285 448H341"/>
+  <text x="131" y="389" class="label">W1   +</text>
+  <text x="782" y="291" class="label">W2   R</text>
+  <text x="391" y="474" class="ref">1   AMP_12</text>
+  <text x="526" y="205" class="label">2   AMP_RET</text>
+  <path class="line" d="M152 256h75m-8 -6l8 6 -8 6M152 256v48m-6 -8l6 8 6 -8"/>
+  <text x="236" y="261" class="label">+X</text>
+  <text x="162" y="305" class="label">+Y</text>
+  <g transform="translate(1197 334)">
+    <rect x="-225" y="-150" width="450" height="300" class="pcb"/>
+    <path class="datum" d="M-236 0H236M0 -166V166"/>
+    <use href="#pattern" transform="scale(15 -15)"/>
+    <text x="-48.75" y="-42.75" text-anchor="middle" class="label">1</text>
+    <text x="48.75" y="54.75" text-anchor="middle" class="label">2</text>
+    <text x="-205" y="-45" class="ref">+12</text>
+    <text x="151" y="54" class="label">RET</text>
+    <text x="-207" y="121" class="label">Ø3.40</text>
+    <text x="148" y="-109" class="label">Ø2.40</text>
+    <text x="-206" y="-109" class="label">Ø2.40</text>
+    <text x="-99" y="-109" class="small">H7 / H8</text>
+  </g>
+  <text x="972" y="513" class="small">Local crop. Turn B 180° about X to face A.</text>
+  <text x="65" y="538" class="small">56.60 × 23.00    /    Four Ø2.85 ears on 52 × 17    /    W at X ±17    /    W holes Ø1.50</text>
+  <path class="line" d="M42 560H1443"/>
+  <text x="44" y="602" class="heading">C   /   Cut through one pole   ·   3:1</text>
+  <text x="771" y="602" class="heading">D   /   Local coordinates from joint center   ·   mm</text>
+  <g transform="translate(322 670)">
+    <path class="pcb" d="M-128 0H-27V24H-128ZM27 0H128V24H27ZM-128 144H-27V168H-128ZM27 144H128V168H27Z"/>
+    <path class="metal" d="M-37.5 24H-22.5V144H-37.5ZM22.5 24H37.5V144H22.5Z"/>
+    <path class="steel" d="M-45 -19.5H45V0H22.5V75H-22.5V0H-45ZM-45 187.5H45V168H22.5V93H-22.5V168H-45Z"/>
+    <path d="M-128 171.075H-63V265.575H-128ZM63 171.075H128V265.575H63Z" fill="#92b1c6" stroke="#335a70"/>
+    <path d="M-56.25 23H-27M27 23H56.25M-56.25 145H-27M27 145H56.25" stroke="#b25a23" stroke-width="3"/>
+    <path class="datum" d="M0 -36V261"/>
+    <path class="line" d="M-144 24H-51M-144 144H-51M-134 24V144m-5 -112l5 -8 5 8m-10 104l5 8 5 -8"/>
+  </g>
+  <text x="74" y="747" class="label">8.00 gap</text>
+  <text x="74" y="771" class="small">±0.127</text>
+  <text x="473" y="687" class="label">Bridge 1.60</text>
+  <text x="473" y="735" class="label">SW5 brass • M3 through</text>
+  <path class="line" d="M364 731H457M345 754H457"/>
+  <text x="473" y="760" class="small">1.20 nominal tip gap</text>
+  <text x="473" y="831" class="label">Port 1.60</text>
+  <text x="473" y="862" class="small">Relief 0.30 × 44 between ear supports</text>
+  <text x="473" y="888" class="label">PEEK 6.60 at ears</text>
+  <text x="473" y="914" class="small">Ø8.40 through well</text>
+  <text x="74" y="652" class="small">M3 × 5</text>
+  <path class="line" d="M140 646H236L272 659"/>
+  <text x="74" y="965" class="small">Threads and coatings omitted. Both screw heads can be live.</text>
+  <text x="773" y="643" class="label">Feature</text>
+  <text x="1006" y="643" class="label">A (X, Y)</text>
+  <text x="1233" y="643" class="label">B (X, Y)</text>
+  <path class="datum" d="M772 656H1443M772 818H1443"/>
+  <text x="773" y="682">1   Feed</text><text class="mono" x="1006" y="682">−3.25, +3.25</text><text class="mono" x="1233" y="682">−3.25, −3.25</text>
+  <text x="773" y="713">2   Return</text><text class="mono" x="1006" y="713">+3.25, −3.25</text><text class="mono" x="1233" y="713">+3.25, +3.25</text>
+  <text x="773" y="744">Ø3.40 NPTH</text><text class="mono" x="1006" y="744">−7.50, −7.60</text><text class="mono" x="1233" y="744">−7.50, +7.60</text>
+  <text x="773" y="775">Ø2.40 NPTH</text><text class="mono" x="1006" y="775">+7.50, +7.60</text><text class="mono" x="1233" y="775">+7.50, −7.60</text>
+  <text x="773" y="806">Ø2.40 H7 / H8</text><text class="mono" x="1006" y="806">−8.60, +7.60</text><text class="mono" x="1233" y="806">−8.60, −7.60</text>
+  <text x="773" y="846" class="label">Contact details at 1:1</text>
+  <text x="773" y="876" class="small">Ø3.60 PTH, Ø7.50 land</text>
+  <text x="773" y="901" class="small">Ø7.70 mask, no paste</text>
+  <text x="773" y="926" class="small">Both outer faces exposed</text>
+  <use href="#pattern" transform="translate(1088 882) scale(5)"/>
+  <use href="#pattern" transform="translate(1234 882) scale(5 -5)"/>
+  <text x="1088" y="954" text-anchor="middle" class="label">A</text>
+  <text x="1234" y="954" text-anchor="middle" class="label">B</text>
+  <path class="line" d="M1320 882H1420M1320 875V889M1420 875V889"/>
+  <text x="1370" y="915" text-anchor="middle" class="label">20 mm</text>
+  <path class="line" d="M42 986H1443"/>
+  <text x="42" y="1019" class="small">Unda22 Hardware   /   AMP interface 01   /   2026-12-18   /   A4 landscape at 100%   /   Verify scale before comparison</text>
+  <text x="1443" y="1019" text-anchor="end" class="small">Limits and assembly in README.md</text>
+</svg>

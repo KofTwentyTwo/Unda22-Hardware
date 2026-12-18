@@ -25,6 +25,11 @@ python3 tools/build_review.py
 python3 -m unittest discover -s manufacturing/desk-bridge/source
 python3 -m unittest discover -s manufacturing/desk-bridge/inspection
 python3 manufacturing/desk-bridge/source/kit.py --build
+python3 -m unittest discover -s manufacturing/power-path/bridge/source
+python3 -m unittest discover -s manufacturing/power-path/protection
+python3 -m unittest discover -s manufacturing/power-path/inspection
+python3 -m unittest discover -s manufacturing/power-path/checks
+python3 manufacturing/power-path/checks/kit.py --build
 work=$(mktemp -d)
 cc -std=c11 -Wall -Wextra -Werror -fanalyzer firmware/common/panel.c firmware/tests/panel_test.c -o "$work/panel"
 "$work/panel"

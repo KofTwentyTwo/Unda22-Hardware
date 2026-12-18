@@ -1,0 +1,1 @@
+(fp_lib_table(version 7)(lib(name "AmpPath")(type "KiCad")(uri "${KIPRJMOD}/AmpPath.pretty")(options "")(descr "Amp study")))

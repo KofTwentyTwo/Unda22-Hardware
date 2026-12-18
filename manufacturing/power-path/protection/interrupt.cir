@@ -1,0 +1,47 @@
+Unda22 P1 and P1.1 interruption stress, imposed conductance ramp and surrogate clamp curves
+* SPDX-License-Identifier: CERN-OHL-P-2.0
+.include case.inc
+Vline line 0 12.45
+* Hypothetical limiter between bulk and F7 in source sensitivity cases only.
+Vlimit ceiling 0 PWL(0 {burst} {10u+overshoot} {burst} {10.01u+overshoot} 4 500u 4)
+Bsource 0 bus I=min(v(ceiling),max(0,(v(line)-v(bus))/0.020))
+Rbulk bus cap {esr}
+Cbulk cap 0 {bus_cap}
+Rf7 bus j7 42.9m
+Rsh j7 lead 10.2m
+Lin lead raw {linp}
+Cin raw 0 100n
+* 15.9 V intercept, 21.5 V at tvs_a. No claim outside vendor waveform.
+Btvs raw 0 I=max(0,(v(raw)-15.9)*tvs_a/5.6)
+* D2 forward sensitivity 5 V at 100 A for P1.1 only.
+Bnegative 0 raw I=tvs_a>100 ? max(0,(-v(raw)-0.7)/0.043) : 0
+Vgate ctl 0 PWL(0 1 {10u+lag} 1 {10u+lag+opening} 0 500u 0)
+Bswitch raw prot I=v(ctl)*v(raw,prot)/4m
+* Linearized freewheel diode. Check negative swing against U1 OUT.
+Bfree 0 free I=max(0,(-v(free)-knee)/rd)
+Ldiode free prot {stray}
+C13 prox 0 {proximal}
+Rprox prot prox {prox_esr}
+Lout prot link {loutp}
+Rloop link rail {loop_r}
+Rlocal rail store 20m
+Clocal store 0 {local}
+Rload rail 0 7.7
+Vevent fault 0 PWL(0 0 10u 0 10.1u 1 150u 1 150.1u 0)
+Vammeter shorted 0 0
+Bfault rail shorted I=v(fault)*v(rail)/fault_r
+.options method=gear reltol=1e-5
+.tran 10n 500u 0 {dt}
+.meas tran kpmin MIN v(j7)
+.meas tran kmmin MIN v(lead)
+.meas tran faultpk MAX i(Vammeter)
+.meas tran j7pk MAX i(Lin)
+.meas tran rawpk MAX v(raw)
+.meas tran rawmin MIN v(raw)
+.meas tran protmin MIN v(prot)
+.meas tran freepk MAX i(Ldiode)
+.meas tran fwdpk MAX i(Lout)
+.meas tran emptied FIND v(rail) AT=150u
+.meas tran restored FIND v(raw) AT=500u
+.meas tran residual FIND v(rail) AT=500u
+.end

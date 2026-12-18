@@ -1,0 +1,8 @@
+Variant,Design,Quantity,Source,Status
+Desk,AmpDesk,1,bridge/AmpDesk/BOM.csv,hold
+Rack,AmpRack,1,bridge/AmpRack/BOM.csv,hold
+Both,AmpPort,2,bridge/AmpPort/BOM.csv,hold
+Both,970080354,4,interfaces/BOM.csv,hold
+Both,SSHS-M3-5,8,interfaces/BOM.csv,hold
+Both,SSHS-M2.5-6-SD,8,interfaces/BOM.csv,hold
+Both,SEAT-01,2,interfaces/BOM.csv,hold

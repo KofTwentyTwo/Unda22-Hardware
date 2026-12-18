@@ -1,0 +1,9 @@
+Reference,Part,Side,X_mm,Y_mm,Rotation_deg,Fit
+J1,ClampBridge,Top,15.000,10.000,0,Bare
+H1,Hole3.4,Top,7.500,17.600,0,Bare
+H2,Hole2.4,Top,22.500,2.400,0,Bare
+H7,Hole2.4,Top,6.400,2.400,0,Bare
+J2,ClampBridge,Top,235.000,10.000,0,Bare
+H3,Hole3.4,Top,227.500,17.600,0,Bare
+H4,Hole2.4,Top,242.500,2.400,0,Bare
+H8,Hole2.4,Top,226.400,2.400,0,Bare

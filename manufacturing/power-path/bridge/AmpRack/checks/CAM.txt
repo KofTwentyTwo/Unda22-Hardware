@@ -1,0 +1,6 @@
+AmpRack 01 | KiCad 9.0.8+dfsg-1 and Gerbonara 1.6.3
+250 x 20 mm centerline, FR4, ENIG, 105 um Cu on both faces. Bare only.
+4 plated and 6 nonplated bores. Verified centers, tools, pads, X2 pin identities, mask and placement.
+12 rail strokes verified by net, layer, width and endpoints. Minimum nominal clearance to centered key or head 0.550 mm.
+2 Excellon G90 post-header advisories. Absolute metric mode precedes all drill positions.
+Supplier preview, legend review, plated finish, electrical contact and physical fit remain open. HOLD. No power.
