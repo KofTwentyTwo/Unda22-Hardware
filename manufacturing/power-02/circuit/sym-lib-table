@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "Cut")(type "KiCad")(uri "${KIPRJMOD}/Cut.kicad_sym")(options "")(descr "Unda22 P2"))
+)

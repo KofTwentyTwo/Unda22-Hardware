@@ -1,0 +1,161 @@
+Unda22 POWER-02 split link fault and load sensitivities
+* SPDX-License-Identifier: CERN-OHL-P-2.0
+* All returns are lumped into each series path. No chassis current.
+.include case.inc
+Vsource src 0 {vin}
+* An optional extra receiver hold-up branch is a sensitivity only.
+Bsource 0 bus I=min(4,max(0,(v(src)-v(bus))/20m))
+Rbulk bus store {esr}
+Cbulk store 0 564u
+Rf7 bus j7 42.9m
+Lfeed j7 raw {lin}
+Baux raw 0 I={aux}*min(1,max(0,v(raw)))
+Cin raw 0 100n
+Btvs raw 0 I=max(0,(v(raw)-15.9)*233/5.6)
+Bneg 0 raw I=max(0,(-v(raw)-0.7)/0.043)
+* Q1 and Q2 in conduction until a delayed upstream disconnect.
+* A forward supply surrogate, no ideal diode credit on any transient.
+Bup raw prot I=v(enable)*v(raw,prot)/{rup}
+Rbleed prot 0 4.7k
+Rprox prot feed {rprox}
+Cprox feed 0 {cprox}
+Bfree3 0 p3 I=max(0,(-v(p3)-{knee})/{rd})
+Ld3 p3 prot {stray}
+Cp3 p3 0 1n
+R3x p3 0 1meg
+* The shunt is between the local reservoir and fast pair. Kelvin probes
+* exclude lead inductance and include only resistance in the detector.
+Rsh prot km {rsh}
+Ckm km 0 20p
+Ccut cut 0 50p
+Csw sw 0 50p
+Lsh km cut {lsh}
+Lcin cut ci {esl}
+Rcin ci ci1 {damp}
+Ccin ci1 0 {snub}
+* Common-source Q3 and Q4, intrinsic diodes from TS out to both drains.
+Bq3 cut ts I=v(act)*v(cut,ts)/{ron}
+Bq4 ts sw I=v(act)*v(ts,sw)/{ron}
+Cq3 cut ts {coss}
+Cq4 ts sw {coss}
+Bbody3 ts cut I=max(0,(v(ts,cut)-0.65)/8m)
+Bbody4 ts sw I=max(0,(v(ts,sw)-0.65)/8m)
+Rfloat ts 0 100meg
+Lts ts cg {tsesl}
+Rts cg cg1 100m
+Cts cg1 0 {ctsn}
+Lcout sw co {esl}
+Rcout co co1 {damp}
+Ccout co1 0 {snub}
+Bfree4 0 p4 I=max(0,(-v(p4)-{knee})/{rd})
+Lcl sw scl {ls}
+Bcl scl 0 I={clamp}*(max(0,(v(scl)-15.9)*233/5.6)-max(0,(-v(scl)-0.7)/0.043))
+Cdcl scl 0 1n
+Ld4 p4 sw {stray}
+Cp4 p4 0 1n
+R4x p4 0 1meg
+* Separate contact-end faults, including lumped round-trip interconnect.
+L1 sw out1 {choke}
+Rw1 out1 tx {rw}
+Lspan tx center {lspan}
+Rspan center rx {rspan}
+* TVS and terminal bypass each side. Lumped pin loop inductance.
+Ltx tx itx {ls}
+Lrx rx irx {ls}
+Btx itx 0 I=max(0,(v(itx)-15.9)*233/5.6)-max(0,(-v(itx)-0.7)/0.043)
+Brx irx 0 I=max(0,(v(irx)-15.9)*233/5.6)-max(0,(-v(irx)-0.7)/0.043)
+Cdtx itx 0 1n
+Cdrx irx 0 1n
+Cpad1 tx 0 50p
+Cpad2 rx 0 50p
+Cpad3 load 0 50p
+Lbtx tx tt {lesl}
+Lbrx rx tr {lesl}
+Rct tt bt 20m
+Rcr tr br 20m
+Ctx bt 0 {tap}
+Crx br 0 {tap}
+Rout sw 0 100k
+Rrecv load 0 10k
+L2 rx out2 {choke2}
+Rw2 out2 load {rw2}
+Bfree5 0 p5 I=max(0,(-v(p5)-{knee})/{rd})
+Ld5 p5 load {stray}
+Cp5 p5 0 1n
+R5x p5 0 1meg
+Rdam load buffer {rbuf}
+Cdam buffer 0 {cbuf}
+Llocal load barrel {lesl}
+Rlocal barrel recv {rload}
+Clocal recv 0 {cap}
+Ruse load 0 {use}
+* Thermal soak is out of scope. Load variation is an additional current sink.
+Vdemand demand 0 PWL(0 0 {start} 0 {start+rise} {step} {start+rise+hold} {step} {start+2*rise+hold} 0)
+Buse load 0 I=v(demand)*min(1,max(0,v(load)))
+* Internal and receiver faults. A periodic current is drawn in parallel with Ruse.
+Iperiodic load 0 SIN(0 {sine} {hz} {start})
+Vevent event 0 PWL(0 0 {start} 0 {start+edge} {fault} {start+hold} {fault} {start+hold+edge} 0)
+Vamm shorted 0 0
+Bfault @FAULT@ shorted I=v(event)*v(@FAULT@)/{rf}
+* Deliberately include signal acquisition, latch, gate-drive delay and
+* finite conductance fall time. Require a sustained sense overdrive.
+Ctimer timer 0 1u
+Rtimer timer 0 1g
+Bdetect det 0 V=min(1,max(0,(((v(prot,km)+{pickup}*v(km,cut)/{lsh})/{rsh})-{trip})/0.001))
+Btimer 0 timer I=v(timer)>{lag}*1e6 ? 1 : v(det)-(1-v(det))*min(2,100*v(timer))
+Bact act 0 V=max({stuck},min(1,max(0,1-(v(timer)*1u-{lag})/{fall})))
+Ben enable 0 V=min(1,max(0,1-(v(timer)*1u-{lag}-{up_lag})/0.5u))
+.options method=gear reltol=1e-4 abstol=1e-9
+.tran 20n {endtime} 0 {dt}
+.meas tran energyd11 INTEG par('v(scl)*max(0,v(scl)-15.9)*233/5.6*{clamp}')
+.meas tran jlow MIN v(j7)
+.meas tran jhigh MAX v(j7)
+.meas tran tspeak MAX par('abs(v(cg,cg1))/0.1')
+.meas tran cpeak MAX par('abs(v(recv,barrel))/{rload}')
+.meas tran linkhi MAX i(Lspan)
+.meas tran linklo MIN i(Lspan)
+.meas tran tshi MAX v(ts)
+.meas tran clpk MAX i(Lcl)
+.meas tran txpos MAX i(Ltx)
+.meas tran rxpos MAX i(Lrx)
+.meas tran inpk MAX i(Lfeed)
+.meas tran shpk MAX i(Lsh)
+.meas tran faultpk MAX i(Vamm)
+.meas tran l1pk MAX i(L1)
+.meas tran l1neg MIN i(L1)
+.meas tran l2pk MAX i(L2)
+.meas tran l2neg MIN i(L2)
+.meas tran d4pk MAX i(Ld4)
+.meas tran d5pk MAX i(Ld5)
+.meas tran diffhi MAX par('v(prot)-v(raw)')
+.meas tran difflo MIN par('v(prot)-v(raw)')
+.meas tran rawhi MAX v(raw)
+.meas tran rawlo MIN v(raw)
+.meas tran kpsense MIN par('v(km)-{pickup}*v(km,cut)/{lsh}')
+.meas tran prothi MAX v(prot)
+.meas tran protlo MIN v(prot)
+.meas tran kmlo MIN v(km)
+.meas tran kmhi MAX v(km)
+.meas tran swlo MIN v(sw)
+.meas tran swhi MAX v(sw)
+.meas tran tslo MIN v(ts)
+.meas tran q3hi MAX par('v(cut)-v(ts)')
+.meas tran q4hi MAX par('v(sw)-v(ts)')
+.meas tran inhi MAX v(cut)
+.meas tran loadlo MIN v(load)
+.meas tran loadhi MAX v(load)
+.meas tran txlo MIN v(tx)
+.meas tran txhi MAX v(tx)
+.meas tran rxlo MIN v(rx)
+.meas tran rxhi MAX v(rx)
+.meas tran txdhi MAX v(itx)
+.meas tran rxdhi MAX v(irx)
+.meas tran endgate FIND v(act) AT={endtime-0.1u}
+.meas tran timeon INTEG v(act) FROM={start} TO={endtime}
+.meas tran peakwait MAX v(timer)
+.meas tran shneg MIN i(Lsh)
+.meas tran scpeak MAX par('abs(v(co,co1))/{damp}')
+.meas tran sicpeak MAX par('abs(v(ci,ci1))/{damp}')
+.meas tran endload FIND v(load) AT={endtime-0.1u}
+.meas tran faultenergy INTEG par('v(@FAULT@)*i(Vamm)') FROM={start} TO={endtime}
+.end

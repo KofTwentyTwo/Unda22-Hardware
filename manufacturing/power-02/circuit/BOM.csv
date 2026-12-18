@@ -1,0 +1,47 @@
+Refs,Quantity,Value,Manufacturer,MPN,Package,Function,Source
+U1,1,LM74900-Q1,Texas Instruments,LM74900QRGERQ1,RGE-24,Reverse control and OV load disconnect,https://www.ti.com/lit/ds/symlink/lm74910-q1.pdf
+U2,1,INA301A3,Texas Instruments,INA301A3IDGKR,DGK-8,100 V/V current monitor and latched trip,https://www.ti.com/lit/ds/symlink/ina301.pdf
+U3,1,TPS7B6950-Q1,Texas Instruments,TPS7B6950QDBVRQ1,DBV-5,Always on 5 V control rail,https://www.ti.com/lit/ds/symlink/tps7b69-q1.pdf
+U4,1,SN74HCS74,Texas Instruments,SN74HCS74PWR,PW-14,Manual edge and asynchronous shutdown,https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf
+U5 U10 U11,3,TPS3808G01,Texas Instruments,TPS3808G01DBVR,DBV-6,Logic reset and ramp delay and driver supply trip,https://www.ti.com/lit/ds/symlink/tps3808.pdf
+U6,1,TPS3700,Texas Instruments,TPS3700DDCR,DDC-6,Input window detector,https://www.ti.com/lit/ds/symlink/tps3700.pdf
+U7,1,SN74HCS08,Texas Instruments,SN74HCS08PWR,PW-14,Schmitt debounce and direct fault interlock,https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf
+U8,1,LTC7001,Analog Devices,LTC7001IMSE#PBF,MSE-10 + EP,Common-source fast gate drive,https://www.analog.com/media/en/technical-documentation/data-sheets/ltc7001.pdf
+U9,1,TPS7A1601,Texas Instruments,TPS7A1601DGNR,DGN-8 + EP,Independent VDRV regulator,https://www.ti.com/lit/ds/symlink/tps7a16.pdf
+Q1 Q2 Q3 Q4,4,CSD17573Q5B,Texas Instruments,CSD17573Q5B,SON 5x6,Common drains at MID and common sources at TS,https://www.ti.com/lit/ds/symlink/csd17573q5b.pdf
+D1 D9,2,BAS16,Nexperia,"BAS16,215",SOT-23,Control isolation and silicon bootstrap precharge,https://assets.nexperia.com/documents/data-sheet/BAS16.pdf
+D2 D7 D8 D11,4,5.0SMDJ13A,Littelfuse,5.0SMDJ13A,SMC,Unidirectional transient clamps at RAW TX RX SW_OUT,https://www.littelfuse.com/assetdocs/littelfuse_tvs_diode_5_0smdj_datasheet.pdf?assetguid=2b2f4a8c-2e81-4894-8d41-3d748bb79e68
+D3 D4 D5,3,STPS60L45CW,STMicroelectronics,STPS60L45CW,TO-247,Dual freewheel live cathodes PROT SW_OUT LOAD,https://www.st.com/resource/en/datasheet/stps60l45c.pdf
+D6 D10,2,PMEG4010CEJ,Nexperia,"PMEG4010CEJ,115",SOD323F,Gate supply isolation and OUT to IN reverse clamp,https://assets.nexperia.com/documents/data-sheet/PMEG4010CEJ.pdf
+L1,1,6u8 20%,Würth Elektronik,7443640680B,WE-HCF 2818,Switched end of bridge,https://www.we-online.com/components/products/datasheet/7443640680B.pdf
+L2,1,6u8 15%,Würth Elektronik,7443640680,WE-HCF 2818,Receiver end of bridge,https://www.we-online.com/components/products/datasheet/7443640680.pdf
+S1,1,ARM NO,Omron,B3U-1000P,3x2.5 SMT,Local fixture arming only,https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf
+R1,1,10m 0.1%,Vishay,WSK2512R0100BEA,2512 4-terminal,Kelvin current shunt 1 W,https://www.vishay.com/docs/30108/wsk2512.pdf
+R2,1,20k 0.1%,Vishay,TNPW080520K0BEEA,0805,Series LIMIT 25 ppm/K,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R24,1,866R 0.1%,Vishay,TNPW0805866RBEEA,0805,Series LIMIT trim 25 ppm/K,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R15,1,470R 1%,Vishay,CRCW1206470RFKEA,1206,Key current,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R4,1,470R 1%,Vishay,CRCW2010470RFKEF,2010,Limit control reservoir charging,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R5 R17,2,4k7 1%,Vishay,CRCW12064K70FKEA,1206,Regulator minimum load and rail bleed,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R6,1,100k 0.1%,Vishay,TNPW0805100KBEEA,0805,Logic rail sense 25 ppm/K,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R7 R9 R11 R29 R31,5,10k 0.1%,Vishay,TNPW080510K0BEEA,0805,Monitor and VDRV feedback dividers 25 ppm/K,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R8,1,270k 0.1%,Vishay,TNPW0805270KBEEA,0805,Low threshold 25 ppm/K,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R10,1,316k 0.1%,Vishay,TNPW0805316KBEEA,0805,High threshold 25 ppm/K,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R12 R14 R25 R35,4,10k 1%,Vishay,CRCW120610K0FKEA,1206,Fault pull-up and ramp divider and LOAD bleed,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R13,1,15k 1%,Vishay,CRCW120615K0FKEA,1206,Slow enable divider,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R18 R19,2,27k 1%,Vishay,CRCW120627K0FKEA,1206,POR and OV pull-ups,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R3 R16,2,3k3 1%,Vishay,CRCW12063K30FKEA,1206,Gate slew network and key pull-up,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R20 R21 R34,3,100k 1%,Vishay,CRCW1206100KFKEA,1206,Reset delay and BOOT and SW_OUT bleed,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R22,1,220k 1%,Vishay,CRCW1206220KFKEA,1206,Release debounce,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R23,1,51R 1%,Vishay,CRCW120651R0FKEA,1206,Unused CS positive input feed pending TI clarification,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R26,1,1k 1%,Vishay,CRCW12061K00FKEA,1206,INP divider upper,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R27,1,1k5 1%,Vishay,CRCW12061K50FKEA,1206,INP divider lower,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R28,1,210k 0.1%,Vishay,TNPW0805210KBEEA,0805,VDRV sense upper 25 ppm/K,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R30,1,75k 0.1%,Vishay,TNPW080575K0BEEA,0805,VDRV feedback upper 25 ppm/K,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R32 R38,2,200R 1%,Vishay,CRCW2512200RFKEG,2512,Parallel gate regulator charging limit,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R33,1,10R 1%,Vishay,CRCW120610R0FKEA,1206,LTC7001 pull-up only,https://www.vishay.com/docs/20035/dcrcwe3.pdf
+R36 R37 R39,3,100m 1%,Vishay,WSL2512R1000FEA,2512,Series damping at CUT_IN SW_OUT TS,https://www.vishay.com/docs/30100/wsl.pdf
+C3 C17 C18 C26 C27 C31,6,100n 50V,TDK,CGA6P2C0G1H104J250AA,1210,C0G 5% pump and logic timing and TX RX bypass and TS damping,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA6P2C0G1H104J250AA
+C1 C2 C5 C6 C8 C9 C10 C11 C12 C19 C24 C25,12,100n 50V,TDK,CGA3E2X7R1H104K080AA,0603,X7R 10% bypass and key,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA3E2X7R1H104K080AA
+C4,1,47n 50V,TDK,CGA6M2C0G1H473J200AA,1210,C0G 5% gate slew,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA6M2C0G1H473J200AA
+C7 C13 C14 C15 C16 C21 C22,7,10u 16V,TDK,CGA6M3X7R1C106K200AB,1210,X7R 10% V5 and PROT and VDRV,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA6M3X7R1C106K200AB
+C20 C23 C28 C29 C30,5,1u 50V,TDK,CGA6L2X7R1H105K160AA,1210,X7R 10% gate supply and RC damping and bootstrap,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA6L2X7R1H105K160AA

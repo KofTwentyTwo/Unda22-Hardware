@@ -99,6 +99,16 @@ fails a simulated short. Keep every source and load disconnected. The
 [decision record](../manufacturing/power-path/review.md) covers only the
 new passive variants and the electrically separate schematic study.
 
+## Separate POWER-02 study
+
+[POWER-02](../manufacturing/power-02/README.md) retains the earlier passive
+bridge as a calculation input. Its new active disconnect, control and
+receiver studies have independent [holds](../manufacturing/power-02/review.md).
+The schematic passes ERC. An internal short exceeds device limits and normal
+demand can trip the branch. No active board, approved standalone input or
+safe shared supply is available. Keep J7 empty. A probe that confirms DC
+loss on a passive fixture cannot qualify the amplifier.
+
 ## Remaining product work
 
 Core still needs a DAC, USB interface, hardware DC fault supervisor, sequenced

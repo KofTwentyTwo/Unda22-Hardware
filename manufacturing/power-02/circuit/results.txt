@@ -1,0 +1,9 @@
+AmpCut P2 / KiCad 9.0.8 / regenerated project matches
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+327 pins, 54 named nets, 103 references including 4 electrical boundaries
+99 populated items, values, manufacturers, MPNs, packages, functions and source URLs
+Schematic checks only. HOLD fabrication and power.

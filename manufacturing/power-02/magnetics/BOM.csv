@@ -1,0 +1,3 @@
+Refs,Quantity,Module,Pin1,Pin2,Pin3,Manufacturer,MPN,Package,L_uH,Tolerance_pct,DCR20_max_mOhm,IR50K_A,Isat10_typ_A,Isat30_typ_A,Source
+L1,1,Power,SW_OUT,TX,Isolated support,Würth Elektronik,7443640680B,WE-HCF 2818 SMT,6.8,20,0.97,47.5,31.9,36.3,https://www.we-online.com/components/products/datasheet/7443640680B.pdf
+L2,1,Amp,RX,LOAD,Isolated support,Würth Elektronik,7443640680,WE-HCF 2818 SMT,6.8,15,2.64,30,49.8,55,https://www.we-online.com/components/products/datasheet/7443640680.pdf

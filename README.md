@@ -60,6 +60,13 @@ Both spans meet the calculated DC allocation only with a revised interface
 and unverified contacts. The protection design fails a short-circuit
 simulation. [Fabrication and power remain on hold](manufacturing/power-path/review.md).
 
+## POWER-02 interruption study
+
+The [new schematic and analysis](manufacturing/power-02/README.md) test the
+Amp branch under shorts and rapidly changing loads. The circuit fails
+both. The [candidate BOM](manufacturing/power-02/circuit/BOM.csv) is for
+review only. Keep fabrication and power [on hold](manufacturing/power-02/review.md).
+
 ## First build
 
 Start with one [U-Case 1 rail kit](manufacturing/u-case/README.md) and an unpowered Core. The [supplier comparison](manufacturing/u-case/sourcing.md) includes the exact order code, competing extrusions, sheet suppliers and sample quote requests for PCBWay and JLC3DP. Print the ends, tray, button and dial. Use the [three test pieces](manufacturing/u-case/README.md) before committing to a full run.
