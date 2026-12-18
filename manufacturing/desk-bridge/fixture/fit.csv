@@ -1,0 +1,44 @@
+nominal_CAD_check,minimum_mm,result_mm
+Bridge insertion past guides,0.250,0.2500
+Bridge power post access to M2 heads,2.400,2.4045
+Bridge power post access to frame,7.400,7.4486
+Carrier to 2.2 mm solder envelope,0.900,0.9000
+Carrier to M2.5 shank,0.175,0.1750
+Carrier to back head,0.250,0.2500
+Inverted rail to bridge screw tops,3.400,3.4000
+Joint path after XY allowance,0.100,0.1000
+Ledge after XY allowance,0.150,0.1500
+Lower joint sweep to window,0.300,0.3000
+Lug to bridge in plan,2.500,2.5000
+Lug to coupon in plan,1.000,1.0000
+M2 back driver to frame,2.150,2.1500
+M2 front driver to frame,7.000,8.7858
+M2 opposing tip separation,1.200,1.2000
+M2 shank to boards,0.200,0.2000
+M2 to DeskBridge tracks,0.600,0.6000
+M2 to DockCoupon tracks,1.200,1.2147
+M2.5 beyond nut,0.400,0.4000
+M2.5 driver incl stops,2.350,2.3631
+M2.5 driver to side rail,3.500,3.5000
+M2.5 head to bridge in plan,8.000,8.0000
+M2.5 head to coupon edge,0.300,0.3000
+M2.5 shank to coupon,0.175,0.1750
+M2.5 shank to frame,0.350,0.3500
+M2.5 tip setback from bench,1.800,1.8000
+Power post access to M2 heads,0.510,0.5147
+Power post access to frame,1.570,1.5750
+Retainer shank to lug,0.300,0.3000
+Retainer tip to boss end,0.200,0.2000
+Shell sweep to M2 heads,0.900,0.9000
+Shell sweep to M2.5 heads,1.000,1.0000
+Shell sweep to bridge,2.300,2.3000
+Shell sweep to bridge solder,1.500,1.5000
+Shell sweep to coupon,0.700,0.7000
+Shell to carrier,0.500,0.5000
+Socket loading to frame,1.600,1.6000
+Spacer to bridge end,0.650,0.6500
+Spacer to connector envelope,0.450,0.4500
+Upper coupon drop to ledge,0.350,0.3500
+Upper joint sweep to rib,0.375,0.3750
+W access to M2 heads,0.610,0.6174
+W access to frame,1.000,1.0000

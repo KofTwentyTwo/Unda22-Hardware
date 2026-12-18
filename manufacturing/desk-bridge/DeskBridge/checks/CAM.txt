@@ -1,0 +1,6 @@
+DeskBridge 01 | 32 x 67.65 mm | 1.60 mm FR4 ENIG | 35 um copper on both sides
+Two top headers, four hold-downs, three optical targets, 44 paste openings, 8 plated and 4 unplated holes.
+Gerbonara compared 82 copper strokes with KiCad by layer, endpoints, width and X2 net.
+Land and mask sizes checked. Minimum 0.30 mm between traces and a centered 4 mm diameter fastener.
+2 Excellon G90 header advisories. All drill diameters and locations matched.
+Manual supplier review, assembled contact inspection, mating and measurements remain open. No power.

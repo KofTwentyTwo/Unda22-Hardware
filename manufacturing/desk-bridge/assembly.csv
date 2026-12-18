@@ -1,0 +1,10 @@
+Item,Quantity,Unit,Make_or_buy,Source,Part,Specification,Status,Drawing
+DB,1,board,fabricate,Unda22,DeskBridge 01,32 x 67.65 x 1.60 mm with 3 optical targets,hold,DeskBridge/fabrication/DeskBridge-job.gbrjob
+DC,2,board,fabricate,Unda22,DockCoupon 01,56.60 x 23 x 1.60 mm identical units,hold,../../hardware/boards/DockCoupon/fabrication/DockCoupon-job.gbrjob
+DB.J1+J2,2,each,buy,Hirose,FX23L-20P-0.5SV8,CL0573-2001-5-00 header tray,hold,https://www.hirose.com/en/product/p/CL0573-2001-5-00
+DC.J1,2,each,buy,Hirose,FX23L-20S-0.5SV,CL0573-2301-9-00 receptacle tray,hold,https://www.hirose.com/en/product/p/CL0573-2301-9-00
+FRAME,1,each,print,Unda22,FRAME-02,PETG 76 x 86 x 24.2 mm,hold,fixture/frame.step
+SPACER,4,each,machine,Unda22,SP-02,Unfilled PEEK diameter 3.40 +/-0.05 x 8.00 +/-0.05 mm M2x0.4 through thread,hold,process.md
+CLAMP,8,each,buy,NBK,SPE-M2-5-LC,PEEK M2x0.4 x 5 mm socket low head,hold,https://www.nbk1560.com/en-US/products/specialscrew/nedzicom/lowsmallheadscrew/SPE-LC/SPE-M2-LC/
+FOOT,8,each,buy,NBK,SSHS-M2.5-8-SD,M2.5x0.45 x 8 mm ultra-low small head,hold,https://www.nbk1560.com/en/products/specialscrew/nedzicom/miniaturescrew/SSHS-SD/SSHS-M2.5-SD/SSHS-M2.5-8-SD/
+NUT,8,each,buy,NBK,SHNS-M2.5,M2.5x0.45 backing nut 5 mm across flats x 2 mm,hold,https://www.nbk1560.com/en/products/specialscrew/nedzicom/miniaturescrew/SHNS/SHNS-M2.5/SHNS-M2.5/

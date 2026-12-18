@@ -75,6 +75,19 @@ and slicer checks after mechanical changes. Only after these reviews, use
 records in version control and create the new stage decisions independently.
 CI verifies the snapshot and never refreshes it.
 
+## Separate DOCK-02 study
+
+The [desktop build](../manufacturing/desk-bridge/README.md) adds one short
+bridge and reuses two copies of the original coupon. Its
+[decision record](../manufacturing/desk-bridge/review.md),
+[fixture](../manufacturing/desk-bridge/fixture/README.md) and
+[inspection procedure](../manufacturing/desk-bridge/inspection/README.md)
+apply only to the two-row desktop assembly. It has its own manifest.
+The [route model](../manufacturing/desk-bridge/budget.csv) puts the Amp over
+200 mV on both desk and rack at the initial catalog contact limit. Exclude
+that power path pending redesign. There is no measured result for either
+branch. All BENCH-01 gates and quantities above remain unchanged.
+
 ## Remaining product work
 
 Core still needs a DAC, USB interface, hardware DC fault supervisor, sequenced
@@ -91,8 +104,8 @@ build, measured acceptance limits, lot traceability, packaging and service proce
 Unda22-Hardware is public. This engineering preview stays in the Internal
 tier until the project moves to Product before its first public release.
 See the [scope rules](https://git.kof22.com/KofTwentyTwo/standards/src/branch/main/policies/README.md)
-and [inventory proposal](https://git.kof22.com/KofTwentyTwo/standards/pulls/68).
-BENCH-01 uses KofTwentyTwo v1.2.1 and the proposed hardware profiles at
+and [merged inventory change](https://git.kof22.com/KofTwentyTwo/standards/pulls/68).
+BENCH-01 uses KofTwentyTwo v1.2.1 and the original pre-merge hardware profile snapshot at
 `2d66d0e40609a0c6d81d90ca694c8bc8fced46e3`.
 
 The maintainer confirmed coverage for automated CodeQL analysis on Gitea.

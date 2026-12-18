@@ -6,7 +6,7 @@ A modular hi-fi system for headphones, stereo speakers and people who like to se
 
 **Tier:** Internal. **Standards version:** KofTwentyTwo standards v1.2.1 is the
 adoption baseline. The [hardware profiles](https://git.kof22.com/KofTwentyTwo/standards/pulls/68)
-are under review. Conformance and build decisions are tracked separately in
+merged in standards commit `89affd2`. Conformance and build decisions are tracked in
 [readiness](docs/readiness.md). See [security](SECURITY.md),
 [contributions](CONTRIBUTING.md) and [license scope](LICENSING.md).
 
@@ -39,6 +39,16 @@ Use the [build register](docs/hardware-review.md) and [board list](docs/readines
 Run `python tools/build_review.py` to package all six PCB designs, three BOM tables,
 the reviewed mechanical files and the evidence record in `out/BENCH-01`.
 Fabrication and first power remain on hold.
+
+## DOCK-02 desktop fixture
+
+The [two-row dock study](manufacturing/desk-bridge/README.md) adds a
+47.65 mm bridge, two breakout boards, a printable alignment frame and an
+unpowered inspection procedure. Run
+`python manufacturing/desk-bridge/source/kit.py --build` for the separate
+review archive. The [rail calculation](manufacturing/desk-bridge/budget.csv)
+exceeds the Amp drop allocation in both layouts. The
+[review](manufacturing/desk-bridge/review.md) keeps fabrication and power on hold.
 
 ## First build
 

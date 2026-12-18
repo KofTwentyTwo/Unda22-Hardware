@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>DeskBridge.kicad_sch</source>
+    <date>2026-12-18T12:39:15-0600</date>
+    <tool>Eeschema 9.0.8+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Unda22 / DeskBridge</title>
+        <company/>
+        <rev>01</rev>
+        <date/>
+        <source>DeskBridge.kicad_sch</source>
+        <comment number="1" value="Unpowered first article - wiring and fit verification only"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="H1">
+      <value>Hole2.4</value>
+      <footprint>Unda22Dock:Hole2.4</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:Hole2.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="Hole2.4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="DeskBridge.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>74488c92-7df8-5c22-8c6a-0452fbe49ba8</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>Hole2.4</value>
+      <footprint>Unda22Dock:Hole2.4</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:Hole2.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="Hole2.4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="DeskBridge.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0fb8b8bf-8328-5f5f-9b88-a9f6354b822f</tstamps>
+    </comp>
+    <comp ref="H3">
+      <value>Hole2.4</value>
+      <footprint>Unda22Dock:Hole2.4</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:Hole2.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="Hole2.4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="DeskBridge.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d47cbf34-2568-54aa-8b51-b6c1d037b5ed</tstamps>
+    </comp>
+    <comp ref="H4">
+      <value>Hole2.4</value>
+      <footprint>Unda22Dock:Hole2.4</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:Hole2.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="Hole2.4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="DeskBridge.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3f8cc97d-0868-5f11-aa43-ee3890ac63f4</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>FX23L-20P-0.5SV8</value>
+      <footprint>Unda22Dock:FX23L-20P-0.5SV8</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:FX23L-20P-0.5SV8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="FX23L-20P-0.5SV8" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="DeskBridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1a5c25cf-2130-5902-98b9-d9e769b5c65a</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>FX23L-20P-0.5SV8</value>
+      <footprint>Unda22Dock:FX23L-20P-0.5SV8</footprint>
+      <fields>
+        <field name="Footprint">Unda22Dock:FX23L-20P-0.5SV8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Unda22Dock" part="FX23L-20P-0.5SV8" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="DeskBridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>244c00da-fbc1-5e08-a515-969ab368fadd</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Unda22Dock" part="FX23L-20P-0.5SV8">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">FX23L-20P-0.5SV8</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+        <pin num="4" name="" type="passive"/>
+        <pin num="5" name="" type="passive"/>
+        <pin num="6" name="" type="passive"/>
+        <pin num="7" name="" type="passive"/>
+        <pin num="8" name="" type="passive"/>
+        <pin num="9" name="" type="passive"/>
+        <pin num="10" name="" type="passive"/>
+        <pin num="11" name="" type="passive"/>
+        <pin num="12" name="" type="passive"/>
+        <pin num="13" name="" type="passive"/>
+        <pin num="14" name="" type="passive"/>
+        <pin num="15" name="" type="passive"/>
+        <pin num="16" name="" type="passive"/>
+        <pin num="17" name="" type="passive"/>
+        <pin num="18" name="" type="passive"/>
+        <pin num="19" name="" type="passive"/>
+        <pin num="20" name="" type="passive"/>
+        <pin num="P1" name="" type="passive"/>
+        <pin num="P2" name="" type="passive"/>
+        <pin num="P3" name="" type="passive"/>
+        <pin num="P4" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Unda22Dock" part="Hole2.4">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">Hole2.4</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Unda22Dock">
+      <uri>Unda22Dock.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/A1" class="Default">
+      <node ref="J1" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/A2" class="Default">
+      <node ref="J1" pin="10" pintype="passive"/>
+      <node ref="J2" pin="10" pintype="passive"/>
+    </net>
+    <net code="3" name="/AMP_12" class="Default">
+      <node ref="J1" pin="P1" pintype="passive"/>
+      <node ref="J2" pin="P1" pintype="passive"/>
+    </net>
+    <net code="4" name="/AMP_RET" class="Default">
+      <node ref="J1" pin="P2" pintype="passive"/>
+      <node ref="J2" pin="P2" pintype="passive"/>
+    </net>
+    <net code="5" name="/AREF" class="Default">
+      <node ref="J1" pin="5" pintype="passive"/>
+      <node ref="J1" pin="6" pintype="passive"/>
+      <node ref="J2" pin="5" pintype="passive"/>
+      <node ref="J2" pin="6" pintype="passive"/>
+    </net>
+    <net code="6" name="/B1" class="Default">
+      <node ref="J1" pin="11" pintype="passive"/>
+      <node ref="J2" pin="11" pintype="passive"/>
+    </net>
+    <net code="7" name="/B2" class="Default">
+      <node ref="J1" pin="20" pintype="passive"/>
+      <node ref="J2" pin="20" pintype="passive"/>
+    </net>
+    <net code="8" name="/BREF" class="Default">
+      <node ref="J1" pin="15" pintype="passive"/>
+      <node ref="J1" pin="16" pintype="passive"/>
+      <node ref="J2" pin="15" pintype="passive"/>
+      <node ref="J2" pin="16" pintype="passive"/>
+    </net>
+    <net code="9" name="/PLAYER_12" class="Default">
+      <node ref="J1" pin="P3" pintype="passive"/>
+      <node ref="J2" pin="P3" pintype="passive"/>
+    </net>
+    <net code="10" name="/PLAYER_RET" class="Default">
+      <node ref="J1" pin="P4" pintype="passive"/>
+      <node ref="J2" pin="P4" pintype="passive"/>
+    </net>
+    <net code="11" name="unconnected-(J1-Pad2)" class="Default">
+      <node ref="J1" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="12" name="unconnected-(J1-Pad3)" class="Default">
+      <node ref="J1" pin="3" pintype="passive+no_connect"/>
+    </net>
+    <net code="13" name="unconnected-(J1-Pad4)" class="Default">
+      <node ref="J1" pin="4" pintype="passive+no_connect"/>
+    </net>
+    <net code="14" name="unconnected-(J1-Pad7)" class="Default">
+      <node ref="J1" pin="7" pintype="passive+no_connect"/>
+    </net>
+    <net code="15" name="unconnected-(J1-Pad8)" class="Default">
+      <node ref="J1" pin="8" pintype="passive+no_connect"/>
+    </net>
+    <net code="16" name="unconnected-(J1-Pad9)" class="Default">
+      <node ref="J1" pin="9" pintype="passive+no_connect"/>
+    </net>
+    <net code="17" name="unconnected-(J1-Pad12)" class="Default">
+      <node ref="J1" pin="12" pintype="passive+no_connect"/>
+    </net>
+    <net code="18" name="unconnected-(J1-Pad13)" class="Default">
+      <node ref="J1" pin="13" pintype="passive+no_connect"/>
+    </net>
+    <net code="19" name="unconnected-(J1-Pad14)" class="Default">
+      <node ref="J1" pin="14" pintype="passive+no_connect"/>
+    </net>
+    <net code="20" name="unconnected-(J1-Pad17)" class="Default">
+      <node ref="J1" pin="17" pintype="passive+no_connect"/>
+    </net>
+    <net code="21" name="unconnected-(J1-Pad18)" class="Default">
+      <node ref="J1" pin="18" pintype="passive+no_connect"/>
+    </net>
+    <net code="22" name="unconnected-(J1-Pad19)" class="Default">
+      <node ref="J1" pin="19" pintype="passive+no_connect"/>
+    </net>
+    <net code="23" name="unconnected-(J2-Pad2)" class="Default">
+      <node ref="J2" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="24" name="unconnected-(J2-Pad3)" class="Default">
+      <node ref="J2" pin="3" pintype="passive+no_connect"/>
+    </net>
+    <net code="25" name="unconnected-(J2-Pad4)" class="Default">
+      <node ref="J2" pin="4" pintype="passive+no_connect"/>
+    </net>
+    <net code="26" name="unconnected-(J2-Pad7)" class="Default">
+      <node ref="J2" pin="7" pintype="passive+no_connect"/>
+    </net>
+    <net code="27" name="unconnected-(J2-Pad8)" class="Default">
+      <node ref="J2" pin="8" pintype="passive+no_connect"/>
+    </net>
+    <net code="28" name="unconnected-(J2-Pad9)" class="Default">
+      <node ref="J2" pin="9" pintype="passive+no_connect"/>
+    </net>
+    <net code="29" name="unconnected-(J2-Pad12)" class="Default">
+      <node ref="J2" pin="12" pintype="passive+no_connect"/>
+    </net>
+    <net code="30" name="unconnected-(J2-Pad13)" class="Default">
+      <node ref="J2" pin="13" pintype="passive+no_connect"/>
+    </net>
+    <net code="31" name="unconnected-(J2-Pad14)" class="Default">
+      <node ref="J2" pin="14" pintype="passive+no_connect"/>
+    </net>
+    <net code="32" name="unconnected-(J2-Pad17)" class="Default">
+      <node ref="J2" pin="17" pintype="passive+no_connect"/>
+    </net>
+    <net code="33" name="unconnected-(J2-Pad18)" class="Default">
+      <node ref="J2" pin="18" pintype="passive+no_connect"/>
+    </net>
+    <net code="34" name="unconnected-(J2-Pad19)" class="Default">
+      <node ref="J2" pin="19" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

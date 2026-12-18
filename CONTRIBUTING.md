@@ -20,6 +20,10 @@ python3 tools/fuzz_planner.py
 python3 tools/verify_build.py
 python3 -m unittest discover -s tools -p 'test_*.py'
 python3 tools/build_downloads.py
+python3 tools/build_review.py
+python3 -m unittest discover -s manufacturing/desk-bridge/source
+python3 -m unittest discover -s manufacturing/desk-bridge/inspection
+python3 manufacturing/desk-bridge/source/kit.py --build
 work=$(mktemp -d)
 cc -std=c11 -Wall -Wextra -Werror -fanalyzer firmware/common/panel.c firmware/tests/panel_test.c -o "$work/panel"
 "$work/panel"

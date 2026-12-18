@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="297mm" height="210mm" viewBox="0 0 297 210">
+  <title>Unda22 FRAME-02 • unpowered assembly and underside probe map</title>
+  <desc>Two coupons in the frame with the installed desktop bridge. Turning the frame about its vertical axis keeps the notch at the top and reverses X for access to the plated W lands.</desc>
+  <style>
+    text {font-family:Arial,sans-serif;font-size:3.1px;fill:#213333;stroke:none}
+    .title {font-weight:bold;font-size:6px}
+    .key {font-size:3.4px;fill:#0a615c;font-weight:bold}
+    .small {font-size:2.65px}
+    .axis {fill:none;stroke:#0a615c;stroke-width:.22;stroke-dasharray:2 1 .4 1}
+    .dim {fill:none;stroke:#0a615c;stroke-width:.24}
+    .solid {stroke:#253235;stroke-width:.23;stroke-linejoin:round}
+    .frame {fill:#e4e6de}
+    .rail {fill:#bac4bf}
+    .card {fill:#c5e5da}
+    .opening {fill:white}
+    .screw {fill:#faf7e9}
+    .metal {fill:#859697}
+    .pad {fill:#e2ae45}
+    .seat {fill:#0a615c}
+  </style>
+  <defs>
+    <g id="frame" class="solid">
+      <path class="frame" d="M-35,-43 H-3 a3,3 0 0 0 6,0 H35 q3,0 3,3 V40 q0,3 -3,3 H-35 q-3,0 -3,-3 V-40 q0,-3 3,-3Z"/>
+      <rect class="opening" x="-24" y="-5" width="48" height="10" rx="3"/>
+    </g>
+    <g id="windows" class="solid card">
+      <rect x="-20" y="-12" width="40" height="10.4" rx="1.5"/>
+      <rect x="-20" y="1.6" width="40" height="10.4" rx="1.5"/>
+      <path d="M-19.6,-11.5 H19.6 M-19.6,11.5 H19.6" stroke-width=".15"/>
+    </g>
+    <g id="land" class="solid">
+      <circle class="pad" r="1.05"/><circle class="opening" r=".55"/>
+    </g>
+    <g id="power" class="solid">
+      <circle class="metal" r=".8"/>
+    </g>
+    <g id="head" class="solid">
+      <circle class="screw" r="2"/><path fill="none" d="M-.75,-.43 V.43 L0,.86 .75,.43 V-.43 L0,-.86Z"/>
+    </g>
+    <g id="nut" class="solid">
+      <path class="metal" d="M-2.5,-1.443 V1.443 L0,2.887 2.5,1.443 V-1.443 L0,-2.887Z"/>
+      <circle class="screw" r="1.25"/>
+    </g>
+    <g id="clamps">
+      <use xlink:href="#head" x="-7.5" y="-7.6"/><use xlink:href="#head" x="7.5" y="7.6"/>
+    </g>
+    <g id="ends">
+      <use xlink:href="#land" x="-17" y="-4.675"/><use xlink:href="#land" x="17" y="-4.675"/>
+      <use xlink:href="#land" x="-17" y="4.675"/><use xlink:href="#land" x="17" y="4.675"/>
+    </g>
+    <g id="probes">
+      <use xlink:href="#ends"/>
+      <use xlink:href="#land" x="-3.1" y="-9"/><use xlink:href="#land" y="-9"/><use xlink:href="#land" x="3.1" y="-9"/>
+      <use xlink:href="#land" x="-3.1" y="9"/><use xlink:href="#land" y="9"/><use xlink:href="#land" x="3.1" y="9"/>
+      <use xlink:href="#power" x="-4.75" y="-4.675"/><use xlink:href="#power" x="4.75" y="-4.675"/>
+      <use xlink:href="#power" x="-4.75" y="4.675"/><use xlink:href="#power" x="4.75" y="4.675"/>
+      <use xlink:href="#clamps"/>
+    </g>
+    <g id="back">
+      <use xlink:href="#windows"/>
+      <use xlink:href="#nut" x="-26" y="-8.5"/><use xlink:href="#nut" x="26" y="-8.5"/>
+      <use xlink:href="#nut" x="-26" y="8.5"/><use xlink:href="#nut" x="26" y="8.5"/>
+      <use xlink:href="#probes"/>
+    </g>
+    <g id="card" class="solid">
+      <rect class="card" x="-28.3" y="-11.5" width="56.6" height="23"/>
+      <path class="seat" d="M-32,-2.5 h3.7 v5 h-3.7Z M-23.5,-14.5 h3.5 v3 h-3.5Z M20,-14.5 h3.5 v3 h-3.5Z"/>
+      <use xlink:href="#ends"/>
+      <use xlink:href="#head" x="-26" y="-8.5"/><use xlink:href="#head" x="26" y="-8.5"/>
+      <use xlink:href="#head" x="-26" y="8.5"/><use xlink:href="#head" x="26" y="8.5"/>
+      <text class="small" text-anchor="middle" x="-21.5" y="-4">W1</text>
+    </g>
+    <g id="foot" class="solid metal">
+      <rect class="opening" x="-2.65" y="4" width="5.3" height="4.2"/>
+      <rect x="-2.5" y="4" width="5" height="2"/>
+      <rect x="-1.25" y="-1.6" width="2.5" height="8"/>
+      <rect x="-2" y="-3.1" width="4" height="1.5"/>
+    </g>
+  </defs>
+  <rect width="297" height="210" fill="white"/>
+  <text x="10" y="12" class="title">Unda22   /   Desktop dock bench fixture</text>
+  <text x="287" y="11.5" text-anchor="end" class="key">DOCK-02   ·   FRAME-02   ·   UNPOWERED   ·   HOLD</text>
+  <path class="dim" d="M10,16H287 M10,132H287 M10,193H287"/>
+  <text class="key" x="10" y="23">01   REAR   /   SEAT AND MATE</text>
+  <text class="key" x="114" y="23">02   UNDERSIDE   /   TURN ABOUT Y</text>
+  <text class="key" x="215" y="23">03   PROBE MAP   /   BOTH ROWS</text>
+  <g transform="translate(56 78)">
+    <use xlink:href="#frame"/>
+    <g class="solid rail">
+      <rect x="-38" y="-41" width="6" height="82" rx="1.5"/><rect x="32" y="-41" width="6" height="82" rx="1.5"/>
+    </g>
+    <use xlink:href="#card" y="-23.825"/><use xlink:href="#card" y="23.825"/>
+    <g class="solid seat">
+      <path d="M-20.25,-9.5 h4 v4 h-4Z M16.25,-9.5 h4 v4 h-4Z M-20.25,5.5 h4 v4 h-4Z M16.25,5.5 h4 v4 h-4Z M9,-41 h4 v6.925 h-4Z"/>
+    </g>
+    <rect x="-16" y="-33.825" width="32" height="67.65" fill="#70b5a2" class="solid"/>
+    <use xlink:href="#clamps" y="-23.825"/><use xlink:href="#clamps" y="23.825"/>
+    <path class="axis" d="M-32,-23.825H47 M-32,23.825H47 M0,-34V34"/>
+    <path class="dim" d="M-38,-45V-50 M38,-45V-50 M-38,-48H38 M45,-23.825V23.825 M-42,-43H-46 M-42,43H-46 M-44,-43V43"/>
+    <g text-anchor="middle">
+      <text y="-49">76</text>
+      <text transform="rotate(-90) translate(0 -45)">86</text>
+      <text transform="rotate(-90) translate(0 49)">47.65 pitch</text>
+      <text y="-25">J1</text><text y="22">J2</text>
+      <text y="-2" font-weight="bold">DB-01</text><text y="3">32 × 67.65</text>
+    </g>
+  </g>
+  <g transform="translate(160 78)">
+    <use xlink:href="#frame"/>
+    <rect class="solid" x="-16" y="-5" width="32" height="10" fill="#70b5a2"/>
+    <g transform="scale(-1 1)">
+      <use xlink:href="#back" y="-23.825"/><use xlink:href="#back" y="23.825"/>
+    </g>
+    <path class="dim" d="M-26,-37V-50 M26,-37V-50 M-26,-48H26 M31,-32.325H47 M31,-15.325H47 M44,-32.325V-15.325"/>
+    <text y="-49" text-anchor="middle">52</text>
+    <text x="46" y="-22.8">17</text>
+    <text text-anchor="middle" y="-22.8" class="small">3.2 WEB</text>
+    <text text-anchor="middle" y="24.85" class="small">3.2 WEB</text>
+  </g>
+  <text x="56" y="127" text-anchor="middle">Notch up   ·   X right   ·   Y down</text>
+  <text x="160" y="127" text-anchor="middle">Notch up   ·   W1 at upper right per card</text>
+  <text x="251" y="32" text-anchor="middle" class="small">Coupon B.Cu   /   1.6× detail</text>
+  <g transform="translate(251 59)">
+    <rect x="-32" y="-18.4" width="64" height="36.8" class="solid card"/>
+    <use xlink:href="#probes" transform="scale(-1.6 1.6)"/>
+    <g text-anchor="middle">
+      <text x="-27.2" y="-11">W2</text><text x="27.2" y="-11">W1</text>
+      <text x="-27.2" y="13">W4</text><text x="27.2" y="13">W3</text>
+      <text y="-20">W7   W6   W5</text><text y="23">W10   W9   W8</text>
+    </g>
+    <path d="M-5,-16.4L-7,-19 M0,-16.4V-19 M5,-16.4L7,-19 M-5,16.4L-7,20 M0,16.4V20 M5,16.4L7,20" class="dim"/>
+  </g>
+  <use xlink:href="#land" x="221" y="91"/><text x="226" y="92">W annulus   ·   Ø4 approach</text>
+  <use xlink:href="#power" x="221" y="98"/><text x="226" y="99">Post   ·   Ø3 approach</text>
+  <use xlink:href="#head" x="221" y="105"/><text x="226" y="106">M2 head   ·   Ø4 max</text>
+  <text x="218" y="116">Offset the tip 0.80 from hole center.</text>
+  <text x="218" y="121">Touch one annulus at a time.</text>
+  <text x="218" y="126">No leads, supply or module attached.</text>
+  <text class="key" x="10" y="140">04   OFFSET SECTION   /   THROUGH CLAMPS AND EARS</text>
+  <g transform="translate(56 164)" class="solid">
+    <path class="frame" d="M-38,-16 h6 V0 H-20 V8.2 H-38Z M38,-16 h-6 V0 H20 V8.2 H38Z"/>
+    <rect class="card" x="-28.3" y="-1.6" width="56.6" height="1.6"/>
+    <rect fill="#70b5a2" x="-16" y="-11.2" width="32" height="1.6"/>
+    <use xlink:href="#foot" x="-26"/><use xlink:href="#foot" x="26"/>
+    <path class="screw" d="M-9.25,-9.6h3.5v8h-3.5Z M-9.5,-12.6h4v1.4h-4Z M-9.5,0h4v1.4h-4Z"/>
+    <path class="dim" d="M-40,-16 H-46 M-40,8.2 H-46 M-44,-16V8.2 M6,-9.6H10 M6,-1.6H10 M8,-9.6V-1.6"/>
+    <text x="10" y="-4.6">8</text><text transform="rotate(-90) translate(4 -45)" text-anchor="middle">24.2</text>
+    <text text-anchor="middle" y="14">B.Cu access through 40 × 10.4 windows</text>
+  </g>
+  <text class="small" text-anchor="middle" x="56" y="185">Upper card only   ·   Start 1.60 low on 0.50 ear slips.</text>
+  <text class="small" text-anchor="middle" x="56" y="189">Slide up 1.60 under the ledge, withdraw slips and seat.</text>
+  <text x="111" y="150">Board faces   ·   8 ±0.127 at each spacer</text>
+  <text x="111" y="156">Board thickness   ·   1.60 each</text>
+  <text x="111" y="162">M2 centers   ·   (−7.5, −7.6) and (+7.5, +7.6)</text>
+  <text x="111" y="168">M2.5 centers   ·   X ±26 and Y ±8.5</text>
+  <text x="111" y="174">Offsets from each socket in view 01</text>
+  <text x="111" y="180">Check parallelism before engagement.</text>
+  <text class="key" x="215" y="140">05   SEPARATE SHELL CHECK</text>
+  <text x="215" y="150">Remove the fixture from this setup.</text>
+  <text x="215" y="156">Support both carriers independently.</text>
+  <text x="215" y="164">Shell to bridge   ·   2.30 nominal</text>
+  <text x="215" y="170">Shell to M2 head   ·   0.90 nominal</text>
+  <text x="215" y="176">Shell to coupon   ·   0.70 nominal</text>
+  <text x="215" y="182">Carrier to M2 head   ·   0.25 radial</text>
+  <text x="10" y="201" class="key">FRAME-02   /   2026-12-18   /   A4   /   mm</text>
+  <text x="287" y="201" text-anchor="end">Setup aid   ·   1:1 at 100% except detail   ·   Use the STEP and inspection limits for acceptance</text>
+</svg>

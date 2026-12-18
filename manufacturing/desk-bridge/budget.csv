@@ -1,0 +1,9 @@
+route,branch,current_mA,copper_mohm,contact_each_mohm,loop_mohm,drop_mV,margin_to_200mV,outcome
+DeskBridge,Amp,1600,47.357,20,127.357,203.771,-3.771,outside
+DeskBridge,Amp,1600,47.357,30,167.357,267.771,-67.771,outside
+DeskBridge,Player,650,47.306,20,127.306,82.749,117.251,unverified
+DeskBridge,Player,650,47.306,30,167.306,108.749,91.251,unverified
+RackBridge,Amp,1600,177.281,20,257.281,411.649,-211.649,outside
+RackBridge,Amp,1600,177.281,30,297.281,475.649,-275.649,outside
+RackBridge,Player,650,177.281,20,257.281,167.232,32.768,unverified
+RackBridge,Player,650,177.281,30,297.281,193.232,6.768,unverified
