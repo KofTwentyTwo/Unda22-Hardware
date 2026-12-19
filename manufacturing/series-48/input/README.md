@@ -1,6 +1,6 @@
 # Amp 48 · LEVEL and MUTE A1
 
-**Hold for review, 18 December 2026.** This fixed-source input design uses
+**Hold for review, 19 December 2026.** This fixed-source input design uses
 two original boards, Core's K01 and a local B01 pushbutton. Neither board
 accepts 48 V. Do not order, connect, energize or use with listeners. No
 sample, supplier process, live insertion, protection or audio result is approved.
@@ -10,7 +10,7 @@ sample, supplier process, live insertion, protection or audio result is approved
 | [AmpInput schematic](AmpInput/AmpInput.kicad_sch) and [PCB](AmpInput/AmpInput.kicad_pcb) | [Pin-mapped BOM](AmpInput/BOM.csv) and [origins](AmpInput/placement.csv) | Stereo level return, differential drive, 3.3 V logic and hardware mute |
 | [AmpPanel schematic](AmpPanel/AmpPanel.kicad_sch) and [PCB](AmpPanel/AmpPanel.kicad_pcb) | [Pin-mapped BOM](AmpPanel/BOM.csv) and [origins](AmpPanel/placement.csv) | Momentary switch, cable continuity loop and four independent lamps |
 | [LevelCard 01](../../../hardware/boards/LevelCard/README.md) | [Potentiometer BOM](../../../hardware/boards/LevelCard/BOM.csv) and [contacts](../../../hardware/boards/LevelCard/contacts.csv) | Shared six-terminal 10 kΩ dual audio taper control |
-| [Assembly choices](assembly-variants.csv) and [cables](harness.csv) | Select one attenuation and one permit assembly per build | A8 is the schematic population. A4 replaces only R12 and R22 |
+| [Assembly choices](assembly-variants.csv) and [cables](harness.csv) | Select one attenuation and one permit assembly per build | A8 is the schematic population. A4 and A4L replace only R12 and R22 |
 
 Open each local `.kicad_pro` separately in KiCad 9.0.8. Project libraries
 are local to each board. Edit the KiCad files directly and keep their
@@ -49,6 +49,7 @@ thermal constraints. Both boards have the same audio pinout in either build.
 | A8, 15.4 kΩ | 8 Ω | 22.756 dB | 27.467 V, 94.30 W | 2.0595 V for 100 W |
 | A8, 15.4 kΩ | 4 Ω | 22.525 dB | 26.748 V, 178.86 W | 1.8315 V for 150 W |
 | A4, 20.0 kΩ | 4 Ω | 21.561 dB | 23.939 V, 143.27 W | 2.0465 V for 150 W |
+| A4L, 30.1 kΩ | 4 Ω | 19.759 dB | 19.453 V, 94.61 W | 2.056 V for 100 W |
 
 A8 falls short of 100 W at the specified input. The 100 W sensitivity is
 2.0320 V with a near-zero source impedance. A4 uses two
@@ -56,7 +57,14 @@ A8 falls short of 100 W at the specified input. The 100 W sensitivity is
 in place of TNPW080515K4BEEA. With a 1 mΩ source A4 requests 147.10 W at
 4 Ω, or 148.515 W if R12/R14 fall and R13/R15 rise 0.25% (and similarly
 on the right). This corner omits IC gain variation and load uncertainty.
-**Neither variant limits speaker power.** A hotter source, shorted wiper,
+For the first 4 Ω fixture prefer A4L with two
+[30.1 kΩ resistors](https://www.digikey.com/en/products/detail/vishay-dale/TNPW080530K1BEEA/1857116).
+This brings 4 Ω drive near A8's 8 Ω demand with the same 2 V source. It
+requests 97.05 W with the 1 mΩ source and 98.087 W in the resistor corner.
+The [linear model](checks/inspection.txt) also shows how far the source
+could exceed that demand. The 150 W sensitivity is 2.5184 V through 100 Ω.
+
+**All three variants can exceed their design loads.** A hotter source, shorted wiper,
 lost low return or load dip can overdrive the speaker. Require separate
 qualified voltage, current, DC-fault and thermal protection. Never infer a
 safe position from knob marks. Startup commands silence. The first accepted
@@ -77,7 +85,7 @@ has been established.
 | AmpInput | Other end and pin order | Electrical state |
 | --- | --- | --- |
 | J1 | White left RCA center, left sleeve, red right RCA center, right sleeve | 2 Vrms nominal single-ended source per channel, ≤100 Ω. Both sleeves meet AGND. Model uses 7.38 kΩ nominal full-level load at 1 kHz, allow 6 kΩ minimum for both channels independently. No source DC intended |
-| J2 | [A48 J2](../amp/A48/pins.csv) straight 1–12. 1/2 LIN+/−, 3 AGND, 4/5 RIN+/−, 6 AGND, 7 BIAS12, 8 AGND, 9 RUN_H, 10 FAULT_N, 11 CLIP_OTW_N, 12 AGND | 7 receives 11.4–12.6 V, 100 mA continuous allocation. 9 drives 3.3 V logic through 47 Ω with 47 kΩ local pulldown. 10/11 are inputs using stage DVDD pulls only. AGND meets PGND on A48. Never connect either speaker terminal here |
+| J2 | [A48 J2](../amp/A48/pins.csv) straight 1–12. 1/2 LIN+/−, 3 AGND, 4/5 RIN+/−, 6 AGND, 7 BIAS12, 8 AGND, 9 RUN_H, 10 FAULT_N, 11 CLIP_OTW_N, 12 AGND | 7 receives 11.4–12.6 V, 100 mA continuous allocation. 9 drives 3.3 V logic through 47 Ω with 47 kΩ local pulldown. 10/11 are inputs using stage DVDD pulls only. Pin 10 also receives A48-02 open-drain interlock status. AGND meets PGND on A48. Never connect either speaker terminal here |
 | J3 | Panel W1 straight 1–8. Key, ground, loop out, loop in, MUTE, RUN, HOLD, WARN anodes | Momentary closure to ground, 47 kΩ pullup. Pins 3/4 joined only on panel. Each LED current limited by 1.50 kΩ on AmpInput, ≤2.25 mA even into a short at 3.366 V |
 | J4 | LevelCard W1–W6 straight. RV1 lands 3, 2, 1, 4, 5, 6 | Left CW, wiper, low, right low, wiper, CW. Keep separate low wires. No DC bias intentionally applied |
 | J5 | [Distribution J5](../distribution/design.py) pin 1 floating collector, 2 emitter for Power 2. Controlled local 1–2 jumper for standalone only | 3.3 V via R91 1 kΩ and panel loop, 47 kΩ pulldown at emitter. About 69 µA closed. Require ≥2.5 V permitted, ≤0.5 V inhibited. Never join branch and Amp returns through this cable |
@@ -121,26 +129,46 @@ diagnosed by this circuit.
    no automatic restart. Confirm precharge and PPSC timing, actual Schmitt
    thresholds and worst recovery. A short fault wholly inside the mask,
    a shorted-high status or failed logic may escape.
-5. [A48 undervoltage monitor U4](../amp/README.md#brownout-and-rearm)
-   pulls J2 pin 10 FAULT_N low independently of U1 and the buck. After
-   blanking, this clears U8 through MR_N even if BIAS12 stays valid.
-   U8 then drives J2 pin 9 RUN_H low to reset the bridge. The
-   [paired tests](../amp/test_brownout.py) cover the split thresholds,
-   a held button and a short pulse inside the mask. Verify the wiring,
-   mask, DC and energy protection. Mute provides no safety disconnect.
+5. [A48-02](../amp/README.md#brownout-and-rearm) adds a local latch.
+   U4, buck PGOOD and both post-filter DC windows revoke it through
+   SAFE_N and U9 even during panel blanking. U13/U12 report that low
+   at J2.10. U14 isolates the raw status pull-ups from the 3.3 V latch.
+   U8 reports a rejected request through U13/U12,
+   so a cleared trip cannot silently resume a held RUN command. Recovery
+   needs RUN low and a new edge after release of the U15 inhibit.
+   A short interruption of J2.9 in the initial mask can otherwise become
+   a second RUN edge. Verify the 5 ms assertion, 7 ms gap and held key
+   against both real boards, plus short pulses and partial power.
+   The [paired tests](../amp/test_brownout.py)
+   distinguish this path from an early, transient U1 startup fault.
+   The [window detector](../amp/README.md#detecting-an-open-run-wire) at the
+   far end now recognizes a sustained open J2.9. With 1 ms assumed response
+   the held command is rejected on reconnection, including an initially
+   open wire. A shorter initial break or a forced valid low can evade
+   this protection. Require independent authorization for these cases.
+   The RUN lamp still indicates the panel request alone. A welded-high
+   command after arming defeats ordinary mute until a local trip.
+   The J2.10 and J2.11 pulls remain on the stage. Opening a conductor
+   can leave the receiving input floating. Require supervised continuity
+   and a defined inactive response. A shorted output transistor needs
+   an independent speaker disconnect.
 
 At 3 V supply [U8](https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf#page=7)
-specifies a 2.4 V minimum high at 16 mA. At that output, nominal R81/R82
-(47 Ω and 47 kΩ) and A48 R5/R6 (820 Ω and 4.7 kΩ) give 2.024 V at
-bridge RESET with zero leakage. Raising both series resistors and lowering
-both pulldowns by their initial tolerances with 100 µA sinking at RESET
-gives 2.373 V at J2 and 1.944 V at RESET before wiring losses. That leaves
-44 mV above [TI's 1.9 V RESET threshold](https://www.ti.com/lit/ds/symlink/tpa3255.pdf#page=8)
-and falls 27 mV short of A48's 2.4 V J2 design requirement. Measure at
-both ends including offset, rail ramps, partial power, loss of the FAULT_N wire
-and the logic rail failing independently. Require ≤0.5 V commanded low
-and at least 250 ms reset after actual PVDD validity. The front end infers
-stage health from BIAS12 and FAULT_N. It does not directly measure PVDD.
+specifies 2.4 V minimum high at 16 mA. R81/R82 (47 Ω and 47 kΩ)
+drive R50 (10 kΩ), the U16 divider, R64 (39 kΩ to stage V3) and a [Schmitt buffer](https://www.ti.com/lit/ds/symlink/sn74lvc2g17.pdf#page=5).
+The [paired load deck](../amp/dc.cir) gives 2.386 V at J2.9 for 5 µA
+receiver leakage and initial resistor tolerances. The A48-02 interface
+target is ≥2.30 V high and ≤0.25 V low. The estimated resistive sink
+plus input leakage is under 100 µA when driven low. At that test current
+U8 specifies ≤0.1 V low. R81 adds under 5 mV. An open line rests near
+0.63 V with the stage powered. Verify off-state current into the panel
+and into an unpowered stage through R64. Allow 86 mV for wiring
+and offsets at that conservative high corner. Local U11 drives bridge
+RESET through 100 Ω and 4.7 kΩ with a calculated 2.339 V high at
+100 µA sinking. Check thresholds at the actual logic rails, cable errors,
+independent loss of either logic supply, startup pulse duration and
+≥250 ms reset after valid PVDD. The Schmitt thresholds are specified
+at discrete test supplies. No measured noise margin follows from the model.
 
 Budget ≤45 mA continuous for this candidate. Four OPA1656 channels allow
 20 mA quiescent at the published 5 mA corner. Reserve 4 mA for midpoint,

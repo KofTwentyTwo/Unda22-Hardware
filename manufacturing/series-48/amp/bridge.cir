@@ -1,4 +1,4 @@
-Unda22 A48-01 | linear differential model at J2, no semiconductor or feedback model
+Unda22 A48-02 | linear differential model at J2, no semiconductor or feedback model
 * 1 Vrms differential small-signal normalization. PGND is AC zero.
 VleftA sourceA 0 DC 0 AC 0.5 0
 VleftB sourceB 0 DC 0 AC 0.5 180

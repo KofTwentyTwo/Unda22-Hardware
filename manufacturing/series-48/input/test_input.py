@@ -211,8 +211,8 @@ class InputContract(unittest.TestCase):
       """Require matched stereo substitutions and no gain change elsewhere."""
       main = indexed(MAIN)
       variants = records(ROOT / "assembly-variants.csv")
-      self.assertEqual([row["Assembly"] for row in variants], ["A8", "A4"])
-      for row, value, ohms in zip(variants, ("15K4", "20K0"), ("15400", "20000"), strict=True):
+      self.assertEqual([row["Assembly"] for row in variants], ["A8", "A4", "A4L"])
+      for row, value, ohms in zip(variants, ("15K4", "20K0", "30K1"), ("15400", "20000", "30100"), strict=True):
          self.assertEqual(row["Reference"], "R12 R22")
          self.assertEqual(row["Quantity"], "2")
          self.assertEqual(row["Fit value"], value)
@@ -222,6 +222,7 @@ class InputContract(unittest.TestCase):
             self.assertEqual(main[ref]["Value"], row["Replace value"])
             self.assertEqual(main[ref]["Land"], row["Land"])
       for source in (0, 100):
+         self.assertLess(transfer(1000, source=source, series_r=30100)[3], transfer(1000, source=source, series_r=20000)[3])
          self.assertLess(transfer(1000, source=source, series_r=20000)[3], transfer(1000, source=source)[3])
 
    def test_no_restart(self) -> None:

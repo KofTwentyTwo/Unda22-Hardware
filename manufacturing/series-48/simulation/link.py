@@ -36,10 +36,10 @@ def bridge_loss(name: str, um: float = 90, temp: float = 90, contact_mohm: float
    return (ports + span) * sheet + 4 * contact_mohm / 1000
 
 
-def dividers(top: float, bottom: float, rising: bool) -> tuple[float, float]:
+def dividers(top: float, bottom: float, rising: bool, extra_sink: float = 0) -> tuple[float, float]:
    """Include production tolerance and additional relative temperature allowance."""
    values = []
-   for a, b, threshold, leak in itertools.product((0.9975, 1.0025), (0.9975, 1.0025), (0.4925, 0.5075), (-1e-8, 1e-8)):
+   for a, b, threshold, leak in itertools.product((0.9975, 1.0025), (0.9975, 1.0025), (0.4925, 0.5075), (-1e-8, 1e-8 + extra_sink)):
       upper, lower = a * top, b * bottom
       for hysteresis in (0.020, 0.032) if rising else (0,):
          values.append((threshold + hysteresis) * (1 + upper / lower) + leak * upper)
@@ -92,8 +92,8 @@ def main() -> None:
       rows.append([load, watts, frequency, current, low, peak, rms, verdict])
    dump("demand", "Ohm W_ch Hz Limit_A Min_V Peak_A RMS_A Screen", rows)
    rows = []
-   for name, upper, lower, hyst in (("UV_fall", 80600, 1000, False), ("UV_rise", 80600, 1000, True), ("OV_rise", 100000, 976, False)):
-      rows.append([name, *dividers(upper, lower, hyst), "V"])
+   for name, upper, lower, hyst in (("UV_fall", 40200, 499, False), ("UV_rise", 40200, 499, True), ("OV_rise", 100000, 976, False)):
+      rows.append([name, *dividers(upper, lower, hyst, 10e-6 if name.startswith("UV_") else 0), "V"])
    max_c = (1593.46 + 12 + 0.12 + 100) * 1e-6
    min_r, max_r = 0.002 * 0.98, 0.002 * 1.02
    rows += [

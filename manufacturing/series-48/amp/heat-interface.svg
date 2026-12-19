@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="148mm" viewBox="0 0 210 148">
- <title>Unda22 A48-01 grounded heat spreader keepout</title>
+ <title>Unda22 A48-02 grounded heat spreader keepout</title>
  <desc>Full-size board plan and enlarged contact section. All dimensions millimetres. Rear up, left from front.</desc>
  <defs>
    <style>text{font-family:Arial,sans-serif;fill:#1b3044;font-size:2.6px} .title{font-size:4.1px;font-weight:bold;letter-spacing:.27px}.key{font-weight:bold;fill:#006359}.small{font-size:2.25px}.hold{font-weight:bold;fill:#9a3824}.edge{fill:#f4f7fa;stroke:#344e64;stroke-width:.25}.body{fill:#dde6ed;stroke:#8294a6;stroke-width:.22}.zone{fill:#bfe4dc;stroke:#007762;stroke-width:.3}.d{fill:none;stroke:#2c4353;stroke-width:.18}.fine{fill:none;stroke:#486576;stroke-dasharray:1 1;stroke-width:.16}.seat{fill:#f5c770;stroke:#9f661c;stroke-width:.25}.hole{fill:#fff;stroke:#364a58;stroke-width:.25}</style>
@@ -7,7 +7,7 @@
    <g id="jack"><rect class="body" x="-5.08" y="-5.2" width="10.16" height="10.4"/><circle cx="2.54" cy="0" r=".7" fill="#9a3824"/></g>
  </defs>
  <rect width="210" height="148" fill="#fff"/>
- <text class="title" x="8" y="7">UNDA22    /    AMP    /    A48-01</text>
+ <text class="title" x="8" y="7">UNDA22    /    AMP    /    A48-02</text>
  <text x="86" y="6.7">SPREADER RESERVATION    •    mm    •    TOP VIEW</text>
  <text class="hold" x="171" y="6.7">ENGINEERING HOLD</text>
  <g transform="translate(10,19)">
@@ -71,6 +71,6 @@
   <text x="108" y="9">Nominal chip gap 0.05–0.25 before tolerances.</text>
   <text x="108" y="14">Check preload, electrical bond, leads and lid flatness.</text>
   <text x="108" y="19">Only the two bonds and U1 boss may enter below Z 4.</text>
-  <text x="108" y="24">2026-12-18     /     A48-01     /     CERN-OHL-P-2.0</text>
+  <text x="108" y="24">2026-12-19     /     A48-02     /     CERN-OHL-P-2.0</text>
  </g>
 </svg>

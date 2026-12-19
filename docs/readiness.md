@@ -112,11 +112,15 @@ build, measured acceptance limits, lot traceability, packaging and service proce
 
 ## Series 48 integration
 
-[Series 48 revision 01](../manufacturing/series-48/README.md) adds eleven routed
+[Series 48 revision 02](../manufacturing/series-48/README.md) adds eleven routed
 projects and reuses the LevelCard. The 48 V entry, bridge and amplifier form a
 separate electrical system. Never connect them to BENCH-01 or POWER-01. Power 1
 and Power 2 use the same small-output board with different populations. The
 original Core and VU boards still need their own current limits and sequencing.
+The [power study](../manufacturing/series-48/supply.md) compares two amplifier
+loads, bass storage, input protection and adapter options. The local stage
+includes DC monitoring. Independent speaker isolation, fault-safe restart,
+power supply and heat removal remain open.
 The [review record](../manufacturing/series-48/review.md) tracks failed and
 unverified requirements. No procurement, fabrication or power approval follows
 from passing the source checks.

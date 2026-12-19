@@ -1,3 +1,4 @@
 Assembly,Base board,Reference,Replace value,Fit value,Resistance_ohm,Manufacturer,MPN,Land,Quantity,Source
 A8,AmpInput A1,R12 R22,15K4,15K4,15400,Vishay,TNPW080515K4BEEA,R0805,2,https://www.vishay.com/docs/28758/tnpw_e3.pdf
 A4,AmpInput A1,R12 R22,15K4,20K0,20000,Vishay,TNPW080520K0BEEA,R0805,2,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+A4L,AmpInput A1,R12 R22,15K4,30K1,30100,Vishay,TNPW080530K1BEEA,R0805,2,https://www.digikey.com/en/products/detail/vishay-dale/TNPW080530K1BEEA/1857116

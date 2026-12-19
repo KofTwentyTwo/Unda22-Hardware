@@ -34,5 +34,10 @@ Build   source ohm    drive Vrms   load ohm   gain dB   output Vrms   W/ch   inp
   A4       100.000        2.1408         8     21.792       24.582     75.54    2.3012 Vrms
   A4         0.001        2.1692         4     21.676       24.257    147.10    2.0196 Vrms
   A4         0.001        2.1692         8     21.907       24.909     77.56    2.2710 Vrms
+ A4L       100.000        1.7396         4     19.759       19.453     94.61    2.5184 Vrms
+ A4L       100.000        1.7396         8     19.990       19.976     49.88    2.8318 Vrms
+ A4L         0.001        1.7620         4     19.870       19.703     97.05    2.4864 Vrms
+ A4L         0.001        1.7620         8     20.101       20.233     51.17    2.7959 Vrms
 A4 high-gain resistor corner at 1 mOhm source, 2.0 Vrms, 4 ohm load = 148.515 W/ch. No IC gain spread, clipping or limiting model.
+A4L high-gain resistor corner at 1 mOhm source, 2.0 Vrms, 4 ohm load = 98.087 W/ch. No IC gain spread, clipping or limiting model.
 Calculations and CAD only. No supplier preview, physical build, power, thermal, acoustic or EMC qualification.

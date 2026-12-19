@@ -1,22 +1,26 @@
 ** ngspice-45.2 : Circuit level simulation program
 distribution.cir   V or A, negative current leaves a source
+V2 p2 0 12.030
 p1_core_min         =  1.169940e+01 at=  7.796040e-02
 p1_meter_min        =  1.169940e+01 at=  7.756040e-02
 p1_vu_min           =  1.173315e+01 at=  7.766040e-02
-p2_core_min         =  1.161195e+01 at=  7.611040e-02
-p2_player_min       =  1.154445e+01 at=  7.601040e-02
-p2_vu_min           =  1.164570e+01 at=  7.601040e-02
-p2_scope_min        =  1.161195e+01 at=  7.601040e-02
-p2_spectrum_min     =  1.161195e+01 at=  7.601040e-02
+p2_core_min         =  1.189192e+01 at=  7.611040e-02
+p2_player_min       =  1.182442e+01 at=  7.601040e-02
+p2_vu_min           =  1.192567e+01 at=  7.601040e-02
+p2_scope_min        =  1.189192e+01 at=  7.601040e-02
+p2_spectrum_min     =  1.189192e+01 at=  7.601040e-02
+p2_bus_light        =  1.202805e+01 at=  3.002500e-02
+p2_bus_full         =  1.197106e+01 at=  7.606040e-02
 p1_peak_a           =  -9.525873e-01 at=  7.746040e-02
-p2_peak_a           =  -1.964073e+00 at=  7.576040e-02
-p2_charge_a         =  -4.418824e-01 at=  2.100000e-02
+p2_peak_a           =  -1.964822e+00 at=  7.576040e-02
+p2_charge_a         =  -4.516299e-01 at=  2.100000e-02
 p1_meter_residual   =  5.406032e-01
-p2_player_residual  =  5.336739e-01
-p2_core_after       =  1.163162e+01
-p2_core_start_a     =  1.291860e-01 at=  1.600046e-03
-p2_vu_start_a       =  5.870525e-02 at=  1.300046e-03
+p2_player_residual  =  5.466042e-01
+p2_core_after       =  1.191159e+01
+p2_core_start_a     =  1.322648e-01 at=  1.600046e-03
+p2_vu_start_a       =  6.010431e-02 at=  1.300046e-03
 stack.cir   V or A, negative current leaves a source
+V2 p2 0 11.589
 p1_core_min         =  1.169940e+01 at=  7.796040e-02
 p1_meter_min        =  1.169940e+01 at=  7.756040e-02
 p1_vu_min           =  1.173315e+01 at=  7.766040e-02
@@ -25,6 +29,8 @@ p2_player_min       =  1.138347e+01 at=  7.601040e-02
 p2_vu_min           =  1.148472e+01 at=  7.601040e-02
 p2_scope_min        =  1.145097e+01 at=  7.601040e-02
 p2_spectrum_min     =  1.145097e+01 at=  7.601040e-02
+p2_bus_light        =  1.158708e+01 at=  3.002500e-02
+p2_bus_full         =  1.153009e+01 at=  7.606040e-02
 p1_peak_a           =  -9.525873e-01 at=  7.746040e-02
 p2_peak_a           =  -1.963643e+00 at=  7.576040e-02
 p2_charge_a         =  -4.362777e-01 at=  2.100000e-02
@@ -33,24 +39,68 @@ p2_player_residual  =  5.262389e-01
 p2_core_after       =  1.147064e+01
 p2_core_start_a     =  1.274157e-01 at=  1.600046e-03
 p2_vu_start_a       =  5.790080e-02 at=  1.300046e-03
-post.cir   V or A, negative current leaves a source
+low.cir   V or A, negative current leaves a source
+V2 p2 0 11.719
 p1_core_min         =  1.169940e+01 at=  7.796040e-02
 p1_meter_min        =  1.169940e+01 at=  7.756040e-02
 p1_vu_min           =  1.173315e+01 at=  7.766040e-02
-p2_core_min         =  1.162195e+01 at=  7.611040e-02
-p2_player_min       =  1.155445e+01 at=  7.601040e-02
-p2_vu_min           =  1.165570e+01 at=  7.601040e-02
-p2_scope_min        =  1.162195e+01 at=  7.601040e-02
-p2_spectrum_min     =  1.162195e+01 at=  7.601040e-02
+p2_core_min         =  1.158095e+01 at=  7.611040e-02
+p2_player_min       =  1.151345e+01 at=  7.601040e-02
+p2_vu_min           =  1.161470e+01 at=  7.601040e-02
+p2_scope_min        =  1.158095e+01 at=  7.601040e-02
+p2_spectrum_min     =  1.158095e+01 at=  7.601040e-02
+p2_bus_light        =  1.171707e+01 at=  3.002500e-02
+p2_bus_full         =  1.166008e+01 at=  7.606040e-02
 p1_peak_a           =  -9.525873e-01 at=  7.746040e-02
-p2_peak_a           =  -1.964100e+00 at=  7.576040e-02
-p2_charge_a         =  -4.422306e-01 at=  2.100000e-02
+p2_peak_a           =  -1.963990e+00 at=  7.576040e-02
+p2_charge_a         =  -4.408033e-01 at=  2.100000e-02
 p1_meter_residual   =  5.406032e-01
-p2_player_residual  =  5.341357e-01
-p2_core_after       =  1.164162e+01
-p2_core_start_a     =  1.292960e-01 at=  1.600046e-03
-p2_vu_start_a       =  5.875522e-02 at=  1.300046e-03
+p2_player_residual  =  5.322423e-01
+p2_core_after       =  1.160063e+01
+p2_core_start_a     =  1.288452e-01 at=  1.600046e-03
+p2_vu_start_a       =  5.855036e-02 at=  1.300046e-03
+high.cir   V or A, negative current leaves a source
+V2 p2 0 12.441
+p1_core_min         =  1.169940e+01 at=  7.796040e-02
+p1_meter_min        =  1.169940e+01 at=  7.756040e-02
+p1_vu_min           =  1.173315e+01 at=  7.766040e-02
+p2_core_min         =  1.230287e+01 at=  7.611040e-02
+p2_player_min       =  1.223537e+01 at=  7.601040e-02
+p2_vu_min           =  1.233662e+01 at=  7.601040e-02
+p2_scope_min        =  1.230287e+01 at=  7.601040e-02
+p2_spectrum_min     =  1.230287e+01 at=  7.601040e-02
+p2_bus_light        =  1.243902e+01 at=  3.002500e-02
+p2_bus_full         =  1.238202e+01 at=  7.606040e-02
+p1_peak_a           =  -9.525873e-01 at=  7.746040e-02
+p2_peak_a           =  -1.965920e+00 at=  7.576040e-02
+p2_charge_a         =  -4.659377e-01 at=  2.100000e-02
+p1_meter_residual   =  5.406032e-01
+p2_player_residual  =  5.655841e-01
+p2_core_after       =  1.232255e+01
+p2_core_start_a     =  1.367839e-01 at=  1.600046e-03
+p2_vu_start_a       =  6.215793e-02 at=  1.300046e-03
+step.cir   V or A, negative current leaves a source
+V2 p2 0 11.480
+p1_core_min         =  1.169940e+01 at=  7.796040e-02
+p1_meter_min        =  1.169940e+01 at=  7.756040e-02
+p1_vu_min           =  1.173315e+01 at=  7.766040e-02
+p2_core_min         =  1.134198e+01 at=  7.611040e-02
+p2_player_min       =  1.127448e+01 at=  7.601040e-02
+p2_vu_min           =  1.137573e+01 at=  7.601040e-02
+p2_scope_min        =  1.134198e+01 at=  7.601040e-02
+p2_spectrum_min     =  1.134198e+01 at=  7.601040e-02
+p2_bus_light        =  1.147809e+01 at=  3.002500e-02
+p2_bus_full         =  1.142110e+01 at=  7.606040e-02
+p1_peak_a           =  -9.525873e-01 at=  7.746040e-02
+p2_peak_a           =  -1.963351e+00 at=  7.576040e-02
+p2_charge_a         =  -4.324831e-01 at=  2.100000e-02
+p1_meter_residual   =  5.406032e-01
+p2_player_residual  =  5.212053e-01
+p2_core_after       =  1.136165e+01
+p2_core_start_a     =  1.262172e-01 at=  1.600046e-03
+p2_vu_start_a       =  5.735616e-02 at=  1.300046e-03
 start.cir   V or A, negative current leaves a source
+V2 p2 0 12.45
 p1_core_min         =  1.169940e+01 at=  8.026040e-02
 p1_meter_min        =  1.169940e+01 at=  7.796040e-02
 p1_vu_min           =  1.173315e+01 at=  7.816040e-02
@@ -59,6 +109,8 @@ p2_player_min       =  1.224437e+01 at=  7.621040e-02
 p2_vu_min           =  1.234562e+01 at=  7.621040e-02
 p2_scope_min        =  1.231187e+01 at=  7.621040e-02
 p2_spectrum_min     =  1.231187e+01 at=  7.621040e-02
+p2_bus_light        =  1.244802e+01 at=  3.000500e-02
+p2_bus_full         =  1.239102e+01 at=  7.606040e-02
 p1_peak_a           =  -9.525873e-01 at=  7.766040e-02
 p2_peak_a           =  -1.965943e+00 at=  7.596040e-02
 p2_charge_a         =  -9.833625e-01 at=  1.058000e-02

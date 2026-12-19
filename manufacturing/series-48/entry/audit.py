@@ -30,7 +30,8 @@ def _read_artwork(folder: Path) -> LayerStack:
    fab = folder / "fabrication"
    job = json.loads((fab / f"{name}-job.gbrjob").read_bytes())
    props = job["GeneralSpecs"]
-   require(props["ProjectId"]["Name"] == name and props["ProjectId"]["Revision"] == "01", "Revision")
+   revision = "02" if name == "Entry48" else "01"
+   require(props["ProjectId"]["Name"] == name and props["ProjectId"]["Revision"] == revision, "Revision")
    require(props["BoardThickness"] == BOARD_THICKNESS_MM and props["LayerNumber"] == COPPER_LAYERS and props["Finish"] == "ENIG", "Stack")
    require([x["Thickness"] for x in job["MaterialStackup"] if x["Type"] == "Copper"] == ([0.07, 0.07] if name == "Entry48" else [0.105, 0.105]), "Copper")
    with warnings.catch_warnings(record=True) as notes:

@@ -1,0 +1,45 @@
+* A48-02 post-LC differential monitor and RUN logic load, engineering only.
+* Both detector channels use this network. Ideal sources and comparator inputs.
+Vaux aux 0 12
+* First half sine starts abruptly. 40 V peak differential, 20 Hz.
+Vmusic audio 0 SIN(0 40 20)
+Bclip wave 0 V=(time < 1 ? v(audio) : 0)
+Vdc offset 0 PWL(0 0 4 0 4.00001 48 5 48 5.00001 0 8 0 8.00001 -48 9 -48 9.00001 0 12 0 12.00001 3 13 3)
+Bp lp 0 V=24+0.5*(v(wave)+v(offset))
+Bn ln 0 V=24-0.5*(v(wave)+v(offset))
+R30 lp lp1 100k
+R31 lp1 0 10k
+R32 lp1 lp2 100k
+R33 lp2 lpb 4.7k
+R34 lpb aux 270k
+R35 ln ln1 100k
+R36 ln1 0 10k
+R37 ln1 ln2 100k
+R38 ln2 lnb 4.7k
+R39 lnb aux 270k
+C54 lp1 ln1 10u
+C55 lp2 ln2 1u
+Bmargin margin 0 V=min(v(lnb)-v(lp2),v(lpb)-v(ln2))
+* Electrical limits at 3 V test point. No dynamic device models.
+Vpanel panel 0 2.4
+R81 panel run_h 47.047
+R82 run_h 0 46953
+R50 run_h 0 9990
+Vbias v3 0 3.234
+R64 v3 run_h 39390
+R65 run_h run_div 99.9k
+R66 run_div 0 22.0779k
+Irecv run_h 0 5.025u
+Idiv run_div 0 15n
+Vdrive drive 0 2.4
+R5 drive reset_n 101
+R6 reset_n 0 4653
+Ireset reset_n 0 100u
+.tran 50u 13
+.meas tran music_margin MIN v(margin) from=0 to=1.9
+.meas tran pos_trip WHEN v(margin)=0 FALL=1 TD=4
+.meas tran neg_trip WHEN v(margin)=0 FALL=1 TD=8
+.meas tran small_trip WHEN v(margin)=0 FALL=1 TD=12
+.meas tran run_min FIND v(run_h) AT=1
+.meas tran reset_min FIND v(reset_n) AT=1
+.end

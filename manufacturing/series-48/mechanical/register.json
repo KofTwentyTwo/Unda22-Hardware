@@ -1,6 +1,7 @@
 {
    "Amp": {
       "body": 218,
+      "adapter_x": 37,
       "boards": {
          "A48": [
             8,
@@ -27,6 +28,17 @@
       "rotations_deg": {
          "Entry48": 180
       }
+   },
+   "Inlet48": {
+      "width": 22.4,
+      "height": 33,
+      "window": [18.8, 15],
+      "holes": [[0, 11.5], [4, -11.5]],
+      "bore": 3.4,
+      "stand_off": 28,
+      "coupon": 1.6,
+      "free_lead": 12.7,
+      "body_allowance": 32.43
    },
    "Power1": {
       "body": 108,

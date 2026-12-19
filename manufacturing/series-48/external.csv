@@ -16,9 +16,14 @@ Amp,Input to control,1,JST,XHP-6 with 6 SXH-001T-P0.6 and six 24 AWG conductors,
 Amp,Input to AmpPanel,1,JST,XHP-8 with 8 SXH-001T-P0.6 for W1 set in AmpPanel BOM,Count lead set once and verify pull relief
 Amp,Speaker pairs,2,Unda22,Isolated 1.5 mm2 copper pairs,Strain relief terminal torque and spacing
 Standalone,Controlled local link,1,JST,XHP-2 with two SXH-001T-P0.6 contacts,Prove exclusion in docked unit
-Standalone or Power2,External 48 V source,1,Unselected,Isolated DC with bounded overshoot pulse and sustained fault shutdown,No qualified purchase part
-Standalone or Power2,Keyed high-current inlet,1,Unselected,Distinct from 12 V and all outputs,Shutter polarity PE and strain qualification
-Standalone or Power2,Inlet to Entry48,1,Unda22,1.5 mm2 copper pair,Source fault exposure insulation and secured route
+Standalone or Power2,External 48 V source,1,Unselected,Isolated DC with bounded overshoot pulse and latching shutdown per supply.md,No qualified purchase part
+Standalone or Power2,Inlet carrier,1,Unda22,Inlet48-duct with Inlet48-blank,Uncut fit blank only. Needs confirmed panel profile strength and fasteners
+Standalone or Power2,Inlet housing,1,Molex,2138141102,Verify production profile plus pull and latch
+Standalone or Power2,Inlet terminals,2,Molex,1054170334,Tool section insulation and fatigue
+Standalone or Power2,Terminal assurance,2,Molex,1054150002,One per mating housing including adapter assembly
+Standalone or Power2,Adapter harness housing,1,Molex,2004561212,Supply vendor termination only
+Standalone or Power2,Adapter harness terminals,2,Molex,0768230321,Supply vendor termination only
+Standalone or Power2,Inlet to Entry48,1,Unda22,1.5 mm2 stranded tinned copper pair,Source fault exposure insulation and secured route
 Standalone or Power2,Protected main output,1,Unda22,1.5 mm2 copper pair from J2,Standalone to A48 or Power2 to SupplyPort
 Docked Amp,Inlet to stage,1,Unda22,1.5 mm2 copper pair AmpInlet to A48,Prove clearance bleed and touch protection
 Power2,Auxiliary distribution link,1,JST,2 VHR-2N with 4 SVH-21T-P1.1 and 20 AWG pair,Input capacitance fuse coordination and bending

@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "9.0.8+dfsg-1"
     },
-    "CreationDate": "2026-12-18T18:36:25-06:00"
+    "CreationDate": "2026-12-19T06:10:59-06:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "Distribution",
       "GUID": "44697374-7269-4627-9574-696f6e2e6b69",
-      "Revision": "SD1"
+      "Revision": "SD2"
     },
     "Size": {
       "X": 92.1,

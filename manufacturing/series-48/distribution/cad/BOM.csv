@@ -118,7 +118,13 @@ R61,FIT,FIT,1k,Yageo,RC0603FR-071KL,R0603,1% 100 mW,https://yageogroup.com/compo
 R62,DNP,FIT,680,Yageo,RC0603FR-07680RL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07680RL
 R63,FIT,FIT,100,Yageo,RC1206FR-07100RL,R1206,1% 250 mW,https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-07100RL
 R64,FIT,FIT,100k,Yageo,RC0603FR-07100KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07100KL
-U1,DNP,FIT,TEN 40-4812N,Traco Power,TEN 40-4812N,TEN40N,36-75 V isolated 12 V 3.33 A,https://www.tracopower.com/products/ten40n.pdf
+R65,DNP,FIT,2M,Yageo,RC0603FR-072ML,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-072ML
+R66,DNP,FIT,1M,Yageo,RC0603FR-071ML,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071ML
+R67,DNP,FIT,470k,Yageo,RC0603FR-07470KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07470KL
+R68,DNP,FIT,240k,Yageo,RC0603FR-07240KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07240KL
+R69,DNP,FIT,2M2,Yageo,RC0603FR-072M2L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-072M2L
+R70,DNP,FIT,2M2,Yageo,RC0603FR-072M2L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-072M2L
+U1,DNP,FIT,TEN 40-4812N,Traco Power,TEN 40-4812N,TEN40N,36-75 V isolated 12 V 3.33 A. Calibrate per serial.,https://www.tracopower.com/products/ten40n.pdf
 U2,FIT,FIT,TLV70433,Texas Instruments,TLV70433DBVR,DBV5,3.3 V logic LDO,https://www.ti.com/lit/ds/symlink/tlv704.pdf
 U3,FIT,FIT,TPS3700,Texas Instruments,TPS3700DDCR,DDC6,0.4 V dual window comparator,https://www.ti.com/lit/ds/symlink/tps3700.pdf
 U4,FIT,FIT,LTC2954-1,Analog Devices,LTC2954ITS8-1#TRPBF,TS8,Active-high pushbutton controller,https://www.analog.com/media/en/technical-documentation/data-sheets/2954fb.pdf

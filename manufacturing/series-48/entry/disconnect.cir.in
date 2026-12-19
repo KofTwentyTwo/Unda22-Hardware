@@ -1,0 +1,27 @@
+* Entry48 02 monitor, powered cold RC step. Behavioral, no silicon models.
+* Source in A as volts, opening delay includes comparator and gate budget.
+Vvin vin 0 50.4
+R1 vin uv 40.2k
+R2 uv 0 499
+Brequest demand 0 V=@amps
+Bactual amps 0 V=v(demand)*(v(disconnect)<0.5)
+Bina current 0 V=max(0,min(4.6,v(amps)*@slope+@offset))
+R9 current average @r9
+R10 trip average @r10
+C7 average 0 @cap ic=0
+Bcomp trip 0 V=v(average)>@threshold ? 4.7 : @low
+R12 trip kill 1k
+R13 kill 0 100k
+Cq4 kill 0 180p ic=0
+Sq4 uv 0 kill 0 pull
+.model pull SW(Ron=40 Roff=1G Vt=2 Vh=0.1)
+Bfault fault 0 V=v(uv)<0.4925 ? 1 : 0
+Rbudget fault disconnect 72.135k
+Cbudget disconnect 0 1n ic=0
+.tran 5u 600m 0 5u uic
+.meas tran isolated when v(disconnect)=0.5 rise=1
+.meas tran finalavg find v(average) at=590m
+.meas tran finaluv find v(uv) at=590m
+.meas tran residual max v(amps) from=400m to=600m
+.meas tran letthrough integ par('v(amps)*v(amps)') from=0 to=600m
+.end

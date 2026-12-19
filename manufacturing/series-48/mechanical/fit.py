@@ -47,7 +47,7 @@ def export(name: str, part: cq.Workplane, polymer: bool = True) -> None:
    file = OUT / (name + ".step")
    cq.exporters.export(part, str(file))
    data = file.read_text(encoding="utf-8")
-   file.write_text(re.sub(r"(?<=Model',')\d{4}-[\dT:-]+", "2026-12-18T00:00:00", data), encoding="utf-8", newline="\n")
+   file.write_text(re.sub(r"(?<=Model',')\d{4}-[\dT:-]+", "2026-12-19T00:00:00", data), encoding="utf-8", newline="\n")
    rebuilt = cq.importers.importStep(str(file)).val()
    require(rebuilt.isValid() and abs(rebuilt.Volume() - solid.Volume()) < MAX_STEP_VOLUME_ERROR_MM3, name + " STEP")
    if polymer:
@@ -130,6 +130,32 @@ def carrier(model: str) -> None:
    export(model + "-tray", tray)
 
 
+def inlet_holes(part: cq.Workplane, center: float, depth: float, *, open_throat: bool) -> cq.Workplane:
+   """Index the carrier and removable blank without approximating the supplier latch."""
+   data = REG["Inlet48"]
+   if open_throat:
+      w, h = data["window"]
+      part = part.cut(RECT(center, 0, w, h, depth + 2, 0.65, -1))
+   for dx, z in data["holes"]:
+      part = part.cut(PIN(center + dx, z, data["bore"], -1, depth + 2))
+      require(not part.val().isInside((center + dx, z, 1)), "Inlet mount")
+      require(part.val().isInside((center - dx, -z, 1)), "Inlet orientation")
+   require(part.val().isInside((center, 0, 1)) != open_throat, "Inlet window")
+   return part
+
+
+def inlet_cassette() -> None:
+   """Reserve the connector and straight wire volume up to the first board edge."""
+   data = REG["Inlet48"]
+   for name in ("Amp", "Power2"):
+      nearest = min(pos[1] for pos in REG[name]["boards"].values())
+      straight = data["stand_off"] + 3 + nearest - data["body_allowance"]
+      require(straight > data["free_lead"], "Inlet straight wire clearance")
+   for name, depth, throat in (("Inlet48-duct", data["stand_off"], True), ("Inlet48-blank", data["coupon"], False)):
+      panel = RECT(0, 0, data["width"], data["height"], depth, 1.3)
+      export(name, inlet_holes(panel, 0, depth, open_throat=throat))
+
+
 def rear(model: str, rack: bool = False, standalone: bool = False) -> None:
    """Dock ends. The DC and control harnesses pass to a separate captive terminal plate."""
    width = REG[model]["body"]
@@ -146,11 +172,13 @@ def rear(model: str, rack: bool = False, standalone: bool = False) -> None:
       # Rear ports expose insulated service inserts. Header bodies remain internal.
       for x in REG[model]["rear_inserts"]:
          plate = plate.cut(RECT(x - width / 2, 0, 12, 15, 10, 1, -1))
-      plate = plate.cut(RECT(REG[model]["adapter_x"] - width / 2, 0, 17, 10, 10, 1, -1))
+      if model == "Power1":
+         plate = plate.cut(RECT(REG[model]["adapter_x"] - width / 2, 0, 17, 10, 10, 1, -1))
    if standalone:
       require(model == "Amp" and not rack, "Standalone panel")
-      plate = plate.cut(RECT(37 - width / 2, 0, 17, 10, 10, 1, -1))
-   elif width == DOUBLE_BAY_MM:
+   if standalone or model == "Power2":
+      plate = inlet_holes(plate, REG[model]["adapter_x"] - width / 2, 6, open_throat=True)
+   if not standalone and width == DOUBLE_BAY_MM:
       p = (181 if rack else 37) - width / 2
       # Keep the optocoupler loop separate from both port lands. Face
       # the two feedthroughs toward the common seam in the rack.
@@ -221,6 +249,7 @@ if __name__ == "__main__":
    rear("Power2", rack=True)
    rear("Amp", standalone=True)
    hardware()
+   inlet_cassette()
    with (OUT / "parts.csv").open("w", encoding="utf8", newline="") as dest:
       writer = csv.writer(dest, lineterminator="\n")
       writer.writerow(["Part", "Material", "Width_mm", "Depth_mm", "Height_mm", "Volume_mm3"])

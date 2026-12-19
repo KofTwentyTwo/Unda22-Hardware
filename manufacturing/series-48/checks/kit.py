@@ -13,10 +13,10 @@ from collections import Counter
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from contracts import AMP, LEVEL, MODES, REPO, ROOT, evidence, population, require, rows
+from contracts import AMP, GAINS, LEVEL, MODES, REPO, ROOT, evidence, population, require, rows
 from export import OUT, fingerprint
 
-TOTAL_FIT, PRINTED_FIT = 17, 15
+TOTAL_FIT, PRINTED_FIT = 19, 17
 SEAL = ROOT / "source.sha256"
 TARGET = REPO / "out/SERIES-48"
 FIT = REPO / "out/S48-fit"
@@ -70,7 +70,7 @@ def variants() -> bytes:
    writer = csv.writer(table, lineterminator="\n")
    writer.writerow(["Assembly", "Board", "Ref", "Population", "Manufacturer", "Part", "Status"])
    for mode, boards in MODES.items():
-      for gain in ("A4", "A8") if AMP[0] in boards else (None,):
+      for gain in tuple(GAINS) if AMP[0] in boards else (None,):
          assembly = mode + ("-" + gain if gain else "")
          for (board, ref), data in sorted(population(mode, gain).items()):
             writer.writerow([assembly, board, ref, *data, "HOLD"])
@@ -91,7 +91,7 @@ def quantities(populations: bytes) -> bytes:
       key = maker, row["Part"]
       counts.setdefault(key, Counter())[name] += 1
       choices[name] = choices.get(name, 0) + 1
-   totals = {"Power1": 98, "Power2": 181, "Standalone-A4": 191, "Standalone-A8": 191, "Desk48-A4": 351, "Desk48-A8": 351, "Rack48-A4": 351, "Rack48-A8": 351}
+   totals = {"Power1": 98, "Power2": 199, **{f"{mode}-{gain}": n for mode, n in (("Standalone", 278), ("Desk48", 444), ("Rack48", 444)) for gain in GAINS}}
    require(choices == totals, "Review count change against unit manifests")
    table = io.StringIO(newline="")
    writer = csv.writer(table, lineterminator="\n")
@@ -132,7 +132,7 @@ def package(full: bool, update: bool) -> None:
    require(SEAL.read_bytes() == seal, "Source change. Review evidence before resealing.")
    files[SEAL.relative_to(REPO).as_posix()] = seal
    files["START-HERE.txt"] = (
-      b"Unda22 Series 48  /  01  /  HOLD\n\nEngineering review only. No fabrication, order, energization or release.\n"
+      b"Unda22 Series 48  /  02  /  HOLD\n\nEngineering review only. No fabrication, order, energization or release.\n"
       b"Read manufacturing/series-48/README.md and review.md first.\n"
       b"The population index contains mutually exclusive alternatives. Never sum across assemblies.\n"
       b"For board-only review use the specified variant stencils. No approved machine rotations.\n"
@@ -148,7 +148,7 @@ def package(full: bool, update: bool) -> None:
    path = TARGET / name
    with ZipFile(path, "w") as z:
       for key, data in sorted(files.items()):
-         item = ZipInfo(key, (2026, 12, 18, 0, 0, 0))
+         item = ZipInfo(key, (2026, 12, 19, 0, 0, 0))
          item.create_system = 3
          item.external_attr = 0o100644 << 16
          z.writestr(item, data, compress_type=ZIP_DEFLATED, compresslevel=9)

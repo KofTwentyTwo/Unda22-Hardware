@@ -259,10 +259,11 @@ def paired_model(folder: Path) -> list[str]:
             target = LOAD_TARGETS[load]
             required = SOURCE_RMS * math.sqrt(target / watts)
             lines.append(f"{row['Assembly']:>4}    {source:10.3f}    {drive:10.4f}    {load:6}    {20 * math.log10(voltage / SOURCE_RMS):7.3f}   {voltage:10.3f}    {watts:6.2f}   {required:7.4f} Vrms")
-   corner = sensitivity(folder, 20000, 0.001, high_gain=True)
-   power = (corner * 10 ** (gains[4] / 20)) ** 2 / 4
-   require(power < LOAD_TARGETS[4], "A4 high-gain resistor corner exceeds modeled 150 W target")
-   lines.append(f"A4 high-gain resistor corner at 1 mOhm source, 2.0 Vrms, 4 ohm load = {power:.3f} W/ch. No IC gain spread, clipping or limiting model.")
+   for name, series, limit in (("A4", 20000, LOAD_TARGETS[4]), ("A4L", 30100, 100)):
+      corner = sensitivity(folder, series, 0.001, high_gain=True)
+      power = (corner * 10 ** (gains[4] / 20)) ** 2 / 4
+      require(power < limit, f"{name} high-gain resistor corner exceeds modeled {limit} W target")
+      lines.append(f"{name} high-gain resistor corner at 1 mOhm source, 2.0 Vrms, 4 ohm load = {power:.3f} W/ch. No IC gain spread, clipping or limiting model.")
    return lines
 
 

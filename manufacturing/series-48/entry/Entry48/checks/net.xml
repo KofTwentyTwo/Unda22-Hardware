@@ -2,13 +2,13 @@
 <export version="E">
   <design>
     <source>Entry48.kicad_sch</source>
-    <date>2026-12-18T18:27:47-0600</date>
+    <date>2026-12-19T06:12:21-0600</date>
     <tool>Eeschema 9.0.8+dfsg-1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>Unda22 / Entry48</title>
         <company/>
-        <rev>01</rev>
+        <rev>02</rev>
         <date/>
         <source>Entry48.kicad_sch</source>
         <comment number="1" value="ENGINEERING HOLD - NO ORDER OR POWER"/>
@@ -119,6 +119,54 @@
       <property name="Sheetfile" value="Entry48.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>c7d55c78-b309-522d-8f26-57102df58935</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>2.2u 50V X7R</value>
+      <footprint>Primary48:C1206_180</footprint>
+      <fields>
+        <field name="MPN">C1206C225K5RACTU</field>
+        <field name="Footprint">Primary48:C1206_180</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="C1206_180" description=""/>
+      <property name="MPN" value="C1206C225K5RACTU"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Entry48.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f0e6fca6-14ef-5657-a4cb-0c84ad6960ba</tstamps>
+    </comp>
+    <comp ref="C8">
+      <value>100n 100V</value>
+      <footprint>Primary48:C1206_0</footprint>
+      <fields>
+        <field name="MPN">GRM31CR72A104KA01L</field>
+        <field name="Footprint">Primary48:C1206_0</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="C1206_0" description=""/>
+      <property name="MPN" value="GRM31CR72A104KA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Entry48.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bb8dc93e-8970-5c5d-9573-7fd9dbe46d86</tstamps>
+    </comp>
+    <comp ref="C9">
+      <value>100n 100V</value>
+      <footprint>Primary48:C1206_180</footprint>
+      <fields>
+        <field name="MPN">GRM31CR72A104KA01L</field>
+        <field name="Footprint">Primary48:C1206_180</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="C1206_180" description=""/>
+      <property name="MPN" value="GRM31CR72A104KA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Entry48.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5df977ef-a894-5ea6-a5b5-a04d32db4913</tstamps>
     </comp>
     <comp ref="D1">
       <value>51V TVS</value>
@@ -332,33 +380,49 @@
       <sheetpath names="/" tstamps="/"/>
       <tstamps>1ecb9da7-a31a-5cca-80c4-0c9f65fb0825</tstamps>
     </comp>
+    <comp ref="Q4">
+      <value>2N7002P</value>
+      <footprint>Primary48:NMOS3_90</footprint>
+      <fields>
+        <field name="MPN">2N7002P,215</field>
+        <field name="Footprint">Primary48:NMOS3_90</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="NMOS3_90" description=""/>
+      <property name="MPN" value="2N7002P,215"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Entry48.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2b64c8d2-0f6d-54bd-a129-3380cd8d620e</tstamps>
+    </comp>
     <comp ref="R1">
-      <value>80.6k 0.1%</value>
+      <value>40.2k 0.1%</value>
       <footprint>Primary48:R0805_270</footprint>
       <fields>
-        <field name="MPN">RT0805BRD0780K6L</field>
+        <field name="MPN">RT0805BRD0740K2L</field>
         <field name="Footprint">Primary48:R0805_270</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Primary48" part="R0805_270" description=""/>
-      <property name="MPN" value="RT0805BRD0780K6L"/>
+      <property name="MPN" value="RT0805BRD0740K2L"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Entry48.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>01ebd8b3-0b34-5033-8376-98ed88fe4a51</tstamps>
     </comp>
     <comp ref="R2">
-      <value>1k 0.1%</value>
+      <value>499R 0.1%</value>
       <footprint>Primary48:R0805_270</footprint>
       <fields>
-        <field name="MPN">RT0805BRD071KL</field>
+        <field name="MPN">RT0805BRD07499RL</field>
         <field name="Footprint">Primary48:R0805_270</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Primary48" part="R0805_270" description=""/>
-      <property name="MPN" value="RT0805BRD071KL"/>
+      <property name="MPN" value="RT0805BRD07499RL"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Entry48.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -397,16 +461,16 @@
       <tstamps>2b4b1706-1d17-596d-870e-58f28c24af3e</tstamps>
     </comp>
     <comp ref="R5">
-      <value>100k 0.1%</value>
+      <value>10k</value>
       <footprint>Primary48:R0805_0</footprint>
       <fields>
-        <field name="MPN">RT0805BRD07100KL</field>
+        <field name="MPN">RC0805FR-0710KL</field>
         <field name="Footprint">Primary48:R0805_0</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Primary48" part="R0805_0" description=""/>
-      <property name="MPN" value="RT0805BRD07100KL"/>
+      <property name="MPN" value="RC0805FR-0710KL"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="Entry48.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -459,6 +523,86 @@
       <property name="Sheetfile" value="Entry48.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>3ffbce51-8fba-5d1c-a4d5-b6216078d14c</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>44.2k 0.1%</value>
+      <footprint>Primary48:R0805_180</footprint>
+      <fields>
+        <field name="MPN">RT0805BRD0744K2L</field>
+        <field name="Footprint">Primary48:R0805_180</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="R0805_180" description=""/>
+      <property name="MPN" value="RT0805BRD0744K2L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Entry48.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d8fb761-6e53-54ad-a454-b90d6b549309</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>100k 0.1%</value>
+      <footprint>Primary48:R0805_270</footprint>
+      <fields>
+        <field name="MPN">RT0805BRD07100KL</field>
+        <field name="Footprint">Primary48:R0805_270</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="R0805_270" description=""/>
+      <property name="MPN" value="RT0805BRD07100KL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Entry48.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8de480b0-f78c-5301-b94b-5fd19eb0dc8c</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>10k 1W</value>
+      <footprint>Primary48:R2512_270</footprint>
+      <fields>
+        <field name="MPN">RC2512FK-0710KL</field>
+        <field name="Footprint">Primary48:R2512_270</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="R2512_270" description=""/>
+      <property name="MPN" value="RC2512FK-0710KL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Entry48.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2614e5a6-983b-519d-81ae-0f6d1e81084e</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>1k 0.1%</value>
+      <footprint>Primary48:R0805_90</footprint>
+      <fields>
+        <field name="MPN">RT0805BRD071KL</field>
+        <field name="Footprint">Primary48:R0805_90</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="R0805_90" description=""/>
+      <property name="MPN" value="RT0805BRD071KL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Entry48.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5c948c1b-1e50-5e76-8286-dfbe744d8277</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>100k 0.1%</value>
+      <footprint>Primary48:R0805_0</footprint>
+      <fields>
+        <field name="MPN">RT0805BRD07100KL</field>
+        <field name="Footprint">Primary48:R0805_0</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="R0805_0" description=""/>
+      <property name="MPN" value="RT0805BRD07100KL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Entry48.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6314270a-ff0a-5797-9ea3-3afc693abe57</tstamps>
     </comp>
     <comp ref="RS1">
       <value>2m 1%</value>
@@ -524,6 +668,54 @@
       <property name="Sheetfile" value="Entry48.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>270ff6ef-e1af-5cc9-a2b6-5fd6ed322ba4</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>INA293B3</value>
+      <footprint>Primary48:DBV5B_0</footprint>
+      <fields>
+        <field name="MPN">INA293B3IDBVR</field>
+        <field name="Footprint">Primary48:DBV5B_0</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="DBV5B_0" description=""/>
+      <property name="MPN" value="INA293B3IDBVR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Entry48.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f384139f-6f1e-55d4-bbc5-ac1962328b1f</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>TLV3012B</value>
+      <footprint>Primary48:DBV6_0</footprint>
+      <fields>
+        <field name="MPN">TLV3012BIDBVR</field>
+        <field name="Footprint">Primary48:DBV6_0</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="DBV6_0" description=""/>
+      <property name="MPN" value="TLV3012BIDBVR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Entry48.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>90445d3a-d36b-5452-b616-b9c6aa261e33</tstamps>
+    </comp>
+    <comp ref="U5">
+      <value>LM4040A50</value>
+      <footprint>Primary48:DBZ3_0</footprint>
+      <fields>
+        <field name="MPN">LM4040A50IDBZR</field>
+        <field name="Footprint">Primary48:DBZ3_0</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="DBZ3_0" description=""/>
+      <property name="MPN" value="LM4040A50IDBZR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="Entry48.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8931c43f-209b-585c-be0c-582d16381c0f</tstamps>
     </comp>
   </components>
   <libparts>
@@ -592,6 +784,53 @@
         <pin num="1" name="G" type="passive"/>
         <pin num="2" name="D" type="passive"/>
         <pin num="3" name="S" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Primary48" part="DBV5B_0">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">DBV5B_0</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OUT" type="output"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="VS" type="passive"/>
+        <pin num="4" name="IN+" type="input"/>
+        <pin num="5" name="IN-" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="Primary48" part="DBV6_0">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">DBV6_0</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OUT" type="output"/>
+        <pin num="2" name="V-" type="passive"/>
+        <pin num="3" name="IN+" type="input"/>
+        <pin num="4" name="IN-" type="input"/>
+        <pin num="5" name="REF" type="output"/>
+        <pin num="6" name="V+" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Primary48" part="DBZ3_0">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">DBZ3_0</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+        <pin num="3" name="A_OR_FLOAT" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="Primary48" part="DDF8_0">
@@ -669,6 +908,20 @@
         <pin num="10" name="GATE" type="output"/>
       </pins>
     </libpart>
+    <libpart lib="Primary48" part="NMOS3_90">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">NMOS3_90</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="passive"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Primary48" part="Nano2_180">
       <fields>
         <field name="Reference">F</field>
@@ -686,6 +939,19 @@
       <fields>
         <field name="Reference">R</field>
         <field name="Value">R0805_0</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Primary48" part="R0805_180">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R0805_180</field>
         <field name="Footprint"/>
         <field name="Datasheet"/>
         <field name="Description"/>
@@ -725,6 +991,19 @@
       <fields>
         <field name="Reference">R</field>
         <field name="Value">R2512_180</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Primary48" part="R2512_270">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R2512_270</field>
         <field name="Footprint"/>
         <field name="Datasheet"/>
         <field name="Description"/>
@@ -822,7 +1101,13 @@
       <node ref="F2" pin="2" pintype="passive"/>
       <node ref="J3" pin="1" pinfunction="DC" pintype="passive"/>
     </net>
-    <net code="2" name="/BUS48" class="Default">
+    <net code="2" name="/AVERAGE" class="Default">
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="IN+" pintype="input"/>
+    </net>
+    <net code="3" name="/BUS48" class="Default">
       <node ref="C3" pin="1" pinfunction="+" pintype="passive"/>
       <node ref="C6" pin="1" pintype="passive"/>
       <node ref="F2" pin="1" pintype="passive"/>
@@ -830,17 +1115,22 @@
       <node ref="R8" pin="1" pintype="passive"/>
       <node ref="RS1" pin="2" pintype="passive"/>
       <node ref="U1" pin="8" pinfunction="VOUT" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="IN-" pintype="input"/>
     </net>
-    <net code="3" name="/ENABLE" class="Default">
+    <net code="4" name="/CURRENT" class="Default">
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="OUT" pintype="output"/>
+    </net>
+    <net code="5" name="/ENABLE" class="Default">
       <node ref="R5" pin="2" pintype="passive"/>
       <node ref="R6" pin="1" pintype="passive"/>
       <node ref="U1" pin="6" pinfunction="~{SHDN}" pintype="input"/>
     </net>
-    <net code="4" name="/FAULT_N" class="Default">
+    <net code="6" name="/FAULT_N" class="Default">
       <node ref="TP1" pin="1" pintype="passive"/>
       <node ref="U1" pin="7" pinfunction="~{FAULT}" pintype="open_collector"/>
     </net>
-    <net code="5" name="/FUSED" class="Default">
+    <net code="7" name="/FUSED" class="Default">
       <node ref="C4" pin="2" pintype="passive"/>
       <node ref="C5" pin="1" pintype="passive"/>
       <node ref="F1" pin="2" pintype="passive"/>
@@ -848,43 +1138,66 @@
       <node ref="U2" pin="1" pinfunction="EN" pintype="passive"/>
       <node ref="U2" pin="5" pinfunction="SOURCE" pintype="passive"/>
     </net>
-    <net code="6" name="/GATE" class="Default">
+    <net code="8" name="/GATE" class="Default">
       <node ref="Q1" pin="1" pinfunction="G" pintype="passive"/>
       <node ref="Q2" pin="1" pinfunction="G" pintype="passive"/>
       <node ref="R7" pin="1" pintype="passive"/>
       <node ref="U1" pin="10" pinfunction="GATE" pintype="output"/>
     </net>
-    <net code="7" name="/OV" class="Default">
+    <net code="9" name="/KILL" class="Default">
+      <node ref="Q4" pin="1" pinfunction="G" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+    </net>
+    <net code="10" name="/MON5" class="Default">
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="VS" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="V+" pintype="passive"/>
+      <node ref="U5" pin="1" pinfunction="K" pintype="passive"/>
+    </net>
+    <net code="11" name="/OV" class="Default">
       <node ref="R3" pin="2" pintype="passive"/>
       <node ref="R4" pin="1" pintype="passive"/>
       <node ref="U1" pin="3" pinfunction="OV" pintype="input"/>
     </net>
-    <net code="8" name="/PUMP" class="Default">
+    <net code="12" name="/PUMP" class="Default">
       <node ref="C4" pin="1" pintype="passive"/>
       <node ref="U2" pin="4" pinfunction="VCAP" pintype="passive"/>
     </net>
-    <net code="9" name="/RAMP" class="Default">
+    <net code="13" name="/RAMP" class="Default">
       <node ref="C2" pin="1" pintype="passive"/>
       <node ref="R7" pin="2" pintype="passive"/>
     </net>
-    <net code="10" name="/RAW" class="Default">
+    <net code="14" name="/RAW" class="Default">
       <node ref="F1" pin="1" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="DC" pintype="passive"/>
     </net>
-    <net code="11" name="/REV_G" class="Default">
+    <net code="15" name="/REF" class="Default">
+      <node ref="U4" pin="4" pinfunction="IN-" pintype="input"/>
+      <node ref="U4" pin="5" pinfunction="REF" pintype="output"/>
+    </net>
+    <net code="16" name="/REV_G" class="Default">
       <node ref="Q3" pin="1" pinfunction="G" pintype="passive"/>
       <node ref="U2" pin="6" pinfunction="GATE" pintype="passive"/>
     </net>
-    <net code="12" name="/RTN" class="Default">
+    <net code="17" name="/RTN" class="Default">
       <node ref="C1" pin="2" pintype="passive"/>
       <node ref="C2" pin="2" pintype="passive"/>
       <node ref="C3" pin="2" pinfunction="-" pintype="passive"/>
       <node ref="C5" pin="2" pintype="passive"/>
       <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
       <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="RTN" pintype="passive"/>
       <node ref="J2" pin="2" pinfunction="RTN" pintype="passive"/>
       <node ref="J3" pin="2" pinfunction="RTN" pintype="passive"/>
+      <node ref="Q4" pin="2" pinfunction="S" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
       <node ref="R2" pin="2" pintype="passive"/>
       <node ref="R4" pin="2" pintype="passive"/>
       <node ref="R6" pin="2" pintype="passive"/>
@@ -892,38 +1205,49 @@
       <node ref="U1" pin="4" pinfunction="RETRY" pintype="passive"/>
       <node ref="U1" pin="5" pinfunction="GND" pintype="passive"/>
       <node ref="U2" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="V-" pintype="passive"/>
+      <node ref="U5" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="U5" pin="3" pinfunction="A_OR_FLOAT" pintype="passive"/>
     </net>
-    <net code="13" name="/SENSE" class="Default">
+    <net code="18" name="/SENSE" class="Default">
       <node ref="Q2" pin="2" pinfunction="D" pintype="passive"/>
       <node ref="RS1" pin="1" pintype="passive"/>
       <node ref="U1" pin="9" pinfunction="SENSE" pintype="input"/>
+      <node ref="U3" pin="4" pinfunction="IN+" pintype="input"/>
     </net>
-    <net code="14" name="/SOURCE" class="Default">
+    <net code="19" name="/SOURCE" class="Default">
       <node ref="Q1" pin="3" pinfunction="S" pintype="passive"/>
       <node ref="Q2" pin="3" pinfunction="S" pintype="passive"/>
     </net>
-    <net code="15" name="/UV" class="Default">
+    <net code="20" name="/TRIP" class="Default">
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="OUT" pintype="output"/>
+    </net>
+    <net code="21" name="/UV" class="Default">
+      <node ref="Q4" pin="3" pinfunction="D" pintype="passive"/>
       <node ref="R1" pin="2" pintype="passive"/>
       <node ref="R2" pin="1" pintype="passive"/>
       <node ref="U1" pin="2" pinfunction="UV" pintype="input"/>
     </net>
-    <net code="16" name="/VIN" class="Default">
+    <net code="22" name="/VIN" class="Default">
       <node ref="C1" pin="1" pintype="passive"/>
       <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
       <node ref="Q1" pin="2" pinfunction="D" pintype="passive"/>
       <node ref="Q3" pin="2" pinfunction="D" pintype="passive"/>
       <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
       <node ref="R3" pin="1" pintype="passive"/>
-      <node ref="R5" pin="1" pintype="passive"/>
       <node ref="U1" pin="1" pinfunction="VIN" pintype="passive"/>
     </net>
-    <net code="17" name="unconnected-(U2-NC-Pad3)" class="Default">
+    <net code="23" name="unconnected-(U2-NC-Pad3)" class="Default">
       <node ref="U2" pin="3" pinfunction="NC" pintype="passive+no_connect"/>
     </net>
-    <net code="18" name="unconnected-(U2-NC-Pad7)" class="Default">
+    <net code="24" name="unconnected-(U2-NC-Pad7)" class="Default">
       <node ref="U2" pin="7" pinfunction="NC" pintype="passive+no_connect"/>
     </net>
-    <net code="19" name="unconnected-(U2-NC-Pad8)" class="Default">
+    <net code="25" name="unconnected-(U2-NC-Pad8)" class="Default">
       <node ref="U2" pin="8" pinfunction="NC" pintype="passive+no_connect"/>
     </net>
   </nets>

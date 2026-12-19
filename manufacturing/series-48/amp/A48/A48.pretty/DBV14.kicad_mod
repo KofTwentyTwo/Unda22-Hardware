@@ -1,0 +1,6 @@
+(footprint "DBV14"(version 20240108)(generator "pcbnew")(layer "F.Cu")(property "Reference" "REF**"(at 0 0 0)(layer "F.Fab")(effects(font(size 0.8 0.8))))(property "Value" "DBV14"(at 0 1.27 0)(layer "F.Fab")(effects(font(size 1 1))(hide yes)))(attr smd)(fp_rect(start -2.05 -1.8)(end 2.05 1.8)(stroke(width .05)(type solid))(fill none)(layer "F.CrtYd"))(fp_rect(start -0.875 -1.525)(end 0.875 1.525)(stroke(width .05)(type solid))(fill none)(layer "F.Fab"))(fp_circle(center -1.3 -0.95)(end -1.03 -0.95)(stroke(width .07)(type solid))(fill solid)(layer "F.Fab"))
+(pad "1" smd rect(at -1.30000 -0.95000 0)(size 1.10000 0.60000)(layers "F.Cu" "F.Mask" "F.Paste"))
+(pad "2" smd rect(at -1.30000 0.00000 0)(size 1.10000 0.60000)(layers "F.Cu" "F.Mask" "F.Paste"))
+(pad "3" smd rect(at -1.30000 0.95000 0)(size 1.10000 0.60000)(layers "F.Cu" "F.Mask" "F.Paste"))
+(pad "4" smd rect(at 1.30000 0.95000 0)(size 1.10000 0.60000)(layers "F.Cu" "F.Mask" "F.Paste"))
+(pad "5" smd rect(at 1.30000 -0.95000 0)(size 1.10000 0.60000)(layers "F.Cu" "F.Mask" "F.Paste"))(model "${KICAD9_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"(offset(xyz 0 0 0))(scale(xyz 1 1 1))(rotate(xyz 0 0 0))))

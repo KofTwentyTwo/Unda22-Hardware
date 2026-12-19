@@ -19,11 +19,11 @@ def entry() -> Board:
       Item("Q1", "D2PAK", "100V N", "Infineon", "IPB020N10N5LFATMA1", "GATE VIN SOURCE", 32, 33, 90),
       Item("Q2", "D2PAK", "100V N", "Infineon", "IPB020N10N5LFATMA1", "GATE SENSE SOURCE", 37.08, 55, 270),
       Item("RS1", "WSLP", "2m 1%", "Vishay", "WSLP25122L000FEA", "SENSE BUS48", 37.08, 70, 270),
-      Item("R1", "R0805", "80.6k 0.1%", "Yageo", "RT0805BRD0780K6L", "VIN UV", 9, 39, 270),
-      Item("R2", "R0805", "1k 0.1%", "Yageo", "RT0805BRD071KL", "UV RTN", 9, 43.4, 270),
+      Item("R1", "R0805", "40.2k 0.1%", "Yageo", "RT0805BRD0740K2L", "VIN UV", 9, 39, 270),
+      Item("R2", "R0805", "499R 0.1%", "Yageo", "RT0805BRD07499RL", "UV RTN", 9, 43.4, 270),
       Item("R3", "R0805", "100k 0.1%", "Yageo", "RT0805BRD07100KL", "VIN OV", 4, 39, 270),
       Item("R4", "R0805", "976R 0.1%", "Yageo", "RT0805BRD07976RL", "OV RTN", 4, 43.4, 270),
-      Item("R5", "R0805", "100k 0.1%", "Yageo", "RT0805BRD07100KL", "VIN ENABLE", 4, 51),
+      Item("R5", "R0805", "10k", "Yageo", "RC0805FR-0710KL", "MON5 ENABLE", 4, 51),
       Item("R6", "R0805", "10k", "Yageo", "RC0805FR-0710KL", "ENABLE RTN", 8.5, 51),
       Item("R7", "R0805", "22k", "Yageo", "RC0805FR-0722KL", "GATE RAMP", 21, 39.5, 90),
       Item("C2", "C1210", "39n 5% C0G", "Knowles", "1210J1K00393JCTVM2", "RAMP RTN", 21, 34, 90),
@@ -33,11 +33,24 @@ def entry() -> Board:
       Item("J2", "MKDS", "AMP", "Phoenix Contact", "1715721", "BUS48 RTN", 39.62, 101),
       Item("F2", "Nano2", "2A slow", "Littelfuse", "0454002.MR", "BUS48 AUX48", 22, 82, 180),
       Item("J3", "VH", "AUX", "JST", "B2P-VH-FB-B", "AUX48 RTN", 14, 94),
+      Item("U3", "DBV5B", "INA293B3", "Texas Instruments", "INA293B3IDBVR", "CURRENT RTN MON5 SENSE BUS48", 21, 66),
+      Item("U4", "DBV6", "TLV3012B", "Texas Instruments", "TLV3012BIDBVR", "TRIP RTN AVERAGE REF REF MON5", 12.3, 62),
+      Item("U5", "DBZ3", "LM4040A50", "Texas Instruments", "LM4040A50IDBZR", "MON5 RTN RTN", 4, 65.7),
+      Item("Q4", "NMOS3", "2N7002P", "Nexperia", "2N7002P,215", "KILL RTN UV", 14.25, 52, 90),
+      Item("R9", "R0805", "44.2k 0.1%", "Yageo", "RT0805BRD0744K2L", "CURRENT AVERAGE", 15.5, 65.05, 180),
+      Item("R10", "R0805", "100k 0.1%", "Yageo", "RT0805BRD07100KL", "TRIP AVERAGE", 8.1, 62, 270),
+      Item("R11", "R2512", "10k 1W", "Yageo", "RC2512FK-0710KL", "VIN MON5", 3.35, 58, 270),
+      Item("R12", "R0805", "1k 0.1%", "Yageo", "RT0805BRD071KL", "TRIP KILL", 10.9, 55.45, 90),
+      Item("R13", "R0805", "100k 0.1%", "Yageo", "RT0805BRD07100KL", "KILL RTN", 14.25, 55.75),
+      Item("C7", "C1206", "2.2u 50V X7R", "KEMET", "C1206C225K5RACTU", "AVERAGE RTN", 10, 66.7, 180),
+      Item("C8", "C1206", "100n 100V", "Murata", "GRM31CR72A104KA01L", "MON5 RTN", 18.4, 60.4),
+      Item("C9", "C1206", "100n 100V", "Murata", "GRM31CR72A104KA01L", "MON5 RTN", 18.1, 69.2, 180),
       *screws([(4.5, 4.5), (49.5, 4.5), (4.5, 103.5), (49.5, 103.5)]),
    ]
    b = Board("Entry48", 54, 108, parts)
    _route_input(b)
    _route_output(b)
+   _route_monitor(b)
    return b
 
 
@@ -75,7 +88,7 @@ def _route_input(b: Board) -> None:
    b.wire("VIN", 0.5, (23, 29), (23, 30.5), (13.25, 30.5), (13.25, 37), (4, 37), (4, 38.05))
    b.wire("VIN", 0.4, (9, 37), (9, 38.05))
    b.wire("VIN", 0.26, (13.25, 37), (13.25, 44.4), (13.85, 45))
-   b.wire("VIN", 0.35, (4, 37), (1, 37), (1, 51), (3.05, 51))
+   b.wire("VIN", 0.35, (4, 37), (1, 37), (1, 55.05), (3.35, 55.05))
    b.wire("RTN", 4, (26.92, 6), (26.92, 9), (16.2, 19.72), layer="B")
    b.wire("RTN", 10, (16.2, 19.72), (10, 25.92), (10, 74), (18, 82), (37, 82), (42.16, 87.16), (42.16, 92), layer="B")
    b.wire("RTN", 3.4, (42.16, 92), (42.16, 101), layer="B")
@@ -129,7 +142,7 @@ def _route_output(b: Board) -> None:
    for txt, x, y in [
       ("UNDA22", 14, 7),
       ("ENTRY 48", 14, 10),
-      ("01   HOLD", 14, 13),
+      ("02   HOLD", 14, 13),
       ("J1", 39, 6),
       ("-      +", 29.46, 10),
       ("F1 15A", 27, 16),
@@ -149,8 +162,8 @@ def _route_output(b: Board) -> None:
       ("R3", 4, 35),
       ("R2", 9, 47),
       ("R4", 4, 47),
-      ("R5", 4, 54),
-      ("R6", 8.5, 54),
+      ("R5", 4, 48.5),
+      ("R6", 8.5, 48.5),
       ("FAULT", 20, 53),
       ("RS1", 43, 70),
       ("R8", 23, 73.5),
@@ -160,10 +173,67 @@ def _route_output(b: Board) -> None:
       ("+    -", 14, 97),
       ("+       -", 39.62, 97),
       ("J2  AMP", 40, 105),
-      ("NO POWER", 11, 61),
-      ("HOLD", 11, 64),
+      ("NO POWER", 7, 74),
+      ("HOLD", 7, 77),
    ]:
       b.legend(txt, x, y)
+
+
+def _route_monitor(b: Board) -> None:
+   """Keep monitor power upstream of the switches and take both inputs at RS1."""
+   # Split at the two sense tracks immediately outside the shunt lands.
+   for net, tap, via in (("SENSE", (33.4, 67.2), (24.6, 66.95)), ("BUS48", (33.4, 72.8), (23.6, 65.05))):
+      b.via(net, tap)
+      b.via(net, via)
+      b.wire(net, 0.24, (22.3, via[1]), via)
+   b.wire("SENSE", 0.24, (24.6, 66.95), (24.85, 67.2), (33.4, 67.2), layer="B")
+   b.wire("BUS48", 0.24, (23.6, 65.05), (23.6, 67.3), (24.2, 67.9), (28.5, 67.9), (33.4, 72.8), layer="B")
+   b.wire("CURRENT", 0.26, (19.7, 65.05), (16.45, 65.05))
+   b.wire("AVERAGE", 0.26, (14.55, 65.05), (13.1, 65.05), (11, 62.95), (8.1, 62.95))
+   b.wire("AVERAGE", 0.26, (11.6, 66.7), (11.6, 63.55))
+   b.wire("REF", 0.3, (13.6, 62), (13.6, 62.95))
+   b.wire("TRIP", 0.28, (8.1, 61.05), (11, 61.05), (11, 56.5), (10.9, 56.4))
+   b.wire("KILL", 0.28, (10.9, 54.5), (11.9, 54.5), (13.3, 53.1), (13.3, 55.75))
+   # Pull UV down for the fast gate sink. SHDN alone uses the slow sink.
+   b.wire("UV", 0.24, (13.85, 45.5), (15.9, 45.5))
+   b.wire("UV", 0.24, (14.25, 50.9), (15.9, 50.9))
+   for y in (45.5, 50.9):
+      b.via("UV", (15.9, y))
+   b.wire("UV", 0.24, (15.9, 45.5), (15.9, 50.9), layer="B")
+   b.wire("MON5", 0.35, (3.35, 60.95), (3.35, 64.35), (2.95, 64.75))
+   b.wire("MON5", 0.32, (3.35, 60.95), (6.1, 60.95), (6.1, 52.8), (3.05, 52.8), (3.05, 51))
+   b.wire("MON5", 0.25, (6.1, 55.45), (12.1, 55.45), (12.1, 58.3), (13.6, 59.8), (13.6, 61.05))
+   b.wire("MON5", 0.35, (13.6, 61.05), (14.25, 60.4), (18.35, 60.4), (18.35, 61.5), (19.45, 62.6), (21, 62.6), (21, 67.9), (19.7, 69.2), (19.7, 66.95))
+   b.wire("RTN", 0.35, (2.95, 66.65), (4.1, 66.65), (5.05, 65.7), (6.5, 65.7))
+   b.wire("RTN", 0.35, (6.5, 65.7), (7.5, 66.7), (8.4, 66.7))
+   b.wire("RTN", 0.35, (11, 62), (9.5, 62))
+   b.wire("RTN", 0.35, (15.2, 53.1), (15.2, 55.75), (15.2, 56.95), (14.7, 57.45))
+   b.wire("RTN", 0.4, (20, 60.4), (21.65, 60.4))
+   b.wire("RTN", 0.4, (19.7, 66), (18.4, 66))
+   b.wire("RTN", 0.4, (16.5, 69.2), (14.7, 69.2))
+   for pt in ((6.5, 65.7), (9.5, 62), (14.7, 57.45), (21.65, 60.4), (18.4, 66), (14.7, 69.2)):
+      b.via("RTN", pt)
+   b.wire("RTN", 1.2, (14.7, 57.45), (18.7, 57.45), (21.65, 60.4), layer="B")
+   b.wire("RTN", 1.2, (18.4, 66), (14.7, 66), layer="B")
+   for txt, x, y in [
+      ("U3", 22.4, 69.7),
+      ("1", 19.5, 63.5),
+      ("U4", 13.6, 58),
+      ("1", 10.9, 59.4),
+      ("U5", 4, 69),
+      ("1", 2.8, 63),
+      ("Q4", 14, 49.2),
+      ("1", 12, 52),
+      ("R9", 15, 67.1),
+      ("R10", 8, 59),
+      ("R11", 3.4, 58),
+      ("R12", 8.4, 55.3),
+      ("R13", 17.8, 55.8),
+      ("C7", 10, 69.3),
+      ("C8", 19, 58.2),
+      ("C9", 18, 71.5),
+   ]:
+      b.legend(txt, x, y, 0.9)
 
 
 if __name__ == "__main__":

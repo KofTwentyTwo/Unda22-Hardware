@@ -1,0 +1,87 @@
+* A48-02. Passive edge and status timing. Engineering review only.
+* Two independent 3.3 V domains. Ideal switches, assumed leakage and wiring.
+Vlogic v3 0 3.366
+Vbridge dvdd 0 3
+* 5 ms request, 7 ms open only on RUN_H, then reclose.
+Vcmd cmd 0 PWL(0 0 10u 0 10.01u 3.366 5010u 3.366 5010.01u 0 12010u 0 12010.01u 3.366)
+R58 v3 gap 4.7k
+C72 gap edge 10n
+R59 cmd edge 820
+R54 cmd arm_rc 10k
+C66 arm_rc 0 10n
+R61 arm_rc arm_clk 820
+Carm arm_clk 0 10p
+* Independent 30 us request interrupted before a 60% ARM_CLK transition.
+Vshort req 0 PULSE(0 3.366 10u 10n 10n 30u 20m)
+R58s v3 gap_s 4.7k
+C72s gap_s edge_s 10n
+R59s req edge_s 820
+R54s req arm_rc_s 10k
+C66s arm_rc_s 0 10n
+R61s arm_rc_s clk_s 820
+Carm_s clk_s 0 10p
+* Independent worst-case discharge. Separate copies of the three timing nodes.
+* At 1 ms collapse logic rail and CMD to zero. Assume zero forward clamp drop
+* and -1% series resistance. Each probe counts the associated capacitor only.
+Vfall fail 0 PWL(0 3.366 1m 3.366 1.00001m 0)
+R54f fail a 10k
+C66f a 0 10n
+R61f a f1 811.8
+R55f fail b 10k
+C67f b 0 1u
+R62f b f2 811.8
+R56f fail c 68k
+C68f c 0 1u
+R63f c f3 811.8
+Va f1 fail 0
+Vb f2 fail 0
+Vc f3 fail 0
+.meas tran arm_bleed MAX i(Va) from=1m to=1.1m
+.meas tran sample_bleed MAX i(Vb) from=1m to=1.1m
+.meas tran watch_bleed MAX i(Vc) from=1m to=1.1m
+* Behavioral U15 timing surrogate only. The following RCs are model states,
+* not board components. Qualify a 20 us low below 2.87 V and hold for 180 ms.
+* Both RC thresholds use 1-exp(-1) of a unit step. Begin after power-up.
+Bbelow below 0 V=(v(gap)<2.87 ? 1 : 0)
+Rqual below qual 20k
+Cqual qual 0 1n
+Vone one 0 1
+Rdelay one ready 180k
+Cdelay ready 0 1u
+Strip ready 0 qual 0 discharge
+.model discharge sw(Ron=1 Roff=1e12 Vt=0.63212 Vh=0.00001)
+* First clock succeeds, second is inhibited by CLEAR_N throughout this deck.
+* U8.8 sinks while CMD is high and ARMED is still low. No TPA startup pulse.
+Bwait waiting 0 V=(v(cmd)>1.7 && (v(arm_clk)<2.0196 || v(ready)<0.63212) ? 1 : 0)
+R57 v3 match_n 4.7k
+Cmatch match_n 0 30p
+Sreject match_n 0 waiting 0 od
+* SAFE_N remains high. Only the request wire opens. U13/U12 use ideal sensing.
+Vsafe safe_n 0 3.366
+Bstatus sink 0 V=(v(match_n)<1.87 || v(safe_n)<1.87 ? 1 : 0)
+Sfault fault_n 0 sink 0 od
+.model od sw(Ron=50 Roff=1e12 Vt=0.5 Vh=0.05)
+Rfault dvdd fault_n 32k
+Cwire fault_n 0 200p
+Ifault fault_n 0 16u
+Rwarn dvdd warn_n 32k
+Iwarn warn_n 0 7u
+* Independent static case. U12 and U14 VCC=0, amp status still high.
+Roff_f dvdd fault_off 32k
+Ioff_f fault_off 0 21u
+Roff_w dvdd warn_off 32k
+Ioff_w warn_off 0 12u
+.tran 0.1u 13m
+.meas tran gap_peak MAX v(gap)
+.meas tran gap_low MIN v(gap)
+.meas tran gap_pulse TRIG v(gap) VAL=2.87 FALL=1 TARG v(gap) VAL=2.87 RISE=1
+.meas tran short_pulse TRIG v(gap_s) VAL=2.87 FALL=1 TARG v(gap_s) VAL=2.87 RISE=1
+.meas tran short_clock MAX v(clk_s)
+.meas tran reject_pulse TRIG v(fault_n) VAL=0.8 FALL=1 TARG v(fault_n) VAL=2 RISE=1
+.meas tran rejoin_clock MIN v(arm_clk) FROM=12.2m TO=13m
+.meas tran rejoin_fault MAX v(fault_n) FROM=12.2m TO=13m
+.meas tran fault_high FIND v(fault_n) AT=1m
+.meas tran warn_high FIND v(warn_n) AT=1m
+.meas tran off_fault FIND v(fault_off) AT=1m
+.meas tran off_warn FIND v(warn_off) AT=1m
+.end

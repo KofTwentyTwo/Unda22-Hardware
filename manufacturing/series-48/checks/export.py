@@ -12,6 +12,9 @@ import tempfile
 from pathlib import Path
 from types import ModuleType
 
+from contracts import BOARDS
+from netread import RETAINED, inspect_boards
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT.parents[1] / "out/S48-inspection"
 
@@ -35,6 +38,10 @@ def fingerprint() -> str:
    """Record board sources with the CAM export."""
    paths = [p for name in ("amp/A48", "input/AmpInput", "input/AmpPanel") for p in (ROOT / name).rglob("*") if p.is_file() and p.suffix not in (".kicad_prl", ".lck")]
    paths += [ROOT / name / "verify.py" for name in ("input", "amp")]
+   paths += [ROOT / "checks" / name for name in ("contracts.py", "netread.py", "export.py")]
+   for name in RETAINED:
+      folder = BOARDS[name]
+      paths.extend([folder / f"{name}.kicad_pcb", folder / "checks" / f"{name}.d356", folder / ("pins.csv" if name in ("Distribution", "Face1", "Face2") else "contacts.csv")])
    return "".join(hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.relative_to(ROOT).as_posix() + "\n" for p in sorted(paths, key=lambda x: x.as_posix()))
 
 
@@ -48,7 +55,7 @@ def export() -> None:
    with tempfile.TemporaryDirectory() as tmp:
       path = Path(tmp)
       folder = path / "A48"
-      report = []
+      report = [inspect_boards()]
       shutil.copytree(stage.SRC, folder, ignore=shutil.ignore_patterns("*.lck", "*.kicad_prl"))
       stage.cad(folder, report)
       stage.reconcile(folder, report)

@@ -1,11 +1,15 @@
-"""Audit SD1's deliverable PCB records and the declared sensitivity case. MIT."""
+"""Audit the SD2 PCB, calibration, assembly records and load corners. MIT."""
 
 import csv
+import io
 import math
 import re
 import unittest
 from collections import defaultdict
+from itertools import product
 from pathlib import Path
+
+import trim
 
 ROOT = Path(__file__).resolve().parent
 BOARD = ROOT / "cad"
@@ -50,10 +54,10 @@ class Distribution(unittest.TestCase):
    def test_population(self) -> None:
       """Reject simultaneous feed, orphan channel or mixed stencil selections."""
       direct = {"J1", "F1", "Q1"}
-      aux = {"J2", "F2", "D1", "C1", "C2", "R1", "R2", "U1"}
+      aux = {"J2", "F2", "D1", "C1", "C2", "R1", "R2", "U1", *(f"R{i}" for i in range(65, 71))}
       consent = {"U5", "U6", "J5", "C61", "R62"}
       extra = set().union(*self.channel_parts(40, 50))
-      for op, total, skip in [("Power1", 81, aux | consent | extra), ("Power2", 127, direct)]:
+      for op, total, skip in [("Power1", 81, aux | consent | extra), ("Power2", 133, direct)]:
          assembly = BOARD / "assembly" / op
          selected = refs(assembly / "placement.csv")
          self.assertEqual(len(selected), total)
@@ -78,7 +82,7 @@ class Distribution(unittest.TestCase):
       self.assertEqual(nw["J2"], ["AUX48", "PRI"])
       self.assertEqual(nw["F2"], ["AUX48", "AUX_F"])
       self.assertEqual(nw["D1"], ["P48", "AUX_F"])
-      self.assertEqual(nw["U1"], ["P48", "PRI", "NC", "BUS12", "RET12", "NC"])
+      self.assertEqual(nw["U1"], ["P48", "PRI", "NC", "BUS12", "RET12", "TRIM"])
       self.assertEqual(self.bom["U1"]["MPN"], "TEN 40-4812N")
       self.assertEqual(nw["J1"], ["ADAPTER", "NC", "RET12"])
       self.assertEqual(nw["F1"], ["ADAPTER", "DIRECT"])
@@ -104,6 +108,49 @@ class Distribution(unittest.TestCase):
       self.assertEqual([self.bom[x]["Value"] for x in ("C9", "C60", "R62", "R63")], ["47n", "1u", "680", "100"])
       self.assertEqual(self.bom["R9"]["MPN"], "RC0603FR-077K5L")
       self.assertEqual(self.bom["R60"]["MPN"], "RC0603FR-077K5L")
+
+   def test_trim_mutations(self) -> None:
+      """Catch dangerous cross-fits, link reversals and a hidden trim drive."""
+      trim.check_network(self.bom, self.net)
+      for ref, field, wrong in (("U1", "MPN", "TEN 40-4815N"), ("R66", "Power1", "FIT"), ("R69", "Power2", "DNP"), ("R67", "MPN", "RC0603FR-074K7L")):
+         with self.assertRaisesRegex(ValueError, ref):
+            trim.check_network(self.bom | {ref: self.bom[ref] | {field: wrong}}, self.net)
+      for ref, nets in (("SJ5", ["BUS12", "SEL5"]), ("SJ4", ["TRIM", "RET12"]), ("R65", ["SEL1", "BUS12"]), ("R99", ["SEL3", "RET12"]), ("R99", ["TRIM", "RET12"])):
+         with self.assertRaises(ValueError):
+            trim.check_network(self.bom, self.net | {ref: nets})
+
+   def test_trim_table(self) -> None:
+      """Cross-check published one and two percent anchor values and every code."""
+      generated = io.StringIO()
+      trim.write_table(generated)
+      self.assertEqual(generated.getvalue(), (ROOT / "trim.csv").read_text("utf8"))
+      for bit, kohm, mv in [(0, 351, 120), (0, 157.50, 240), (4, 413.55, -120), (4, 184.55, -240)]:
+         self.assertAlmostEqual(trim.delta_mv(1 << bit, (kohm,) * 6), mv)
+      for code in set(range(64)) - set(trim.OPTIONS):
+         with self.assertRaises(ValueError):
+            trim.delta_mv(code)
+      self.assertEqual(trim.nearest(11880), 10)
+      self.assertEqual(trim.nearest(12120), 48)
+      self.assertEqual(trim.nearest(12000), 4)
+      self.assertEqual(trim.nearest(12080), 0)
+      trim.check_result(4, 12000, 12094, 2)
+      for args in [(0, 12000, 12080, 2), (4, 12000, 12095, 2), (4, 12000, 12065, 2), (4, 12000, 12080, 0), (4, 12000, 12080, 2.1), (4, 12000, math.nan, 1), (0, 12141, 12080, 1)]:
+         with self.assertRaises(ValueError):
+            trim.check_result(*args)
+
+   def test_resistor_extremes(self) -> None:
+      """Sweep open readings by mV and all 64 resistor tolerance extremes."""
+      choices = [(mv, trim.nearest(mv)) for mv in range(11820, 12141)]
+      for ratios in product((0.99, 1.01), repeat=6):
+         parts = tuple(k * r for k, r in zip((2000, 1000, 470, 240, 2200, 2200), ratios, strict=True))
+         shifts = {code: trim.delta_mv(code, parts) for code in trim.OPTIONS}
+         self.assertLess(max(abs(open_mv + shifts[code] - 12080) for open_mv, code in choices), 14)
+         for drift in (0.996, 1.004):
+            values = tuple(k * drift for k in parts)
+            self.assertLess(max(abs(shift - trim.delta_mv(code, values)) for code, shift in shifts.items()), trim.DRIFT_MV)
+      self.assertEqual(trim.limits_mv(), (11719, 12441))
+      self.assertGreater(11.719 - 1.975 * 0.03 - 0.658 * 0.065 - 0.65 * 0.16, 11.50)
+      self.assertGreater(12120 + trim.delta_mv(15) + 75, 12450)
 
    def test_run_levels(self) -> None:
       """Bound every simultaneous inhibit pattern under the stated leakage contract."""
@@ -210,19 +257,28 @@ class Distribution(unittest.TestCase):
 
    def test_ngspice_record(self) -> None:
       """Check the stored run and preserve the deliberately failing stack case."""
-      nominal, adverse, post, start = re.split(r"(?:stack|post|start)\.cir", (ROOT / "simulation.txt").read_text("utf8"))
+      nominal, adverse, low, high, step, start = re.split(r"(?:stack|low|high|step|start)\.cir", (ROOT / "simulation.txt").read_text("utf8"))
 
       def values(run: str) -> dict[str, float]:
          return {name: float(number) for name, number in re.findall(r"^(p[12]_\w+)\s*=\s*([\de+.-]+)", run, re.MULTILINE)}
 
       first = values(nominal)
       second = values(adverse)
-      self.assertEqual(len(first), 16)
+      self.assertEqual(len(first), 18)
       self.assertGreater(first["p2_core_start_a"], 0.10)
       self.assertGreater(first["p2_vu_start_a"], 0.05)
       self.assertGreater(values(start)["p2_core_start_a"] + 0.010, 0.350)
       self.assertGreater(values(start)["p2_vu_start_a"], 0.15)
-      self.assertGreater(values(post)["p2_player_min"], 11.55)
+      for key, expected in (("p2_player_min", 11.51345), ("p2_core_min", 11.58095), ("p2_bus_full", 11.66008)):
+         self.assertAlmostEqual(values(low)[key], expected, places=4)
+      self.assertAlmostEqual(values(high)["p2_bus_light"], 12.43902, places=4)
+      self.assertLess(values(step)["p2_player_min"], 11.50)
+      for run in (values(low), values(high)):
+         self.assertEqual(run.keys(), first.keys())
+         for name, voltage in run.items():
+            if name.endswith(("_min", "_after", "_full", "_light")):
+               self.assertGreaterEqual(voltage, 11.50)
+               self.assertLessEqual(voltage, 12.45)
       self.assertEqual(first.keys(), second.keys())
       for name, value in first.items():
          if name.endswith(("_min", "_after")):
@@ -232,7 +288,8 @@ class Distribution(unittest.TestCase):
             self.assertLess(value, 1.0)
       self.assertGreater(first["p1_peak_a"], -0.959)
       self.assertGreater(first["p2_peak_a"], -1.975)
-      self.assertLess(first["p2_player_min"] - 11.50, 0.05)
+      self.assertAlmostEqual(first["p2_player_min"], 11.82442, places=4)
+      self.assertAlmostEqual(second["p2_player_min"], 11.38347, places=4)
       self.assertLess(second["p2_player_min"], 11.50)
       self.assertLess(second["p2_core_min"], 11.50)
 

@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "9.0.8+dfsg-1"
     },
-    "CreationDate": "2026-12-18T18:36:35-06:00"
+    "CreationDate": "2026-12-19T06:11:07-06:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "Power2",
       "GUID": "506f7765-7232-42e6-9b69-6361645f7063",
-      "Revision": "SD1"
+      "Revision": "SD2"
     },
     "Size": {
       "X": 92.1,

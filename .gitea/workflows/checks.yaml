@@ -48,6 +48,7 @@ jobs:
         python3 -m unittest discover -s manufacturing/series-48/amp
         python3 -m unittest discover -s manufacturing/series-48/distribution
         python3 -m unittest discover -s manufacturing/series-48/damping
+        python3 -m unittest discover -s manufacturing/series-48/entry
         python3 -m unittest discover -s manufacturing/series-48/checks
         python3 manufacturing/series-48/checks/kit.py
         work=$(mktemp -d)

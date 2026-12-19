@@ -1,8 +1,8 @@
-SD1 concurrent low line, ideal controlled ramp, delayed loads and independent release
+SD2 concurrent loads, ideal controlled ramp, delayed loads and independent release
 * Analytical substitute. No vendor dynamic, fault, stability or isolation model.
-* Sources include a 50 mV transient debit from 12.00 and 11.80 V respectively.
+* Sources include a 50 mV transient debit from 12.00 and 12.080 V respectively.
 V1 p1 0 11.95
-V2 p2 0 11.75
+V2 p2 0 12.030
 R1 p1 a .180
 R2 p2 b .030
 C1 a 0 35u
@@ -51,6 +51,8 @@ X25 b bplayer ramp off late branch amps=.65
 .meas tran p2_vu_min min v(bvu) from=76m to=98m
 .meas tran p2_scope_min min v(bscope) from=76m to=98m
 .meas tran p2_spectrum_min min v(bspectrum) from=76m to=98m
+.meas tran p2_bus_light max v(b) from=30m to=70m
+.meas tran p2_bus_full min v(b) from=76m to=98m
 .meas tran p1_peak_a min i(V1) from=1m to=99m
 .meas tran p2_peak_a min i(V2) from=1m to=99m
 .meas tran p2_charge_a min i(V2) from=1m to=72m

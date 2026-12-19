@@ -1,0 +1,41 @@
+* A48-02. J2.9 open from 1 to 11 ms, then 28k through 13 ms. Powered rails, 200 pF lead.
+* U16 open drains approximated by two thresholds with ideal switches.
+* Separately force a 50 us break in sink current to screen a command edge.
+Vs v3 0 3.30
+Vbuf panel 0 PWL(0 0 2m 0 2.00001m 3.3)
+R81 panel wire 47
+R82 wire 0 47k
+Vplug connected 0 PWL(0 1 1m 1 1.00001m 0 13m 0 13.00001m 1)
+Splug wire run_h connected 0 link
+.model link sw(Ron=0.1 Roff=1e12 Vt=0.5 Vh=0.01)
+Cwire run_h 0 200p
+R50 run_h 0 10k
+R64 v3 run_h 39k
+R65 run_h run_div 100k
+R66 run_div 0 22.1k
+Vdirty weak 0 PWL(0 0 11m 0 11.00001m 1)
+Sweak wire contact weak 0 link
+Rcontact contact run_h 28k
+Bvalid valid 0 V=(v(run_h)<0.397 || v(run_div)>0.397 ? 1 : 0)
+.model od sw(Ron=70 Roff=1e12 Vt=0.5 Vh=0.01)
+Svalid detect 0 valid 0 od
+R67 v3 detect 56k
+R68 detect filt 4.7k
+C76 filt 0 10n
+Bmr line_ok 0 V=(v(filt)>1.87 ? 0 : 3.3)
+Vgap valid2 0 PWL(0 1 1m 1 1.00001m 0 1.05m 0 1.05001m 1)
+Svalid2 det2 0 valid2 0 od
+R67s v3 det2 56k
+R68s det2 filt2 4.7k
+C76s filt2 0 10n
+.tran 0.25u 14m
+.meas tran open_cmd find v(run_h) at=10m
+.meas tran open_div find v(run_div) at=10m
+.meas tran dirty_cmd find v(run_h) at=12m
+.meas tran dirty_div find v(run_div) at=12m
+.meas tran dirty_mr max v(line_ok) from=11.01m to=12.99m
+.meas tran edge_filter max v(filt2)
+.meas tran detect_pulse trig v(connected) val=0.5 fall=1 targ v(line_ok) val=1.65 fall=1
+.meas tran restore_pulse trig v(connected) val=0.5 rise=1 targ v(filt) val=0.84 fall=1
+.meas tran restore_cmd find v(run_h) at=13.1m
+.end

@@ -1,1 +1,1 @@
-Entry48 | 70 pins | 73 lands | 24 plated | 5 NPTH | 73 stencil apertures
+Entry48 | 103 pins | 106 lands | 36 plated | 5 NPTH | 106 stencil apertures

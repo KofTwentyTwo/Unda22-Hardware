@@ -1,8 +1,8 @@
-Unda22 A48-01   •   engineering review, no release
-KiCad 9.0.8 refilled. ERC, DRC, parity clean. 4 zones. No DRC exclusions.
-95 parts. 107 placements including mechanical features. Maximum component budget under plate 1.90 mm.
-281 schematic contacts agree with the pin table. Bridge, bias, UV, AC, LC and harness maps checked.
-10 Gerbers. Profile centerline 145 x 92 mm. 242 paste flashes. 172 PTH with vias, 4 NPTH. IPC pin map and STEP export checked.
+Unda22 A48-02   •   engineering review, no release
+KiCad 9.0.8 refilled. ERC, DRC, parity clean. 4 zones. 267 vias. No DRC exclusions.
+170 parts. 185 placements including mechanical features. Maximum component budget under plate 1.90 mm.
+503 schematic contacts agree with the pin table. Bridge, bias, UV, AC, LC, interlock and harness maps checked.
+10 Gerbers. Profile centerline 145 x 92 mm. 461 paste flashes. 303 PTH with vias, 4 NPTH. IPC pin map and STEP export checked.
 4 ohm   1 kHz gain 20.9706 dB   sampled peak +0.001 dB at 246 Hz relative to 1 kHz.
   150 W needs 2.1905 Vrms differential. At 2.392 Vrms requested 178.86 W before clipping, rating and thermal limits.
 8 ohm   1 kHz gain 21.2010 dB   sampled peak +2.597 dB at 41368 Hz relative to 1 kHz.
@@ -12,3 +12,42 @@ KiCad 9.0.8 refilled. ERC, DRC, parity clean. 4 zones. No DRC exclusions.
 48 V PWM   ripple_v   1.462107 V pp
 48 V PWM   load_v   0.532209 Vrms
 48 V PWM   snubber_w   0.000187 W
+Ideal differential detector inputs, no propagation, RESET ramp or output disconnect.
+  corner_margin   0.026398 V at comparator, 60% capacitance   regression interval (0.02, 0.05)
+  music_margin   0.068542 V at comparator   regression interval (0.02, 0.1)
+  pos_trip   0.049940 s after +48 V   regression interval (0.04, 0.06)
+  neg_trip   0.049940 s after -48 V   regression interval (0.04, 0.06)
+  small_trip   0.347600 s after +3 V   regression interval (0.3, 0.4)
+  run_min   2.386227 V at J2.9   regression interval (2.3, 2.4)
+  reset_min   2.339126 V at U1.18   regression interval (2.3, 2.4)
+Mid-level detector at 3.3 V. Ideal comparator switching, 200 pF line. U17 threshold 1.87 V rising and 0.84 V recovery screen.
+CMD falling edge, V3 3.366 V. Ideal status switching, assumed 20 us qualification and 180 ms hold. No IC macro-models.
+  open_cmd   0.632255 V at U16.3, open J2.9   regression interval (0.63, 0.65)
+  open_div   0.114438 V at U16.4, open J2.9   regression interval (0.11, 0.12)
+  dirty_cmd   1.192771 V at U16.3 with 28 kohm series contact   regression interval (1.18, 1.21)
+  dirty_div   0.215891 V at U16.4 with 28 kohm series contact   regression interval (0.21, 0.22)
+  dirty_mr   0.000000 V max on U15 MR during resistive restoration   regression interval (-0.01, 0.01)
+  edge_filter   0.264726 V on U17.2 during a 50 us sink gap   regression interval (0.23, 0.28)
+  detect_pulse   508.291300 us from disconnection to U15 MR low   regression interval (490, 530)
+  restore_pulse   65.447060 us from reconnection to FILTER below 0.84 V   regression interval (55, 80)
+  restore_cmd   3.280030 V on J2.9 after reconnection   regression interval (3.25, 3.3)
+  gap_peak   6.231716 V at U15.5   regression interval (6.0, 6.5)
+  arm_bleed   0.004144 A through R61 at rail collapse   regression interval (0.004, 0.0042)
+  sample_bleed   0.004146 A through R62 at rail collapse   regression interval (0.004, 0.0042)
+  watch_bleed   0.004146 A through R63 at rail collapse   regression interval (0.004, 0.0042)
+  gap_low   0.500284 V at U15.5   regression interval (0.0, 0.8)
+  gap_pulse   96.828930 us below 2.87 V after 5 ms CMD   regression interval (90, 110)
+  short_pulse   48.855620 us below 2.87 V after 30 us CMD   regression interval (40, 60)
+  short_clock   0.871806 V peak at ARM_CLK after 30 us CMD   regression interval (0.7, 1.0)
+  reject_pulse   102.269200 us on FAULT_N without a U1 startup pulse   regression interval (90, 120)
+  rejoin_clock   2.861972 V minimum on ARM_CLK from 12.2 to 13 ms   regression interval (2.02, 3.37)
+  rejoin_fault   0.003881 V maximum on FAULT_N from 12.2 to 13 ms   regression interval (0, 0.1)
+  fault_high   2.488000 V assumed powered leakage   regression interval (2.4, 2.6)
+  warn_high   2.776000 V assumed powered leakage   regression interval (2.7, 2.9)
+  off_fault   2.328000 V with V3 absent   regression interval (2.3, 2.4)
+  off_warn   2.616000 V with V3 absent   regression interval (2.6, 2.7)
+15 interlock regressions matched, including known unsafe cases. Ideal gates, 0.1 ms resolution. Assume U15 detects falling CMD.
+Held key, 2 ms startup FAULT, 5 ms RUN then J2.9 alone open 7 ms. No rearm for 180, 300 or 420 ms release delays.
+Assume MR asserted by 1 ms of continuous open J2.9. No arm when initially open then rejoined after 12 ms, or after an open longer than the hold.
+28 kohm series return for 500 ms followed by good contact. Original divider can arm. Revised divider keeps the stage muted at modeled thresholds.
+FAILED safety cases. A forced valid low then high after the inhibit, or an initial open shorter than detection latency, can still arm without a fresh press.

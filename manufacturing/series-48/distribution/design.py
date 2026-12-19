@@ -1,4 +1,4 @@
-"""Unda22 SD1 distribution board, original manufacturing source.
+"""Unda22 SD2 distribution board and SD1 faces, original manufacturing source.
 
 Generator code MIT. Generated hardware CERN-OHL-P-2.0.
 The assembly list selects fitted parts. The bare board is common.
@@ -22,7 +22,7 @@ LIB = "SD1"
 WIDTH, HEIGHT = 92, 122
 ROOT = Path(sys.argv[1]) if __name__ == "__main__" else Path()
 BRANCHES = ("CORE", "VU", "METER", "SPECTRUM", "PLAYER")
-HOLD = "SD1    /    Engineering study only    /    No build or power approval"
+HOLD = "Engineering study only    /    No build or power approval"
 Point = tuple[float, float]
 Pad = tuple[int, float, float, float, float, float]
 Box = tuple[float, float, float, float]
@@ -161,6 +161,7 @@ PACKAGES = {
    "PH2": header("OUT RET", 2, 0.75, (1.2, 1.75), 5.9, (2, 2.5)),
    "Mount": Package("", [(0, 0, 0, 3.40, 3.40, 3.40)], (-3.6, -3.6, 3.6, 3.6), (-3.85, -3.85, 3.85, 3.85)),
    "Probe": Package("TP", [(1, 0, 0, 1.6, 1.6, 0)], (-0.8, -0.8, 0.8, 0.8), (-1.1, -1.1, 1.1, 1.1)),
+   "Link": chip("TRIM SELECT", 0.95, 0.65, 1.0, 1.6, 1.0),
 }
 PARTS: dict[str, Component] = {}
 ROUTES: list[tuple[str, str, float, list[Point]]] = []
@@ -177,6 +178,9 @@ R_VALUES = {
    "680": "680R",
    "7k5": "7K5",
    "1M": "1M",
+   "2M": "2M",
+   "2M2": "2M2",
+   "240k": "240K",
    "4k7": "4K7",
    "3k3": "3K3",
    "5k76": "5K76",
@@ -255,6 +259,22 @@ def probe(n: int, net: str, pt: Point) -> None:
    put(f"TP{n}", "Probe", net, pt, 0, net, "", "", "", "", "Test pad")
 
 
+def trim_bank() -> None:
+   """Put a resistor between each supply rail and the paste-free links."""
+   trail("TRIM", 0.25, (68.86, 5.84), (68.86, 4.94), (71.4, 2.4), (81.65, 2.4))
+   raise_values = ("2M", "1M", "470k", "240k")
+   for i, value in enumerate((*raise_values, "2M2", "2M2")):
+      x = 72.9 + 1.75 * i
+      select = f"SEL{i + 1}"
+      end = G if i < len(raise_values) else V
+      put(f"SJ{i + 1}", "Link", "TRIM " + select, (x, 2.875), -90, "OPEN", "", "", "", "", "P2 calibration only. No paste.")
+      res(65 + i, value, select + " " + end, (x, 5.45), -90, "2")
+      trail(select, 0.25, (x, 3.35), (x, 4.65))
+      tap(end, (x, 6.25), (x, 7.4))
+      silk(str(i + 1), x, 0.98, 0.8)
+   silk("P2 TRIM", 75.1, 8.6, 0.8)
+
+
 def sources() -> None:  # noqa: PLR0915 - Keep the CAD operations grouped by physical function
    """Place the two mutually exclusive input assemblies and isolated feed."""
    for index, pt in enumerate(((5, 5), (87, 5), (5, 117), (87, 117)), 1):
@@ -264,7 +284,8 @@ def sources() -> None:  # noqa: PLR0915 - Keep the CAD operations grouped by phy
    for n, net, pt in [(1, "ADAPTER DIRECT", (81, 19.5)), (2, "AUX48 AUX_F", (9.5, 22.5))]:
       put(f"F{n}", "Fuse452", net, pt, 0, "T2A", "Littelfuse", "0452002.MRL", LITTELFUSE, str(n), "125 V 2 A time-delay")
    put("D1", "SMB", "P48 AUX_F", (10, 28), 0, "B3100B", "Diodes Inc.", "B3100B-13-F", DIO + "B3100B", "2", "100 V 3 A")
-   put("U1", "TEN40N", "P48 PRI - BUS12 RET12 -", (46, 16), 0, "TEN 40-4812N", "Traco Power", "TEN 40-4812N", TRACO, "2", "36-75 V isolated 12 V 3.33 A")
+   put("U1", "TEN40N", "P48 PRI - BUS12 RET12 TRIM", (46, 16), 0, "TEN 40-4812N", "Traco Power", "TEN 40-4812N", TRACO, "2", "36-75 V isolated 12 V 3.33 A. Calibrate per serial.")
+   trim_bank()
    put("Q1", "SO8", "BUS12 BUS12 BUS12 RET12 DIRECT DIRECT DIRECT DIRECT", (81, 26.5), 0, "AO4407A", "Alpha & Omega Semiconductor", "AO4407A", "https://www.aosmd.com/res/datasheets/AO4407A.pdf", "1", "-30 V P-FET. Drain toward adapter.")
    cap(1, "1u100", "P48 PRI", (17.6, 21.9), 90, "2")
    cap(2, "1u100", "P48 PRI", (17.6, 16.3), -90, "2")
@@ -307,7 +328,9 @@ def sources() -> None:  # noqa: PLR0915 - Keep the CAD operations grouped by phy
    for net, x in [("PRI", 30), (V, 52), (G, 56)]:
       tap(net, (x, 32), (x, 33.5))
    silk("J2  +48   -", 11.6, 7.8)
-   silk("J1  +12  X  -", 79.2, 8.1)
+   silk("J1", 87.8, 11.2, 0.8)
+   for x, text in ((78.5, "+"), (81, "X"), (83.5, "-")):
+      silk(text, x, 9, 0.9)
    silk("P2  T2A", 3.3, 22.5, 0.8)
    silk("D1 K", 3.3, 28, 0.8)
    silk("P1  T2A", 88, 19.5, 0.8)
@@ -318,7 +341,7 @@ def sources() -> None:  # noqa: PLR0915 - Keep the CAD operations grouped by phy
    silk("12", 49.6, 32)
    silk("0", 58, 32)
    silk("ONE INPUT ONLY", 82.8, 31, 0.85)
-   silk("SD1    DISTRIBUTION    /    HOLD", 30, 116.3, 1.1)
+   silk("SD2    DISTRIBUTION    /    HOLD", 30, 116.3, 1.1)
 
 
 def channel(i: int, name: str) -> None:  # noqa: PLR0915 - Keep the CAD operations grouped by physical function
@@ -553,7 +576,7 @@ def footprint(kind: str, part: Component | None = None) -> str:  # noqa: PLR0912
    data.append(f'(property "Reference" "{ref}"(at 0 0 {rot})(layer "F.Fab")(effects(font(size .65 .65)(thickness .1))))')
    data.append(f'(property "Value" "{value}"(at 0 1.3 {rot})(layer "F.Fab")(effects(font(size .7 .7)(thickness .1))(hide yes)))')
    attr = "through_hole" if pkg.pads[0][-1] else "smd"
-   if kind in ("Mount", "Probe"):
+   if kind in ("Mount", "Probe", "Link"):
       attr += " exclude_from_pos_files exclude_from_bom"
    data.append(f"(attr {attr})")
    for layer, bounds in (("F.Fab", pkg.body), ("F.CrtYd", pkg.court)):
@@ -575,7 +598,7 @@ def footprint(kind: str, part: Component | None = None) -> str:  # noqa: PLR0912
             shape = "oval" if w != h else "circle"
       else:
          typ = "smd"
-         section = '(layers "F.Cu" "F.Mask")' if kind in ("RPW0010A", "Probe") else '(layers "F.Cu" "F.Mask" "F.Paste")'
+         section = '(layers "F.Cu" "F.Mask")' if kind in ("RPW0010A", "Probe", "Link") else '(layers "F.Cu" "F.Mask" "F.Paste")'
          if kind == "RPW0010A":
             shape = "roundrect"
             section += f"(roundrect_rratio {mm(0.05 / min(w, h))})"
@@ -633,11 +656,12 @@ def pcb() -> None:
    options = ("1", "2") if TITLE == "Distribution" else ()
    for name in sorted({p.kind for p in PARTS.values()}):
       write(f"{LIB}.pretty/{name}.kicad_mod", footprint(name))
-   data = [f'(kicad_pcb(version 20240108)(generator "pcbnew")(general(thickness 1.6))(paper "A4")(title_block(title "Unda22 {TITLE}")(rev "SD1")(comment 1 "{HOLD}"))', LAYERS, STACK]
+   revision = "SD2" if options else "SD1"
+   data = [f'(kicad_pcb(version 20240108)(generator "pcbnew")(general(thickness 1.6))(paper "A4")(title_block(title "Unda22 {TITLE}")(rev "{revision}")(comment 1 "{revision}    /    {HOLD}"))', LAYERS, STACK]
    data.extend(f'(net {i} "{n}")' for i, n in enumerate(nets()))
    for op in options:
       # Scratch files contain only populated pads and the outline, never copper routes.
-      subset = [*data, *(footprint(p.kind, p) for p in PARTS.values() if op in p.fit)]
+      subset = [*data, *(footprint(p.kind, p) for p in PARTS.values() if op in p.fit or (op == "2" and p.kind == "Link"))]
       subset.append(f'(gr_rect(start 0 0)(end {WIDTH} {HEIGHT})(stroke(width .1)(type solid))(fill none)(layer "Edge.Cuts"))')
       write("build/Power" + op + ".kicad_pcb", "\n".join(subset) + ")")
    data.extend(footprint(p.kind, p) for p in PARTS.values())

@@ -1,4 +1,4 @@
-# Series 48 · interface control 01
+# Series 48 · interface control 02
 
 **All mating and configuration changes are cold service operations.** No hot
 connection, automatic detection, unprotected bench wiring, mixed-voltage dock or
@@ -14,14 +14,14 @@ are for design review.
   and J3 off. Entry48 J2 goes directly to A48 J1. Use only the controlled local
   1–2 link at AmpInput J5. A line source and speakers complete the signal path.
   No Core, Player, USB connection or Power chassis is needed.
-* **Power 1.** The distinct 12 V insert goes to SD1 J1. Use the Power1 population,
+* **Power 1.** The distinct 12 V insert goes to SD2 J1. Use the Power1 population,
   stencil and Face1. No Entry48, converter, J2, Amp permit, J40, J50 or Amp feed.
   Supply 12.00–12.25 V at this connector with 2 A shutdown. Three module budgets
   total 900 mA before board overhead. A Core used alone needs its own protected
   12 V supply and control sequencer. USB audio is not a power specification.
 * **Power 2.** One Entry48 inside Power 2, J1 fed by the 48 V insert, J2 to
-  SupplyPort and J3 to SD1 J2 through F2. Populate Power2 with Face2 and leave
-  SD1 J1 off. The isolated DC converter supplies only the five small ports.
+  SupplyPort and J3 to SD2 J2 through F2. Populate Power2 with Face2 and leave
+  SD2 J1 off. The isolated DC converter supplies only the five small ports.
   Power 2 standby can leave the full primary rail present at its outlet.
 * **Docked Amp.** Remove the standalone input, Entry48 and local permission link.
   Install the dock rear, AmpInlet and a retained insulated permit pair. Use
@@ -39,25 +39,25 @@ Gauge and part candidates are in [external.csv](external.csv).
 
 | From | To | Assignment in source order |
 | --- | --- | --- |
-| 48 V insert | Entry48 J1 | 1 RAW positive, 2 RTN |
+| 48 V source-only cable socket → 48 V insert | Entry48 J1 | Cavity 1 through to 1 RAW positive, 2 through to 2 RTN. Use mold marks and [fixture checks](supply.md) |
 | Entry48 J2, standalone | A48 J1 | 1 BUS48 to PVDD, 2 RTN to PGND |
 | Entry48 J2, Power 2 | SupplyPort | 1 BUS48 to W2, 2 RTN to W1 |
 | SupplyPort J1 | Desk48 or Rack48 J1 | Female to male, 1 RTN and 2 BUS48 |
 | Desk48 or Rack48 J2 | AmpInlet J1 | Female to male, 1 RTN and 2 BUS48 |
 | AmpInlet | A48 J1 | **W2 to 1, W1 to 2**. The terminal blocks and the bridge reverse the pin numbering |
-| Entry48 J3 | SD1 J2 | 1 AUX48, 2 RTN to PRI. No connection to RET12 |
-| 12 V insert | SD1 J1 | 1 ADAPTER, 2 empty, 3 RET12 |
-| SD1 J4 | Face1 or Face2 W1 | 1 → 1 button, 2 → 2 return, **4 → 3** LED supply. J4.3 empty |
-| SD1 J11/21/31/41/51 | Face W2/3/4/5/6 | Pin 3 PG, one lead each. Power 1 stops at J31 |
-| SD1 J10/20/30/40/50 | Small DC inserts | 1 switched 12 V, 2 RET12. Use dummy loads only |
-| SD1 J5 | AmpInput J5 | 1 floating collector → LOOP_IN, 2 emitter → PERMIT. No power, shield or ground conductor |
+| Entry48 J3 | SD2 J2 | 1 AUX48, 2 RTN to PRI. No connection to RET12 |
+| 12 V insert | SD2 J1 | 1 ADAPTER, 2 empty, 3 RET12 |
+| SD2 J4 | Face1 or Face2 W1 | 1 → 1 button, 2 → 2 return, **4 → 3** LED supply. J4.3 empty |
+| SD2 J11/21/31/41/51 | Face W2/3/4/5/6 | Pin 3 PG, one lead each. Power 1 stops at J31 |
+| SD2 J10/20/30/40/50 | Small DC inserts | 1 switched 12 V, 2 RET12. Use dummy loads only |
+| SD2 J5 | AmpInput J5 | 1 floating collector → LOOP_IN, 2 emitter → PERMIT. No power, shield or ground conductor |
 | RCA white and red | AmpInput J1 | Left center, left sleeve, right center, right sleeve |
 | LevelCard W1…W6 | AmpInput J4 | 1…6 through, corresponding to RV1 pins 3, 2, 1, 4, 5, 6 |
 | AmpInput J3 | AmpPanel W1 | Eight straight, button pair, two-wire presence loop and four status leads |
 | AmpInput J2 | A48 J2 | Twelve straight. L+, L−, ground, R+, R−, ground, local 12 V from A48, ground, RUN_H, FAULT_N, CLIP_OTW_N, ground |
 | A48 J3 and J4 | Left and right posts | Pin 1 positive, pin 2 negative. **Four driven nodes. No post may be grounded or shared** |
 
-SD1 J3 is an internal service interface. Keep it separate from audio connectors.
+SD2 J3 is an internal service interface. Keep it separate from audio connectors.
 Follow the [distribution wiring and interlocks](distribution/README.md).
 Individual branch inhibits cannot command Amp mute. An open permit or detected
 fault must clear Amp RUN_H. Restoring permission must leave the system muted until
@@ -70,7 +70,7 @@ Amp PGND through an RCA sleeve. Do not claim end-to-end isolation. Require an
 approved grounding architecture or isolated audio interface, including USB,
 shield, case, analyzer and service connections. The legacy Core's J3 is a fixed
 tap, not a volume-controlled speaker feed. Its J5 relay enable is incompatible
-with an SD1 PG or inhibit pin.
+with an SD2 PG or inhibit pin.
 
 ## Mechanical register
 
@@ -100,6 +100,10 @@ family details and compare to the [control construction](../u-case/controls.md).
   bores. Left and right RCA are X176 and 196 with provisional 10 mm cuts.
   Gauge collar, insulating shoulders, lug swing, antirotation and wire bend
   before accepting any bore. Rear components mirror the front coordinate frame.
+* The [48 V inlet fixture](supply.md) uses a separate 1.6 mm plate at X37
+  on the standalone Amp or X141 on Power 2. Preserve 29.6 behind the face web
+  plus mating, grip and lead space. Only the uncut blocking plate and duct
+  are exported. The 12 V source and branch openings have different geometry.
 * Both port boards face out. Their W1 is rear left. Align the spacer peg with
   the asymmetric recess. The spacer indexes the printed support only. A symmetric
   PCB still needs an orientation gauge. Rotate the bridge about its horizontal

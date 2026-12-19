@@ -74,7 +74,13 @@ def two(span: float, width: float, height: float, drill: float = 0) -> list[Land
 
 # Land geometry is specified at component rotation zero. The tab and short
 # center lead on the TO-263 share drain pin 2. No paste across the web.
+SOT23 = (4.1, 3.5, [Land(1, -1.1, -0.95, 1.1, 0.65), Land(2, -1.1, 0.95, 1.1, 0.65), Land(3, 1.1, 0, 1.1, 0.65)])
+DBV = [Land(1, -1.3, -0.95, 1.1, 0.6), Land(2, -1.3, 0, 1.1, 0.6), Land(3, -1.3, 0.95, 1.1, 0.6), Land(4, 1.3, 0.95, 1.1, 0.6)]
 LANDS = {
+   "DBV5B": (4.3, 3.6, [*DBV, Land(5, 1.3, -0.95, 1.1, 0.6)]),
+   "DBV6": (4.3, 3.6, [*DBV, Land(5, 1.3, 0, 1.1, 0.6), Land(6, 1.3, -0.95, 1.1, 0.6)]),
+   "DBZ3": (4.1, 3.5, [Land(1, -1.05, -0.95, 1.3, 0.6), Land(2, -1.05, 0.95, 1.3, 0.6), Land(3, 1.05, 0, 1.3, 0.6)]),
+   "NMOS3": SOT23,
    "MKDS": (11, 9.6, two(5.08, 3.4, 3.4, 1.3)),
    "VH": (11.2, 10.2, [*two(3.96, 2.7, 2.7, 1.7), Land(0, -3.48, -3.4, 1.45, 1.45, 1.45)]),
    "XT30F": (11.5, 6.5, two(5, 3.4, 3.4, 1.8)),
@@ -105,6 +111,10 @@ LANDS = {
    "Fix": (7.6, 7.6, [Land(0, 0, 0, 3.4, 3.4, 3.4)]),
 }
 PIN_NAMES = {
+   "DBV5B": "OUT GND VS IN+ IN-",
+   "DBV6": "OUT V- IN+ IN- REF V+",
+   "DBZ3": "K A A_OR_FLOAT",
+   "NMOS3": "G S D",
    "DDF8": "EN GND NC VCAP SOURCE GATE NC NC",
    "MS10": "VIN UV OV RETRY GND ~{SHDN} ~{FAULT} VOUT SENSE GATE",
    "D2PAK": "G D S",
@@ -115,7 +125,11 @@ PIN_NAMES = {
    "MKDS": "DC RTN",
    "VH": "DC RTN",
 }
-DIRECTIONS = {"MS10": "passive input input passive passive input open_collector passive input output"}
+DIRECTIONS = {
+   "MS10": "passive input input passive passive input open_collector passive input output",
+   "DBV5B": "output passive passive input input",
+   "DBV6": "output passive input input output passive",
+}
 
 
 @dataclass(frozen=True)
@@ -273,9 +287,11 @@ class Board:
       write(folder / (LIB + ".kicad_sym"), '(kicad_symbol_lib(version 20231120)(generator "kicad_symbol_editor")\n' + symbols.replace(f'symbol "{LIB}:', 'symbol "') + ")")
       for scope, ext in (("sym", "kicad_sym"), ("fp", "pretty")):
          write(folder / (scope + "-lib-table"), f'({scope}_lib_table(version 7)(lib(name "{LIB}")(type "KiCad")(uri "${{KIPRJMOD}}/{LIB}.{ext}")(options "")(descr "Series 48 connection library")))')
+      paper = "A2" if name == "Entry48" else "A3"
+      revision = "02" if name == "Entry48" else "01"
       sch = [
-         f'(kicad_sch(version 20231120)(generator "eeschema")(uuid "{uid(name)}")(paper "A3")',
-         f'(title_block(title "Unda22 / {name}")(rev "01")(comment 1 "ENGINEERING HOLD - NO ORDER OR POWER"))',
+         f'(kicad_sch(version 20231120)(generator "eeschema")(uuid "{uid(name)}")(paper "{paper}")',
+         f'(title_block(title "Unda22 / {name}")(rev "{revision}")(comment 1 "ENGINEERING HOLD - NO ORDER OR POWER"))',
          f"(lib_symbols {symbols})",
       ]
       for i, it in enumerate(all_items):
@@ -285,7 +301,7 @@ class Board:
       stack = STACK if name == "Entry48" else STACK.replace("thickness 0.07", "thickness 0.105").replace("thickness 1.46", "thickness 1.39")
       board = [
          '(kicad_pcb(version 20240108)(generator "pcbnew")(general(thickness 1.6))(paper "A4")',
-         f'(title_block(title "Unda22 / {name}")(rev "01")(comment 1 "HOLD"))',
+         f'(title_block(title "Unda22 / {name}")(rev "{revision}")(comment 1 "HOLD"))',
          LAYERS,
          stack,
          f'(gr_rect(start 0 0)(end {self.w} {self.h})(stroke(width .1)(type solid))(fill none)(layer "Edge.Cuts"))',

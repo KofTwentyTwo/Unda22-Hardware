@@ -1,4 +1,4 @@
-"""Inspect SD1 X2 artwork and actual plotted connectivity outside KiCad. MIT."""
+"""Inspect SD2 and SD1 face X2 artwork and plotted connectivity outside KiCad. MIT."""
 
 import csv
 import json
@@ -16,6 +16,7 @@ from gerbonara.graphic_objects import Flash, Line, Region
 from gerbonara.rs274x import GerberFile
 from shapely import LineString, Point, Polygon, STRtree, box, get_parts, union_all
 from shapely.geometry.base import BaseGeometry
+from trim import check_network
 
 MIN_PRIMARY_MM, MIN_PERMIT_MM = 4.0, 2.5
 LAYERS = ("top", "inner_1", "inner_2", "bottom")
@@ -39,7 +40,7 @@ def check_job(folder: Path) -> None:
    """Verify job identity, layer function, positive copper and metric coordinates."""
    job = json.loads((folder / "Distribution-job.gbrjob").read_bytes())
    g = job["GeneralSpecs"]
-   require((g["ProjectId"]["Name"], g["ProjectId"]["Revision"], g["BoardThickness"], g["LayerNumber"], g["Finish"]) == ("Distribution", "SD1", 1.6, 4, "ENIG"), "Wrong revision or board process")
+   require((g["ProjectId"]["Name"], g["ProjectId"]["Revision"], g["BoardThickness"], g["LayerNumber"], g["Finish"]) == ("Distribution", "SD2", 1.6, 4, "ENIG"), "Wrong revision or board process")
    stack = [row["Thickness"] for row in job["MaterialStackup"] if "Thickness" in row]
    require(stack == [0.01, 0.035, 0.2, 0.035, 1.04, 0.035, 0.2, 0.035, 0.01], "Stackup")
    attrs = job["FilesAttributes"]
@@ -153,13 +154,21 @@ def inspect_variants(root: Path, lands: Rows) -> list[str]:
    """Reconcile option identities, exact parts, placement origins and actual paste."""
    results = []
    bom = {row["Reference"]: row for row in table(root / "BOM.csv")}
+   pinlist = defaultdict(list)
+   for p in table(root / "pins.csv"):
+      pinlist[p["Reference"]].append(p["Net"])
+   check_network(bom, pinlist)
+   links = [land for land in lands if land["Reference"].startswith("SJ")]
+   expected_links = {(f"SJ{i + 1}", str(p), round(72.9 + 1.75 * i, 2), y, "/" + ("TRIM" if p == 1 else f"SEL{i + 1}"), "0") for i in range(6) for p, y in ((1, 2.4), (2, 3.35))}
+   require({(p["Reference"], p["Pin"], float(p["X"]), float(p["Y"]), p["Net"], p["Paste"]) for p in links} == expected_links and len(links) == len(expected_links), "SD2 selection lands")
+   results.append("U1 and R65-R70 checked, six open SJ links with no paste")
    positions = {row["Ref"]: row for row in table(root / "build" / "raw-positions.csv")}
    require(bom.keys() == positions.keys(), "Raw position list mismatch")
    for option in ("Power1", "Power2"):
       folder = root / "assembly" / option
       pop = {ref for ref, row in bom.items() if row[option] == "FIT"}
       group = {row["Reference"]: row for row in table(folder / "placement.csv")}
-      require(pop == group.keys(), "Variant position list mismatch")
+      require(pop == group.keys() and len(pop) == len(table(folder / "placement.csv")), "Variant position list mismatch")
       for ref, slot in group.items():
          raw = positions[ref]
          require(raw["Side"] == "top" and (float(raw["PosX"]), -float(raw["PosY"]), float(raw["Rot"]), raw["Package"], bom[ref]["MPN"]) == (float(slot["X_mm"]), float(slot["Y_mm"]), float(slot["Rotation_deg"]), slot["Package"], slot["MPN"]), f"Position {ref}")

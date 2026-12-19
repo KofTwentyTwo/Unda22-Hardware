@@ -1,6 +1,6 @@
 # Series 48 · design review and release gates
 
-**Revision 01, 2026-12-18. Engineering hold.** Owner for decisions and physical
+**Revision 02, 2026-12-19. Engineering hold.** Owner for decisions and physical
 sign-off is the Unda22 maintainer. Hardware, layout, manufacturing, safety and
 test reviewers still need to be assigned and sign their respective records.
 The independent desk reviews here used separate AI reviewers. Nothing in these
@@ -12,7 +12,7 @@ power is authorized.
 
 The 12 V amplifier branch cannot support the new goal. Retire that electrical
 path from this study. Use [A48](amp/README.md), a local line stage and a
-dedicated 48 V route with short rear spans. Keep high-current conductors off SD1,
+dedicated 48 V route with short rear spans. Keep high-current conductors off SD2,
 the headphone path and all meter interconnects. Use a shared protected entry in
 one location only. Require a physically distinct standalone or dock rear.
 Electronics in this revision are hardwired. No firmware, updater, mains input
@@ -29,6 +29,13 @@ and short-load tests, clipping recovery, idle noise, channel balance, crosstalk,
 pop, rail disturbance, EMI and steady-state temperature evidence as well.
 
 ## What the load study found
+
+The [source and storage decision](supply.md) is to retain the four 330 µF
+parts. With a 12.5 A ideal limit, use 100 W per channel as a rail test case
+and separate A8 and A4L input assemblies. No commercial source has passed.
+At 150 W per channel the first sampled 20 Hz bank that holds the rail is
+27,000 µF. Its 54 A calculated charge demand would defeat the startup design.
+The 17 A case also conflicts with the monitor and input thermal budget.
 
 [The rack model](simulation/rack.cir.in) assumes 47.04 V at low line before
 droop, 45 mΩ common path including 10 mΩ allocated to Q3, 45 mΩ onward to Amp,
@@ -101,17 +108,25 @@ to the base land pattern. Do not rotate pre-oriented lands a second time.
 * [Calculated limits](simulation/protection.csv) use ±0.25% per UV/OV resistor
   including provisional drift, ±10 nA input leakage, the specified comparator
   ranges and ±2% total for the [2 mΩ shunt](https://www.vishay.com/docs/30122/wslp.pdf).
-  Expected UV rising is 41.61–44.24 V, UV falling 39.99–41.62 V and OV rising
+  Include up to 10 µA extra Q4 sink current on the 40.2 kΩ / 499 Ω divider.
+  Expected UV rising is 41.59–44.62 V, UV falling 39.97–42.00 V and OV rising
   50.70–52.77 V. Require 45–50.4 V at A48 in normal service. Check actual
   tolerance, loss of divider reference, delays and overshoot at every device.
-* **Open sustained overload gate.** The forward breaker estimate is
+* **Sustained overload.** The forward breaker estimate is
   19.61–30.61 A, with different thresholds near zero output. A 3 Ω DC fault
   on a 47.04 V supply with 90 mΩ path could sustain 15.22 A below the breaker.
   Neither the [15 A fuse](https://www.bourns.com/docs/product-datasheets/sf-2410f-t.pdf)
   nor the [auxiliary fuse](https://www.digikey.com/en/products/detail/littelfuse-inc/0454002-MR/1984441)
-  guarantees rapid isolation at its nominal rating. Qualify an independent
-  time/current disconnect, fault let-through, branch selectivity and a source
-  that shuts down safely. The normal auxiliary budget is ≤1 A sustained and
+  guarantees rapid isolation at its nominal rating. [Entry48 revision 02](entry/README.md)
+  adds an analog latch through Q4 and UV. The modeled DC trip range is
+  7.755–9.731 A. At 15 A the late case clears within 98.11 ms under the
+  assumed gate delay. Check actual delay, latch retention, fault energy
+  and branch selectivity.
+* **Repeated startup.** [Retry analysis](entry/retry.csv) shows that a
+  pre-existing 3 Ω fault on an automatically recovering 10 A supply can miss
+  both current trips. One modeled attempt deposits about 5 J in the pass
+  path. Repetition can average 81 W. Require source lockout, deliberate
+  reset, a bounded first attempt and hot safe operating area evidence. The normal auxiliary budget is ≤1 A sustained and
   ≤2 A startup. Confirm copper necks, contact heating and fuse derating.
 * The modeled connected bank stores up to 2.17 J under the stated capacitance
   and 50.4 V assumptions. Discharge through Entry R8 alone to 1 V is about
@@ -125,31 +140,32 @@ to the base land pattern. Do not rotate pre-oriented lands a second time.
 
 | Finding | Change made and remaining acceptance evidence |
 | --- | --- |
-| Brownout could restart the stage | A48 U4 now asserts FAULT_N. The [paired latch regression](amp/test_brownout.py) covers a 42.6 V dip, delayed recovery and held button. Open fault wire, forced RUN_H and the startup mask can still defeat muting. Require an independent DC and speaker fault response, including loss of ground |
-| Excessive demand at low impedance | A8 predicts 94.30 W at 8 Ω and 178.86 W at 4 Ω for 2 Vrms and 100 Ω source. A4 predicts 143.27 W at 4 Ω. These are linear requests. Add limiting, minimum-level rearm and a defined load envelope before rating |
+| Brownout, status voltage and false rearm | A48 U4, PGOOD and the two DC windows drive SAFE_N and U9. U14 isolates the two DVDD signals and U13/U12 return a fault. A 5 ms command followed by a 7 ms interruption could rearm the previous latch. U15 adds an inhibit on a falling edge. The [timing tests](amp/test_brownout.py) cover this case. The [window detector](amp/README.md#detecting-an-open-run-wire) holds U15 in reset for a sustained open. With 1 ms assumed detection, an initially open wire rejoined after 12 ms and an interruption longer than the inhibit both stay muted. **A brief initial opening or a forced low followed by a high can still arm.** Require independent authorization, characterize detection delay and test all command and status faults |
+| Resistive RUN connection | The first window divider could accept a 28 kΩ contact held for 500 ms before full reconnection. The revised 100 kΩ / 22.1 kΩ divider keeps that test muted. Verify U11 and U16 threshold ordering across real supplies and transitions. Short-to-ground and other faults still need independent supervision |
+| Logic supply collapse | R61–R63 now separate the timing capacitors from the input clamps. Simulated capacitor discharge is below 4.15 mA per pin at −1% resistance and 3.366 V. Verify clamp current, actual gate delays and combined backfeed under partial power |
+| DC on a speaker | The [detector simulation](amp/checks/analysis.txt) crosses after about 50 ms at ±48 V. Across 4 Ω that could deposit roughly 29 J before bridge shutdown. RESET cannot disconnect a shorted transistor. Require independent interruption of both floating channels and a verified load energy limit |
+| Excessive demand at low impedance | A8 predicts 94.30 W at 8 Ω and 178.86 W at 4 Ω for 2 Vrms and 100 Ω source. A4 predicts 143.27 W and A4L 94.61 W at 4 Ω. These are linear requests. Add limiting, minimum-level rearm and a defined load envelope before rating |
 | Open speaker resonance | [Filter study](damping/README.md) found +28.81 dB unloaded in a passive model. A candidate RC branch consumed 23.66 W per channel in one stress case. Neither proposed damper is adopted. Validate switching, reactive loads, ultrasonic stability, interference and hot inductance |
 | Distribution enable edges | The five-pad AND gate failed its slew screen. Rerouted to six-pad [SN74LVC1G97](https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf#page=10). Reviewer verified B low gives A AND C, all six contacts, both stencils and J5 polarity. 54 mV modeled high margin needs leakage, threshold, CTR, timing and temperature tests |
-| Small voltage and startup | [Distribution results](distribution/README.md) give 11.383 V at Player in the stacked tolerance case, below 11.50 V. Independently regulate the secondary or qualify a different converter board. Do not substitute a 24 V converter in SD1. Core A1 needs a ≤350 mA limit plus sequencer, VU B first fixture needs 50 mA and controlled ramps. Use no direct connection |
+| Player voltage and startup | [SD2](distribution/README.md) adds a six-resistor trim bank on Power 2. The previous low case was 11.383 V. With calibration and allocated ripple and dynamics, the new low case is 11.513 V against 11.50 V required. A forced 600 mV dip still gives 11.274 V. Qualify the converter, thresholds, trim retention and each load. Core A1 needs a ≤350 mA limit plus sequencer. VU B first fixture needs 50 mA and controlled ramps. Use no direct connection |
 | Housing and permits | Rotated Entry48, separated permission and power exits, added asymmetric spacer and standalone panel. Check 100% of rear harness polarity, button travel, card retention, lens alignment and unplug barriers. The [posts](https://www.pomonaelectronics.com/files/datasheets/binding-post-gold-plated.pdf), [terminals](https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkds-15-2-508-1715721) and [bridge contacts](https://datasheet.lcsc.com/datasheet/pdf/c172c44cfb7744e1ae21813d451cbbb2.pdf?productCode=C99896#page=7) need exact plating, current curve, mating drawing and first-fit gauge |
 | Heat path | 300 W out at 85% implies 52.94 W stage loss. A 35 °C ambient to 75 °C sink at this heat needs ≤0.756 K/W to ambient before other losses. Fixed spreader misses the die-contact budget. A floating boss study removes the hard seats and needs independent springs and bonding. At 25 µm, 5 W/(m·K) and 19.2 mm² the ideal interface alone is 0.26 K/W. No pressure, bond, spreading, lid TIM, enclosure or ambient path is qualified |
 
 ## Desktop verification
 
-The final independent readback matched 1,045 distinct PCB pin assignments to
-the design exports across 11 boards. It also matched 527 assignments in the
-eight retained IPC-D-356 files, counting shared drain lands once. The A48 and
-input verifiers regenerate inspection files separately. The recheck found
-ambiguities in rear orientation, signal names and the baffle stack that have
-been clarified in [the wiring record](interfaces.md) and module guides.
-
-The five Series 48 host suites ran 38 tests covering the input, brownout,
-distribution, damping and assembly contracts. The native CAD checks were also
-run. Reimport of 17 STEP outputs and inspection of the 15 polymer meshes passed.
-Separate solid validity does not establish that the complete assembly fits.
+[Independent board readback](checks/netread.py) compared 1,324 distinct
+PCB contact identities to the design tables across 11 boards. It checked
+584 of those in the eight retained IPC-D-356 files, counting split lands
+once. The A48 and input verifiers regenerate inspection files separately.
+The six Series 48 host suites cover the input, local protection, sustained
+overload, retry, distribution, damping, storage and assembly contracts.
+Reimport of 19 STEP outputs and inspection of 17 polymer meshes passed.
+The inlet plate is a solid blank. Separate part validity does not establish
+assembly fit, repeatable retention or guarding.
 
 ## Gate record
 
-Baseline [KofTwentyTwo hardware profiles](https://git.kof22.com/KofTwentyTwo/standards/src/commit/9418967c2089db826832201a52b3aacdc7b1f53e/standards/hardware)
+Baseline [KofTwentyTwo hardware profiles](https://git.kof22.com/KofTwentyTwo/standards/src/commit/08e26905d35e77c8e7858ca7a576678330f52f7b/standards/hardware)
 and v1.2.1 repository adoption apply. This is a gap assessment, with no
 waivers. The human maintainer must record evidence and disposition by revision.
 
