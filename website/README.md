@@ -1,6 +1,6 @@
-# Unda22 · First review
+# Unda22 · Windows player and hardware preview
 
-From a source checkout run `python tools/build_downloads.py` at the repository root first. In the prepared website folder open [index.html](index.html) in a modern browser. The website, audio, fonts, drawings and desk planner work locally. No server or installation is required. [Windows downloads](https://git.kof22.com/KofTwentyTwo/Unda22/releases) go through Releases. Mac, iOS and Android are coming soon.
+From a source checkout run `python deploy/website/packages.py` and `python tools/build_downloads.py` at the repository root first. In the prepared website folder open [index.html](index.html) in a modern browser. The website, audio, fonts, drawings and desk planner work locally. No server or installation is required. [Windows downloads](download.html) are served directly from the site. The [release](https://git.kof22.com/KofTwentyTwo/Unda22/releases/tag/v1.0.0) is the upstream source.
 
 See [site deployment](../deploy/website/README.md) for the read-only image and verification steps.
 
@@ -9,6 +9,8 @@ See [site deployment](../deploy/website/README.md) for the read-only image and v
 Play the 3:12 **Blue Hour** study, jump between listening notes and switch among the eclipse, spectrum and stereo VU displays. The web player plays a recording. The [open-source app](https://git.kof22.com/KofTwentyTwo/Unda22) composes locally. The [24-bit FLAC](downloads/blue-hour-24bit.flac) is included for listening away from the browser.
 
 ## Try a layout
+
+Open the [hardware engineering preview](hardware.html).
 
 Select **Check alignment** below the cover drawing to see the shared bezel edges. In **Hardware**, open the [U-Case fit study](downloads/Unda22-stock-case.zip) for the current design and supplier notes. Open the [dock kit](downloads/Unda22-dock.zip) to see the back plates and row carriers. Use [these three samples](downloads/Unda22-print-samples.zip) for a PA12 quote. [Watch the two-minute system film](assets/hardware.mp4) to see how the pieces fit together.
 
