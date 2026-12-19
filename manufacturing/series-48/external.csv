@@ -1,0 +1,36 @@
+Applies_to,Item,Count_per_named_unit,Maker_or_owner,Candidate_or_requirement,Remaining_evidence
+Power1,Extrusion,1,Lincoln Binns,U1S-108X160,Profile and rail gauge
+Power2 or Amp,Extrusion,1,Lincoln Binns,U1S-228X160 rails with two 201 x 160 x 2 custom covers,218 finished body and engagement
+Each enclosure,Tray and end pair,1,Unda22,Matched front and rear plus tray from fit.py,Material fire performance warpage tolerance and retention
+Each enclosure,Button set,1,Unda22,B01 barrel guide follower and return,Stroke and residual force
+Amp,Level control hardware,1,Unda22,K01 grip brass hub M3 x 4 set screw and RV1 spacer,Shaft fit travel and wear
+Amp,Optical assembly,1,Unda22,Amp-baffle and translucent legend insert,Four cell separation and registration
+Amp,Thermal path,1,Unda22,Prototype either fixed spreader or floating study,Ground bond flatness preload TIM and thermal qualification
+Amp,Speaker post black,2,Pomona,3770-0,Flat gauge torque finger access creepage and pair separation
+Amp,Speaker post red,2,Pomona,3770-2,Flat gauge torque finger access creepage and pair separation
+Amp,Left isolated RCA,1,REAN,NYS367-9,10 mm proposed bore and lug swing
+Amp,Right isolated RCA,1,REAN,NYS367-2,10 mm proposed bore and lug swing
+Amp,Line input,1,JST,XHP-4 with 4 SXH-001T-P0.6 and 2 shielded pairs,Shield termination and return currents
+Amp,Input to stage,1,JST,2 XHP-12 with 24 SXH-001T-P0.6 and twelve 24 AWG conductors,Key and end-to-end verification
+Amp,Input to control,1,JST,XHP-6 with 6 SXH-001T-P0.6 and six 24 AWG conductors,Anchor and independent low returns
+Amp,Input to AmpPanel,1,JST,XHP-8 with 8 SXH-001T-P0.6 for W1 set in AmpPanel BOM,Count lead set once and verify pull relief
+Amp,Speaker pairs,2,Unda22,Isolated 1.5 mm2 copper pairs,Strain relief terminal torque and spacing
+Standalone,Controlled local link,1,JST,XHP-2 with two SXH-001T-P0.6 contacts,Prove exclusion in docked unit
+Standalone or Power2,External 48 V source,1,Unselected,Isolated DC with bounded overshoot pulse and sustained fault shutdown,No qualified purchase part
+Standalone or Power2,Keyed high-current inlet,1,Unselected,Distinct from 12 V and all outputs,Shutter polarity PE and strain qualification
+Standalone or Power2,Inlet to Entry48,1,Unda22,1.5 mm2 copper pair,Source fault exposure insulation and secured route
+Standalone or Power2,Protected main output,1,Unda22,1.5 mm2 copper pair from J2,Standalone to A48 or Power2 to SupplyPort
+Docked Amp,Inlet to stage,1,Unda22,1.5 mm2 copper pair AmpInlet to A48,Prove clearance bleed and touch protection
+Power2,Auxiliary distribution link,1,JST,2 VHR-2N with 4 SVH-21T-P1.1 and 20 AWG pair,Input capacitance fuse coordination and bending
+Power1,External 12 V source,1,Unselected,Isolated regulated at J1 with 2 A shutdown,No qualified purchase part
+Power1,Keyed low-voltage inlet,1,Unselected,Incompatible with 48 V inserts,Strain relief polarity and fault checks
+Power1,Distribution input,1,JST,XHP-3 with 2 SXH-001T-P0.6 and 22 AWG pair,Pin 2 vacant
+Power1 or Power2,Standby panel harness,1,JST,XHP-4 with 3 SXH-001T-P0.6 for W1 in Face BOM,Pin 3 vacant
+Power1 or Power2,Service port fixture,1,JST,PHR-4 with SPH-002T-P0.5S,Open drain controls only
+Each small output,Switched pair,1,JST,PHR-2 with 2 SPH-002T-P0.5S and 24 AWG pair,Loop at most 160 mOhm including mated contacts
+Each small output,Control plug,1,JST,PHR-3 with SPH-002T-P0.5S for PG lead plus fixture contacts,Do not duplicate W2 onward in Face BOM
+Each small output,Isolated keyed rear insert,1,Unselected,12 V branch specific with retained keyed harness,No qualified purchase part
+Desk48 or Rack48,Control loop,1,JST,2 XHP-2 with 4 SXH-001T-P0.6 and insulated 24 AWG pair,Separate grommets and isolation
+Desk48 or Rack48,Bridge mounting set,1,Unda22,Correct guard and two Port-spacer parts plus insulating clamp set,Orientation retention cable and tool access
+Power2 alone,Outlet blank,1,Unselected,Secured insulating barrier,Required before standalone use
+Each enclosure,Fasteners and insulating consumables,1,Unselected,Set per final stack drawings,Quantities tooling torque finish and environmental tests

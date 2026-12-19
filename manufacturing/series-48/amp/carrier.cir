@@ -1,0 +1,30 @@
+Unda22 A48-01 | idle PWM ripple screen, ideal opposite switches
+* Time-domain idle estimate at 48 V and 450 kHz. No dead time or parasitic ringing.
+VhalfA driveA 0 pulse(0 48 0 10n 10n 1.101111111u 2.222222222u)
+VhalfB driveB 0 pulse(48 0 0 10n 10n 1.101111111u 2.222222222u)
+RpathA driveA swa 0.109
+RpathB driveB swb 0.109
+L1 swa leftminus 10u
+L2 swb leftplus 10u
+C29 leftminus esra 1u
+C30 leftplus esrb 1u
+ResrA esra 0 .0048
+ResrB esrb 0 .0048
+C33 leftminus 0 1n
+C34 leftplus 0 1n
+C37 leftminus za 10n
+C38 leftplus zb 10n
+R15 za 0 3.3
+R16 zb 0 3.3
+Rload leftplus leftminus 4
+.control
+tran 5n 500u
+let out = v(leftplus)-v(leftminus)
+let damping = v(za)^2/3.3
+meas tran ripple_a pp i(l1) from=300u to=500u
+meas tran ripple_v pp out from=300u to=500u
+meas tran load_v rms out from=300u to=500u
+meas tran snubber_w avg damping from=300u to=500u
+quit
+.endc
+.end

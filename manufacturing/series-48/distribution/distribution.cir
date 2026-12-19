@@ -1,0 +1,62 @@
+SD1 concurrent low line, ideal controlled ramp, delayed loads and independent release
+* Analytical substitute. No vendor dynamic, fault, stability or isolation model.
+* Sources include a 50 mV transient debit from 12.00 and 11.80 V respectively.
+V1 p1 0 11.95
+V2 p2 0 11.75
+R1 p1 a .180
+R2 p2 b .030
+C1 a 0 35u
+C2 b 0 45u
+* Common reserve for bleeds, controls, eFuse bias, face and permit.
+I1 a 0 35m
+I2 b 0 35m
+* Nominal DVDT startup approximated at 20 ms. Outputs open at 100 ms on command.
+Vshape ramp 0 PWL(0 0 1m 0 21m 1)
+Vkeep on 0 1
+Vstop off 0 PWL(0 1 100m 1 100.001m 0)
+Vactive load 0 PWL(0 0 75m 0 75.010m 1)
+Vretire late 0 PWL(0 0 75m 0 75.010m 1 99.999m 1 100m 0)
+.model gate SW(RON=45m ROFF=1G VT=.5 VH=.01)
+.subckt branch src port shape ctl active params: amps=.35 cap=100u
+Bdrop src feed V=V(src)*(1-V(shape))
+Spath feed tap ctl 0 gate
+Rpcb tap launch .020
+Rloop launch port .160
+Clocal launch 0 4.7u
+* Expose equivalent harness current by the cable drop in full-load and startup tests.
+Cload port 0 {cap}
+Rdown launch 0 3.3k
+Rpg launch 0 52.76k
+* Budget 2.5 mA at the lamp while high, zero once released.
+Blamp launch 0 I=V(ctl)*max(0,V(launch)-2)/4700
+Bdevice port 0 I=V(active)*amps
+.ends branch
+X11 a acore ramp on load branch cap=220.1u
+X12 a avu ramp on load branch amps=.20
+X13 a ameter ramp off late branch
+* Test C1 and bypass alone. These substitutions are not board characterizations.
+X21 b bcore ramp on load branch cap=220.1u
+X22 b bvu ramp on load branch amps=.20 cap=100u
+Bcore core_amps 0 v=(v(x21.launch)-v(bcore))/.160
+Bvu vu_amps 0 v=(v(x22.launch)-v(bvu))/.160
+X23 b bscope ramp on load branch
+X24 b bspectrum ramp on load branch
+X25 b bplayer ramp off late branch amps=.65
+.tran 50u 1.3
+.meas tran p1_core_min min v(acore) from=76m to=98m
+.meas tran p1_meter_min min v(ameter) from=76m to=98m
+.meas tran p1_vu_min min v(avu) from=76m to=98m
+.meas tran p2_core_min min v(bcore) from=76m to=98m
+.meas tran p2_player_min min v(bplayer) from=76m to=98m
+.meas tran p2_vu_min min v(bvu) from=76m to=98m
+.meas tran p2_scope_min min v(bscope) from=76m to=98m
+.meas tran p2_spectrum_min min v(bspectrum) from=76m to=98m
+.meas tran p1_peak_a min i(V1) from=1m to=99m
+.meas tran p2_peak_a min i(V2) from=1m to=99m
+.meas tran p2_charge_a min i(V2) from=1m to=72m
+.meas tran p1_meter_residual find v(ameter) at=1.1
+.meas tran p2_player_residual find v(bplayer) at=1.1
+.meas tran p2_core_after find v(bcore) at=1.1
+.meas tran p2_core_start_a max v(core_amps) from=1m to=25m
+.meas tran p2_vu_start_a max v(vu_amps) from=1m to=25m
+.end

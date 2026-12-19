@@ -1,0 +1,26 @@
+* Unda22 Series 48, precharged rack link. DC input only.
+* Substitute the @ tokens with run.py before analysis. No silicon model.
+.param freq=@hz watts=@watts eff=@eta ilim=@limit ls=@uhu
+.param supply=47.04 cap=1056u
+* Ideal non-sinking source with explicit current limit, 45 milliohm droop including 10 mOhm reverse FET.
+Vref raw 0 {supply}
+Bfeed raw bus I=max(0,min(ilim,(v(raw)-v(bus))/.045))
+Centry bus 0 8u ic=47.04
+* Housekeeping and loaded low-voltage converter on the source side
+Bhouse bus 0 I=(2+12.45*2.00/.85)/max(v(bus),40)
+Vsense bus lead 0
+Lpath lead copper {ls} ic=0
+Rpath copper rail .045
+Rbank rail bank .020
+Cbank bank 0 {cap} ic=47.04
+* Both channels in phase. Freeze denominator at 40 V to flag invalid points.
+Bamp rail 0 I=(4.5+2*watts/eff*(1-cos(12.566370614359*freq*time)))/max(40,v(rail))
+.tran @dt @end 0 @dt uic
+.meas tran vlow MIN v(rail) from=@start to=@end
+.meas tran vhigh MAX v(rail) from=@start to=@end
+.meas tran linepk MAX i(Vsense) from=@start to=@end
+.meas tran linerms RMS i(Vsense) from=@start to=@end
+.meas tran inputpk MAX par('-i(Vref)') from=@start to=@end
+.meas tran inputrms RMS i(Vref) from=@start to=@end
+.meas tran cmin MIN v(bank) from=@start to=@end
+.end

@@ -1,0 +1,14 @@
+Unda22 A48-01   •   engineering review, no release
+KiCad 9.0.8 refilled. ERC, DRC, parity clean. 4 zones. No DRC exclusions.
+95 parts. 107 placements including mechanical features. Maximum component budget under plate 1.90 mm.
+281 schematic contacts agree with the pin table. Bridge, bias, UV, AC, LC and harness maps checked.
+10 Gerbers. Profile centerline 145 x 92 mm. 242 paste flashes. 172 PTH with vias, 4 NPTH. IPC pin map and STEP export checked.
+4 ohm   1 kHz gain 20.9706 dB   sampled peak +0.001 dB at 246 Hz relative to 1 kHz.
+  150 W needs 2.1905 Vrms differential. At 2.392 Vrms requested 178.86 W before clipping, rating and thermal limits.
+8 ohm   1 kHz gain 21.2010 dB   sampled peak +2.597 dB at 41368 Hz relative to 1 kHz.
+  100 W needs 2.4632 Vrms differential. At 2.392 Vrms requested 94.30 W before clipping, rating and thermal limits.
+1e9 ohm   1 kHz gain 21.4357 dB   sampled peak +28.777 dB at 50119 Hz relative to 1 kHz.
+48 V PWM   ripple_a   2.680034 A pp
+48 V PWM   ripple_v   1.462107 V pp
+48 V PWM   load_v   0.532209 Vrms
+48 V PWM   snubber_w   0.000187 W

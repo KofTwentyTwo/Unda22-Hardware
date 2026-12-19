@@ -1,0 +1,4 @@
+Face2 • Gerbonara 1.6.3 and Shapely 2.2.0
+136 x 19 mm panel, six NPTH and 8 lead holes, switch and 5 LED centers agree
+26 copper islands and 18 joined nets, 57 X2 contacts agree
+27 assembly positions, 49 paste flashes checked. Polarity and physical seating remain open.

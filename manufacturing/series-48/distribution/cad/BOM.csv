@@ -1,0 +1,131 @@
+Reference,Power1,Power2,Value,Manufacturer,MPN,Footprint,Specification,Source
+C1,DNP,FIT,1u100,Murata,GRM32ER72A105KA35L,C1210,1 uF 100 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM32ER72A105KA35L
+C2,DNP,FIT,1u100,Murata,GRM32ER72A105KA35L,C1210,1 uF 100 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM32ER72A105KA35L
+C3,FIT,FIT,10u,Murata,GRM32ER71H106KA12L,C1210,10 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM32ER71H106KA12L
+C4,FIT,FIT,10u,Murata,GRM32ER71H106KA12L,C1210,10 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM32ER71H106KA12L
+C5,FIT,FIT,1u,Murata,GRM21BR71H105KA12L,C0805,1 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM21BR71H105KA12L
+C6,FIT,FIT,4u7,Murata,GRM31CR71H475KA12L,C1206,4.7 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM31CR71H475KA12L
+C7,FIT,FIT,100n,Murata,GRM188R71H104KA93D,C0603,100 nF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM188R71H104KA93D
+C8,FIT,FIT,100n,Murata,GRM188R71H104KA93D,C0603,100 nF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM188R71H104KA93D
+C9,FIT,FIT,47n,Murata,GRM188R71H473KA61D,C0603,47 nF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM188R71H473KA61D
+C10,FIT,FIT,4u7,Murata,GRM31CR71H475KA12L,C1206,4.7 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM31CR71H475KA12L
+C11,FIT,FIT,4u7,Murata,GRM31CR71H475KA12L,C1206,4.7 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM31CR71H475KA12L
+C12,FIT,FIT,3n3,Murata,GRM1885C1H332JA01D,C0603,3.3 nF 50 V C0G 5%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM1885C1H332JA01D
+C20,FIT,FIT,4u7,Murata,GRM31CR71H475KA12L,C1206,4.7 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM31CR71H475KA12L
+C21,FIT,FIT,4u7,Murata,GRM31CR71H475KA12L,C1206,4.7 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM31CR71H475KA12L
+C22,FIT,FIT,3n3,Murata,GRM1885C1H332JA01D,C0603,3.3 nF 50 V C0G 5%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM1885C1H332JA01D
+C30,FIT,FIT,4u7,Murata,GRM31CR71H475KA12L,C1206,4.7 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM31CR71H475KA12L
+C31,FIT,FIT,4u7,Murata,GRM31CR71H475KA12L,C1206,4.7 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM31CR71H475KA12L
+C32,FIT,FIT,3n3,Murata,GRM1885C1H332JA01D,C0603,3.3 nF 50 V C0G 5%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM1885C1H332JA01D
+C40,DNP,FIT,4u7,Murata,GRM31CR71H475KA12L,C1206,4.7 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM31CR71H475KA12L
+C41,DNP,FIT,4u7,Murata,GRM31CR71H475KA12L,C1206,4.7 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM31CR71H475KA12L
+C42,DNP,FIT,3n3,Murata,GRM1885C1H332JA01D,C0603,3.3 nF 50 V C0G 5%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM1885C1H332JA01D
+C50,DNP,FIT,4u7,Murata,GRM31CR71H475KA12L,C1206,4.7 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM31CR71H475KA12L
+C51,DNP,FIT,4u7,Murata,GRM31CR71H475KA12L,C1206,4.7 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM31CR71H475KA12L
+C52,DNP,FIT,3n3,Murata,GRM1885C1H332JA01D,C0603,3.3 nF 50 V C0G 5%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM1885C1H332JA01D
+C60,FIT,FIT,1u,Murata,GRM21BR71H105KA12L,C0805,1 uF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM21BR71H105KA12L
+C61,DNP,FIT,100n,Murata,GRM188R71H104KA93D,C0603,100 nF 50 V X7R 10%,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=luCeramicCapacitorsSMD&partno=GRM188R71H104KA93D
+D1,DNP,FIT,B3100B,Diodes Inc.,B3100B-13-F,SMB,100 V 3 A,https://www.diodes.com/part/view/B3100B
+D10,FIT,FIT,B130,Diodes Inc.,B130-13-F,SMA,30 V negative transient catch,https://www.diodes.com/part/view/B130
+D11,FIT,FIT,GREEN,Kingbright,APT2012SGC,LED0805,Rail present only,https://www.kingbrightusa.com/images/catalog/spec/apt2012sgc.pdf
+D20,FIT,FIT,B130,Diodes Inc.,B130-13-F,SMA,30 V negative transient catch,https://www.diodes.com/part/view/B130
+D21,FIT,FIT,GREEN,Kingbright,APT2012SGC,LED0805,Rail present only,https://www.kingbrightusa.com/images/catalog/spec/apt2012sgc.pdf
+D30,FIT,FIT,B130,Diodes Inc.,B130-13-F,SMA,30 V negative transient catch,https://www.diodes.com/part/view/B130
+D31,FIT,FIT,GREEN,Kingbright,APT2012SGC,LED0805,Rail present only,https://www.kingbrightusa.com/images/catalog/spec/apt2012sgc.pdf
+D40,DNP,FIT,B130,Diodes Inc.,B130-13-F,SMA,30 V negative transient catch,https://www.diodes.com/part/view/B130
+D41,DNP,FIT,GREEN,Kingbright,APT2012SGC,LED0805,Rail present only,https://www.kingbrightusa.com/images/catalog/spec/apt2012sgc.pdf
+D50,DNP,FIT,B130,Diodes Inc.,B130-13-F,SMA,30 V negative transient catch,https://www.diodes.com/part/view/B130
+D51,DNP,FIT,GREEN,Kingbright,APT2012SGC,LED0805,Rail present only,https://www.kingbrightusa.com/images/catalog/spec/apt2012sgc.pdf
+F1,FIT,DNP,T2A,Littelfuse,0452002.MRL,Fuse452,125 V 2 A time-delay,https://www.littelfuse.com/assetdocs/fuse-452-and-454-datasheet?assetguid=8C87AA93-80A7-4EA8-8749-A19BA03901C2
+F2,DNP,FIT,T2A,Littelfuse,0452002.MRL,Fuse452,125 V 2 A time-delay,https://www.littelfuse.com/assetdocs/fuse-452-and-454-datasheet?assetguid=8C87AA93-80A7-4EA8-8749-A19BA03901C2
+J1,FIT,DNP,B3B-XH-A,JST,B3B-XH-A(LF)(SN),XH3,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+J2,DNP,FIT,B2P-VH-FB-B,JST,B2P-VH-FB-B(LF)(SN),VH2,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/eVH.pdf
+J3,FIT,FIT,B4B-PH-K-S,JST,B4B-PH-K-S(LF)(SN),PH4,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf
+J4,FIT,FIT,B4B-XH-A,JST,B4B-XH-A(LF)(SN),XH4,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+J5,DNP,FIT,B2B-XH-A,JST,B2B-XH-A(LF)(SN),XH2,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+J10,FIT,FIT,B2B-PH-K-S,JST,B2B-PH-K-S(LF)(SN),PH2,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf
+J11,FIT,FIT,B3B-PH-K-S,JST,B3B-PH-K-S(LF)(SN),PH3,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf
+J20,FIT,FIT,B2B-PH-K-S,JST,B2B-PH-K-S(LF)(SN),PH2,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf
+J21,FIT,FIT,B3B-PH-K-S,JST,B3B-PH-K-S(LF)(SN),PH3,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf
+J30,FIT,FIT,B2B-PH-K-S,JST,B2B-PH-K-S(LF)(SN),PH2,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf
+J31,FIT,FIT,B3B-PH-K-S,JST,B3B-PH-K-S(LF)(SN),PH3,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf
+J40,DNP,FIT,B2B-PH-K-S,JST,B2B-PH-K-S(LF)(SN),PH2,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf
+J41,DNP,FIT,B3B-PH-K-S,JST,B3B-PH-K-S(LF)(SN),PH3,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf
+J50,DNP,FIT,B2B-PH-K-S,JST,B2B-PH-K-S(LF)(SN),PH2,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf
+J51,DNP,FIT,B3B-PH-K-S,JST,B3B-PH-K-S(LF)(SN),PH3,Top entry. See harness table.,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf
+Q1,FIT,DNP,AO4407A,Alpha & Omega Semiconductor,AO4407A,SO8,-30 V P-FET. Drain toward adapter.,https://www.aosmd.com/res/datasheets/AO4407A.pdf
+R1,DNP,FIT,47k,Yageo,RC1206FR-0747KL,R1206,1% 250 mW,https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-0747KL
+R2,DNP,FIT,47k,Yageo,RC1206FR-0747KL,R1206,1% 250 mW,https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-0747KL
+R3,FIT,FIT,4k7,Yageo,RC0805FR-074K7L,R0805,1% 125 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-074K7L
+R4,FIT,FIT,4k7,Yageo,RC0805FR-074K7L,R0805,1% 125 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-074K7L
+R5,FIT,FIT,280k,Yageo,RT0603BRD07280KL,R0603,0.1% 25 ppm/K 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD07280KL
+R6,FIT,FIT,10k,Yageo,RT0603BRD0710KL,R0603,0.1% 25 ppm/K 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0710KL
+R7,FIT,FIT,301k,Yageo,RT0603BRD07301KL,R0603,0.1% 25 ppm/K 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD07301KL
+R8,FIT,FIT,10k,Yageo,RT0603BRD0710KL,R0603,0.1% 25 ppm/K 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0710KL
+R9,FIT,FIT,7k5,Yageo,RC0603FR-077K5L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-077K5L
+R10,FIT,FIT,6k49,Yageo,RC0603FR-076K49L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076K49L
+R11,FIT,FIT,97k6,Yageo,RC0603FR-0797K6L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0797K6L
+R12,FIT,FIT,10k,Yageo,RC0603FR-0710KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL
+R13,FIT,FIT,47k,Yageo,RC0603FR-0747KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R14,FIT,FIT,5k76,Yageo,RC0603FR-075K76L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-075K76L
+R15,FIT,FIT,47k,Yageo,RC0603FR-0747KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R16,FIT,FIT,470k,Yageo,RC0603FR-07470KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07470KL
+R17,FIT,FIT,1M,Yageo,RC0603FR-071ML,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071ML
+R18,FIT,FIT,3k3,Yageo,RC0805FR-073K3L,R0805,1% 125 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-073K3L
+R19,FIT,FIT,4k7,Yageo,RC0805FR-074K7L,R0805,1% 125 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-074K7L
+R20,FIT,FIT,6k49,Yageo,RC0603FR-076K49L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076K49L
+R21,FIT,FIT,97k6,Yageo,RC0603FR-0797K6L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0797K6L
+R22,FIT,FIT,10k,Yageo,RC0603FR-0710KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL
+R23,FIT,FIT,47k,Yageo,RC0603FR-0747KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R24,FIT,FIT,5k76,Yageo,RC0603FR-075K76L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-075K76L
+R25,FIT,FIT,47k,Yageo,RC0603FR-0747KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R26,FIT,FIT,470k,Yageo,RC0603FR-07470KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07470KL
+R27,FIT,FIT,1M,Yageo,RC0603FR-071ML,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071ML
+R28,FIT,FIT,3k3,Yageo,RC0805FR-073K3L,R0805,1% 125 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-073K3L
+R29,FIT,FIT,4k7,Yageo,RC0805FR-074K7L,R0805,1% 125 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-074K7L
+R30,FIT,FIT,6k49,Yageo,RC0603FR-076K49L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076K49L
+R31,FIT,FIT,97k6,Yageo,RC0603FR-0797K6L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0797K6L
+R32,FIT,FIT,10k,Yageo,RC0603FR-0710KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL
+R33,FIT,FIT,47k,Yageo,RC0603FR-0747KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R34,FIT,FIT,5k76,Yageo,RC0603FR-075K76L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-075K76L
+R35,FIT,FIT,47k,Yageo,RC0603FR-0747KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R36,FIT,FIT,470k,Yageo,RC0603FR-07470KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07470KL
+R37,FIT,FIT,1M,Yageo,RC0603FR-071ML,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071ML
+R38,FIT,FIT,3k3,Yageo,RC0805FR-073K3L,R0805,1% 125 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-073K3L
+R39,FIT,FIT,4k7,Yageo,RC0805FR-074K7L,R0805,1% 125 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-074K7L
+R40,DNP,FIT,6k49,Yageo,RC0603FR-076K49L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-076K49L
+R41,DNP,FIT,97k6,Yageo,RC0603FR-0797K6L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0797K6L
+R42,DNP,FIT,10k,Yageo,RC0603FR-0710KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL
+R43,DNP,FIT,47k,Yageo,RC0603FR-0747KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R44,DNP,FIT,5k76,Yageo,RC0603FR-075K76L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-075K76L
+R45,DNP,FIT,47k,Yageo,RC0603FR-0747KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R46,DNP,FIT,470k,Yageo,RC0603FR-07470KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07470KL
+R47,DNP,FIT,1M,Yageo,RC0603FR-071ML,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071ML
+R48,DNP,FIT,3k3,Yageo,RC0805FR-073K3L,R0805,1% 125 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-073K3L
+R49,DNP,FIT,4k7,Yageo,RC0805FR-074K7L,R0805,1% 125 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-074K7L
+R50,DNP,FIT,3k32,Yageo,RC0603FR-073K32L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-073K32L
+R51,DNP,FIT,97k6,Yageo,RC0603FR-0797K6L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0797K6L
+R52,DNP,FIT,10k,Yageo,RC0603FR-0710KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL
+R53,DNP,FIT,47k,Yageo,RC0603FR-0747KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R54,DNP,FIT,5k76,Yageo,RC0603FR-075K76L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-075K76L
+R55,DNP,FIT,47k,Yageo,RC0603FR-0747KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL
+R56,DNP,FIT,470k,Yageo,RC0603FR-07470KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07470KL
+R57,DNP,FIT,1M,Yageo,RC0603FR-071ML,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071ML
+R58,DNP,FIT,3k3,Yageo,RC0805FR-073K3L,R0805,1% 125 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-073K3L
+R59,DNP,FIT,4k7,Yageo,RC0805FR-074K7L,R0805,1% 125 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-074K7L
+R60,FIT,FIT,7k5,Yageo,RC0603FR-077K5L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-077K5L
+R61,FIT,FIT,1k,Yageo,RC0603FR-071KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071KL
+R62,DNP,FIT,680,Yageo,RC0603FR-07680RL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07680RL
+R63,FIT,FIT,100,Yageo,RC1206FR-07100RL,R1206,1% 250 mW,https://yageogroup.com/component-documentation/download/specsheet/RC1206FR-07100RL
+R64,FIT,FIT,100k,Yageo,RC0603FR-07100KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07100KL
+U1,DNP,FIT,TEN 40-4812N,Traco Power,TEN 40-4812N,TEN40N,36-75 V isolated 12 V 3.33 A,https://www.tracopower.com/products/ten40n.pdf
+U2,FIT,FIT,TLV70433,Texas Instruments,TLV70433DBVR,DBV5,3.3 V logic LDO,https://www.ti.com/lit/ds/symlink/tlv704.pdf
+U3,FIT,FIT,TPS3700,Texas Instruments,TPS3700DDCR,DDC6,0.4 V dual window comparator,https://www.ti.com/lit/ds/symlink/tps3700.pdf
+U4,FIT,FIT,LTC2954-1,Analog Devices,LTC2954ITS8-1#TRPBF,TS8,Active-high pushbutton controller,https://www.analog.com/media/en/technical-documentation/data-sheets/2954fb.pdf
+U5,DNP,FIT,LVC1G97,Texas Instruments,SN74LVC1G97DBVR,DBV6,"Schmitt AND, B grounded. Permit = RUN and INT_N",https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf
+U6,DNP,FIT,VOS618A-3,Vishay,VOS618A-3X001T,VOS618,Floating permit transistor,https://www.vishay.com/docs/83465/vos618a.pdf
+U10,FIT,FIT,TPS259474L,Texas Instruments,TPS259474LRPWR,RPW0010A,"True reverse blocking, latch-off breaker",https://www.ti.com/lit/ds/symlink/tps25947.pdf
+U20,FIT,FIT,TPS259474L,Texas Instruments,TPS259474LRPWR,RPW0010A,"True reverse blocking, latch-off breaker",https://www.ti.com/lit/ds/symlink/tps25947.pdf
+U30,FIT,FIT,TPS259474L,Texas Instruments,TPS259474LRPWR,RPW0010A,"True reverse blocking, latch-off breaker",https://www.ti.com/lit/ds/symlink/tps25947.pdf
+U40,DNP,FIT,TPS259474L,Texas Instruments,TPS259474LRPWR,RPW0010A,"True reverse blocking, latch-off breaker",https://www.ti.com/lit/ds/symlink/tps25947.pdf
+U50,DNP,FIT,TPS259474L,Texas Instruments,TPS259474LRPWR,RPW0010A,"True reverse blocking, latch-off breaker",https://www.ti.com/lit/ds/symlink/tps25947.pdf

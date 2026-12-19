@@ -1,0 +1,38 @@
+Unda22 48 V Amp   /   A1 input   /   HOLD   /   KiCad 9.0.8
+Host checks passed 9
+
+AmpInput A1   118 x 31 x 1.60 mm   4 layers   78 references
+ERC, refilled DRC and parity, schematic vs BOM, placement vs PCB passed
+X2 pin flashes 217, paste 172, PTH 127 including 82 vias, NPTH 4
+All exported counts, pin names, XY positions, drill diameters and closed profile match checkout.
+
+AmpPanel A1   46 x 19 x 1.60 mm   2 layers   10 references
+ERC, refilled DRC and parity, schematic vs BOM, placement vs PCB passed
+X2 pin flashes 20, paste 12, PTH 15 including 7 vias, NPTH 4
+All exported counts, pin names, XY positions, drill diameters and closed profile match checkout.
+
+ngspice-45.2 done, 121 points, 10 Hz to 100 kHz, maximum relative error 0.0000325 (limit 0.001)
+Hz           J2 Vrms      die Vrms    source load ohm   relative dB
+     10.00     2.21015      2.19227       7561.87      -0.6896
+     19.95     2.33744      2.32396       7426.83      -0.1829
+    100.00     2.38337      2.37141       7378.04      -0.0073
+   1000.00     2.38530      2.37341       7375.55      +0.0000
+  10000.00     2.38442      2.37253       7333.79      -0.0032
+  19952.62     2.38169      2.36982       7212.30      -0.0132
+ 100000.00     2.29860      2.28710       5043.38      -0.3218
+Estimated net gain 22.9869 dB, ideal requested output 28.2081 Vrms at 1 kHz
+Slow UVLO, estimated falling floor 10.9401 V > 10.8 V, rising ceiling 11.3478 V < 11.4 V
+Assumed effective CT >= 0.60 uF gives >= 0.52 s inhibit, criterion 0.30 s.
+
+Loaded A48 model at 1 kHz, 2 Vrms source at full LEVEL. Values are linear demands.
+Build   source ohm    drive Vrms   load ohm   gain dB   output Vrms   W/ch   input for 100 W at 8 or 150 W at 4
+  A8       100.000        2.3920         4     22.525       26.748    178.86    1.8315 Vrms
+  A8       100.000        2.3920         8     22.756       27.467     94.30    2.0595 Vrms
+  A8         0.001        2.4244         4     22.642       27.111    183.75    1.8070 Vrms
+  A8         0.001        2.4244         8     22.873       27.839     96.88    2.0320 Vrms
+  A4       100.000        2.1408         4     21.561       23.939    143.27    2.0465 Vrms
+  A4       100.000        2.1408         8     21.792       24.582     75.54    2.3012 Vrms
+  A4         0.001        2.1692         4     21.676       24.257    147.10    2.0196 Vrms
+  A4         0.001        2.1692         8     21.907       24.909     77.56    2.2710 Vrms
+A4 high-gain resistor corner at 1 mOhm source, 2.0 Vrms, 4 ohm load = 148.515 W/ch. No IC gain spread, clipping or limiting model.
+Calculations and CAD only. No supplier preview, physical build, power, thermal, acoustic or EMC qualification.

@@ -1,0 +1,79 @@
+Reference,Quantity,Value,Manufacturer,MPN,Land,Mount,Specification,Pin map in order,Source
+H1,1,M3,,,M3,bare,NPTH,,
+H2,1,M3,,,M3,bare,NPTH,,
+H3,1,M3,,,M3,bare,NPTH,,
+H4,1,M3,,,M3,bare,NPTH,,
+J1,1,LINE,JST,B4B-XH-A(LF)(SN),XH4,manual,2.50 mm vertical / pin 1 square,1=L_CW 2=AGND 3=R_CW 4=AGND,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+J2,1,STAGE,JST,B12B-XH-A(LF)(SN),XH12,manual,2.50 mm vertical / pin 1 square,1=LIN+ 2=LIN- 3=AGND 4=RIN+ 5=RIN- 6=AGND 7=BIAS12 8=AGND 9=RUN_H 10=FAULT_N 11=CLIP_OTW_N 12=AGND,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+J3,1,PANEL,JST,B8B-XH-A(LF)(SN),XH8,manual,2.50 mm vertical / pin 1 square,1=KEY_N 2=AGND 3=LOOP_OUT 4=LOOP_IN 5=MUTE_A 6=RUN_A 7=HOLD_A 8=WARN_A,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+J4,1,LEVEL,JST,B6B-XH-A(LF)(SN),XH6,manual,2.50 mm vertical / pin 1 square,1=L_CW 2=L_W 3=AGND 4=AGND 5=R_W 6=R_CW,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+J5,1,PERMIT,JST,B2B-XH-A(LF)(SN),XH2,manual,2.50 mm vertical / pin 1 square,1=LOOP_IN 2=PERMIT,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+D1,1,TPD1E10B06,Texas Instruments,TPD1E10B06DYAR,DYA2,SMT,Bidirectional TVS,1=L_CW 2=AGND,https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf
+R11,1,100K,Vishay,TNPW0805100KBEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=L_W 2=AGND,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R12,1,15K4,Vishay,TNPW080515K4BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=L_W 2=L_ATT,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+C11,1,1u,WIMA,MKS2C041001F00JSSD,PET5,manual,63 V PET 5% 5 mm lead pitch,1=L_ATT 2=L_AC,https://www.wima.de/en/our-product-range/metallized-capacitors/mks-2/
+R13,1,23K7,Vishay,TNPW080523K7BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=L_AC 2=MID,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+C12,1,47p,KEMET,C0805C470J5GACTU,C0805,SMT,50 V C0G 5%,1=L_AC 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C0805C470J5GACTU
+U1,1,OPA1656,Texas Instruments,OPA1656IDR,SO8,SMT,See symbol for pin functions,1=L_BUF 2=L_BUF 3=L_AC 4=AGND 5=MID 6=L_INV 7=L_NEG 8=BIAS12,https://www.ti.com/lit/ds/symlink/opa1656.pdf
+C13,1,100n,KEMET,C0805C104K5RACTU,C0805,SMT,50 V X7R 10%,1=BIAS12 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU
+R14,1,10K0,Vishay,TNPW080510K0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=L_BUF 2=L_INV,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R15,1,10K0,Vishay,TNPW080510K0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=L_INV 2=L_NEG,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R16,1,47R0,Vishay,TNPW080547R0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=L_BUF 2=LIN+,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R17,1,47R0,Vishay,TNPW080547R0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=L_NEG 2=LIN-,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+D2,1,TPD1E10B06,Texas Instruments,TPD1E10B06DYAR,DYA2,SMT,Bidirectional TVS,1=R_CW 2=AGND,https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf
+R21,1,100K,Vishay,TNPW0805100KBEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=R_W 2=AGND,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R22,1,15K4,Vishay,TNPW080515K4BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=R_W 2=R_ATT,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+C21,1,1u,WIMA,MKS2C041001F00JSSD,PET5,manual,63 V PET 5% 5 mm lead pitch,1=R_ATT 2=R_AC,https://www.wima.de/en/our-product-range/metallized-capacitors/mks-2/
+R23,1,23K7,Vishay,TNPW080523K7BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=R_AC 2=MID,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+C22,1,47p,KEMET,C0805C470J5GACTU,C0805,SMT,50 V C0G 5%,1=R_AC 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C0805C470J5GACTU
+U2,1,OPA1656,Texas Instruments,OPA1656IDR,SO8,SMT,See symbol for pin functions,1=R_BUF 2=R_BUF 3=R_AC 4=AGND 5=MID 6=R_INV 7=R_NEG 8=BIAS12,https://www.ti.com/lit/ds/symlink/opa1656.pdf
+C23,1,100n,KEMET,C0805C104K5RACTU,C0805,SMT,50 V X7R 10%,1=BIAS12 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU
+R24,1,10K0,Vishay,TNPW080510K0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=R_BUF 2=R_INV,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R25,1,10K0,Vishay,TNPW080510K0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=R_INV 2=R_NEG,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R26,1,47R0,Vishay,TNPW080547R0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=R_BUF 2=RIN+,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R27,1,47R0,Vishay,TNPW080547R0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=R_NEG 2=RIN-,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+U3,1,OPA197,Texas Instruments,OPA197IDBVR,DBV5,SMT,See symbol for pin functions,1=MID 2=AGND 3=DIV 4=MID 5=BIAS12,https://www.ti.com/lit/ds/symlink/opa197.pdf
+C31,1,100n,KEMET,C0805C104K5RACTU,C0805,SMT,50 V X7R 10%,1=BIAS12 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU
+R31,1,4K99,Vishay,TNPW08054K99BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=BIAS12 2=DIV,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R32,1,4K99,Vishay,TNPW08054K99BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=DIV 2=AGND,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+C32,1,10u,KEMET,C1210C106K3RACTU,C1210,SMT,25 V X7R 10%,1=DIV 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C1210C106K3RACTU
+C33,1,10u,KEMET,C1210C106K3RACTU,C1210,SMT,25 V X7R 10%,1=BIAS12 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C1210C106K3RACTU
+U4,1,TPS70933,Texas Instruments,TPS70933DBVR,DBV5,SMT,See symbol for pin functions,1=BIAS12 2=AGND 3=NC3 4=NC4 5=V3,https://www.ti.com/lit/ds/symlink/tps709.pdf
+C41,1,10u,KEMET,C1210C106K3RACTU,C1210,SMT,25 V X7R 10%,1=BIAS12 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C1210C106K3RACTU
+C42,1,10u,KEMET,C1210C106K3RACTU,C1210,SMT,25 V X7R 10%,1=V3 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C1210C106K3RACTU
+U5,1,TPS389001,Texas Instruments,TPS389001DSER,DSE6,SMT,See symbol for pin functions,1=SENSE 2=AGND 3=MR_N 4=V3 5=CT 6=RESET_N,https://www.ti.com/lit/ds/symlink/tps3890.pdf
+R51,1,86K6,Vishay,TNPW080586K6BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=BIAS12 2=SENSE,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R52,1,10K0,Vishay,TNPW080510K0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=SENSE 2=AGND,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+C51,1,1u,KEMET,C1206C105K5RACTU,C1206,SMT,50 V X7R 10%,1=CT 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C1206C105K5RACTU
+C52,1,100n,KEMET,C0805C104K5RACTU,C0805,SMT,50 V X7R 10%,1=V3 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU
+R53,1,10K0,Vishay,TNPW080510K0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=V3 2=RESET_N,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+U6,1,SN74AHC14,Texas Instruments,SN74AHC14DR,SO14,SMT,See symbol for pin functions,1=BTN_N 2=KEY 3=DELAY 4=EARLY 5=FAULT_N 6=FAULT 7=AGND 8=WARN 9=CLIP_OTW_N 10=HOLD 11=RESET_N 12=CLEAR_N 13=HOLD 14=V3,https://www.ti.com/lit/ds/symlink/sn74ahc14.pdf
+C61,1,100n,KEMET,C0805C104K5RACTU,C0805,SMT,50 V X7R 10%,1=V3 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU
+R61,1,47K0,Vishay,TNPW080547K0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=V3 2=KEY_N,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R62,1,10K0,Vishay,TNPW080510K0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=KEY_N 2=BTN_N,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+C62,1,1u,KEMET,C1206C105K5RACTU,C1206,SMT,50 V X7R 10%,1=BTN_N 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C1206C105K5RACTU
+R63,1,33K0,Vishay,TNPW080533K0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=RUN 2=DELAY,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+C63,1,1u,KEMET,C1206C105K5RACTU,C1206,SMT,50 V X7R 10%,1=DELAY 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C1206C105K5RACTU
+U7,1,SN74AHC132,Texas Instruments,SN74AHC132DR,SO14,SMT,See symbol for pin functions,1=RUN 2=EARLY 3=BLANK_N 4=FAULT 5=BLANK_N 6=FAULT_OK 7=AGND 8=NEXT_N 9=MUTE 10=CLIP_OTW_N 11=NEXT 12=NEXT_N 13=V3 14=V3,https://www.ti.com/lit/ds/symlink/sn74ahc132.pdf
+C71,1,100n,KEMET,C0805C104K5RACTU,C0805,SMT,50 V X7R 10%,1=V3 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU
+U8,1,SN74LVC1G74,Texas Instruments,SN74LVC1G74DCTR,DCT8,SMT,See symbol for pin functions,1=KEY 2=NEXT 3=MUTE 4=AGND 5=RUN 6=CLEAR_N 7=V3 8=V3,https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf
+C81,1,100n,KEMET,C0805C104K5RACTU,C0805,SMT,50 V X7R 10%,1=V3 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU
+R81,1,47R0,Vishay,TNPW080547R0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=RUN 2=RUN_H,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R82,1,47K0,Vishay,TNPW080547K0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=RUN_H 2=AGND,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+U9,1,SN74LVC1G97,Texas Instruments,SN74LVC1G97DBVR,DBV6,SMT,See symbol for pin functions,1=AGND 2=AGND 3=FAULT_OK 4=MR_N 5=V3 6=PERMIT,https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf
+C91,1,100n,KEMET,C0805C104K5RACTU,C0805,SMT,50 V X7R 10%,1=V3 2=AGND,https://search.kemet.com/component-documentation/download/specsheet/C0805C104K5RACTU
+R91,1,1K00,Vishay,TNPW08051K00BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=V3 2=LOOP_OUT,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R92,1,47K0,Vishay,TNPW080547K0BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=PERMIT 2=AGND,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R1,1,1K50,Vishay,TNPW08051K50BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=MUTE 2=MUTE_A,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R2,1,1K50,Vishay,TNPW08051K50BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=RUN 2=RUN_A,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R3,1,1K50,Vishay,TNPW08051K50BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=HOLD 2=HOLD_A,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+R4,1,1K50,Vishay,TNPW08051K50BEEA,R0805,SMT,0.1% 25 ppm/K 0.125 W design limit,1=WARN 2=WARN_A,https://www.vishay.com/docs/28758/tnpw_e3.pdf
+TP1,1,AGND,,,Probe,bare,Test pad / 0.70 mm PTH,1=AGND,
+TP2,1,BIAS12,,,Probe,bare,Test pad / 0.70 mm PTH,1=BIAS12,
+TP3,1,V3,,,Probe,bare,Test pad / 0.70 mm PTH,1=V3,
+TP4,1,MID,,,Probe,bare,Test pad / 0.70 mm PTH,1=MID,
+TP5,1,RESET_N,,,Probe,bare,Test pad / 0.70 mm PTH,1=RESET_N,
+TP6,1,RUN,,,Probe,bare,Test pad / 0.70 mm PTH,1=RUN,
+TP7,1,PERMIT,,,Probe,bare,Test pad / 0.70 mm PTH,1=PERMIT,
+TP8,1,FAULT_N,,,Probe,bare,Test pad / 0.70 mm PTH,1=FAULT_N,
+TP9,1,CLIP_OTW_N,,,Probe,bare,Test pad / 0.70 mm PTH,1=CLIP_OTW_N,

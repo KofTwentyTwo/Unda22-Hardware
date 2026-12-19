@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24.6mm" height="12.6mm" viewBox="0 0 24.6 12.6" role="img" aria-labelledby="title description">
+  <title id="title">Unda22 AmpPanel A1 indicator mask proof, front view</title>
+  <desc id="description">One to one. Black opaque field and white clear strokes. MUTE and RUN above HOLD and WARN. This is an optical proof only. CERN-OHL-P-2.0.</desc>
+  <rect width="24.6" height="12.6" rx=".7" fill="#161819"/>
+  <defs>
+    <path id="M" d="M0 2.2V0L.75 1.3L1.5 0V2.2"/>
+    <path id="U" d="M0 0V1.55Q0 2.2 .75 2.2T1.5 1.55V0"/>
+    <path id="T" d="M0 0H1.5M.75 0V2.2"/>
+    <path id="E" d="M1.5 0H0V2.2H1.5M0 1.1H1.23"/>
+    <path id="R" d="M0 2.2V0H.9Q1.5 0 1.5 .6T.9 1.2H0M.8 1.2L1.5 2.2"/>
+    <path id="N" d="M0 2.2V0L1.5 2.2V0"/>
+    <path id="H" d="M0 2.2V0M1.5 2.2V0M0 1.1H1.5"/>
+    <path id="O" d="M0 .75Q0 0 .75 0T1.5 .75V1.45Q1.5 2.2 .75 2.2T0 1.45Z"/>
+    <path id="L" d="M0 0V2.2H1.5"/>
+    <path id="D" d="M0 0H.6Q1.5 0 1.5 .9V1.3Q1.5 2.2 .6 2.2H0Z"/>
+    <path id="W" d="M0 0L.25 2.2L.75 1L1.25 2.2L1.5 0"/>
+    <path id="A" d="M0 2.2L.75 0L1.5 2.2M.2 1.61H1.3"/>
+  </defs>
+  <g fill="none" stroke="#fff" stroke-width=".31" stroke-linejoin="round" stroke-linecap="round">
+    <g aria-label="MUTE" transform="translate(2.65 2.4)">
+      <use href="#M"/><use href="#U" x="2.2"/><use href="#T" x="4.4"/><use href="#E" x="6.6"/>
+    </g>
+    <g aria-label="RUN" transform="translate(14.95 2.4)">
+      <use href="#R"/><use href="#U" x="2.2"/><use href="#N" x="4.4"/>
+    </g>
+    <g aria-label="HOLD" transform="translate(2.65 8)">
+      <use href="#H"/><use href="#O" x="2.2"/><use href="#L" x="4.4"/><use href="#D" x="6.6"/>
+    </g>
+    <g aria-label="WARN" transform="translate(13.85 8)">
+      <use href="#W"/><use href="#A" x="2.2"/><use href="#R" x="4.4"/><use href="#N" x="6.6"/>
+    </g>
+  </g>
+</svg>

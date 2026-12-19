@@ -1,0 +1,7 @@
+Gerbonara 1.6.3, Shapely 2.2.0
+92 x 122 mm profile, 159 plated and 5 unplated holes, both mask center sets agree
+541 layer islands, 73 joined nets including NC, 347 unique X2 pin identities
+Primary to secondary gap 5.000 mm, permit to secondary 3.000 mm
+Power1 fitted parts 81, paste flashes 205, orientation and placement coordinates agree
+Power2 fitted parts 127, paste flashes 313, orientation and placement coordinates agree
+Limits: nominal geometric connectivity, drill axes and paste centers. Physical pin orientation, stencil process, stack, return current and physical integrity remain for review.

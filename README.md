@@ -17,6 +17,11 @@ for engineering review. Keep the assemblies unpowered. The
 [manufacturing checks](docs/readiness.md) distinguish the individual test articles
 from an integrated system.
 
+The [Series 48 engineering kit](manufacturing/series-48/README.md) covers the
+stereo Amp, compact Power 1, full Power 2 and the separate high-current
+desktop and rack connections. Review the [open release gates](manufacturing/series-48/review.md)
+before selecting any parts.
+
 ## Installation
 
 Use Python 3.13 for the host tooling and a C11 compiler for the panel tests.

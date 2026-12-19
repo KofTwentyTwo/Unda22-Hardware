@@ -1,0 +1,35 @@
+SD1 permissive path, bounded Schmitt input RC screen
+* Illustrative static corners and independent 200 pF wiring assumptions.
+* Each open drain is represented by a 0.30 V source behind 200 ohms.
+* All five branch inputs clamped to ground via their low tolerance feed.
+Vdd bias 0 3.135
+R9 bias run 7575
+R60 bias irq 7575
+Rclamps run 0 93060
+Irun run 0 15u
+Iirq irq 0 15u
+Crun run 0 200p
+Cirq irq 0 200p
+Vlow low 0 .30
+Vstart en 0 PWL(0 1 1u 1 1.001u 0 60u 0 60.001u 1)
+Vpress key 0 PWL(0 0 20u 0 20.001u 1 40u 1 40.001u 0)
+.model clamp SW(RON=200 ROFF=1T VT=.50 VH=.05)
+Sstart run low en 0 clamp
+Spress irq low key 0 clamp
+* Pin B = 0. AND modeled with series switches, illustrative hysteresis
+* levels 2.74 V rising and 0.84 V falling. No gate or optocoupler delay.
+.model schmitt SW(RON=1 ROFF=1T VT=1.79 VH=.95)
+Vhigh high 0 2.4
+Srun high intermediate run 0 schmitt
+Sirq intermediate light irq 0 schmitt
+Ropen light 0 100k
+Bled led_a 0 V=max(0,(v(light)-1.5)/686.8)
+.tran 2n 70u
+.meas tran run_max max v(run)
+.meas tran run_delay trig v(en) val=.5 fall=1 targ v(run) val=2.74 rise=1
+.meas tran irq_delay trig v(key) val=.5 fall=1 targ v(irq) val=2.74 rise=1
+.meas tran low_request max v(light) from=21u to=40u
+.meas tran low_stop max v(light) from=61u to=70u
+.meas tran high_led_a min v(led_a) from=10u to=19u
+.meas tran resume_led_a min v(led_a) from=50u to=59u
+.end

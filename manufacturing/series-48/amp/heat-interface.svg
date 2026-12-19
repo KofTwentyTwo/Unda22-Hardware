@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="148mm" viewBox="0 0 210 148">
+ <title>Unda22 A48-01 grounded heat spreader keepout</title>
+ <desc>Full-size board plan and enlarged contact section. All dimensions millimetres. Rear up, left from front.</desc>
+ <defs>
+   <style>text{font-family:Arial,sans-serif;fill:#1b3044;font-size:2.6px} .title{font-size:4.1px;font-weight:bold;letter-spacing:.27px}.key{font-weight:bold;fill:#006359}.small{font-size:2.25px}.hold{font-weight:bold;fill:#9a3824}.edge{fill:#f4f7fa;stroke:#344e64;stroke-width:.25}.body{fill:#dde6ed;stroke:#8294a6;stroke-width:.22}.zone{fill:#bfe4dc;stroke:#007762;stroke-width:.3}.d{fill:none;stroke:#2c4353;stroke-width:.18}.fine{fill:none;stroke:#486576;stroke-dasharray:1 1;stroke-width:.16}.seat{fill:#f5c770;stroke:#9f661c;stroke-width:.25}.hole{fill:#fff;stroke:#364a58;stroke-width:.25}</style>
+   <g id="seat"><circle class="seat" r="3.5"/><circle class="hole" r="1.7"/></g>
+   <g id="jack"><rect class="body" x="-5.08" y="-5.2" width="10.16" height="10.4"/><circle cx="2.54" cy="0" r=".7" fill="#9a3824"/></g>
+ </defs>
+ <rect width="210" height="148" fill="#fff"/>
+ <text class="title" x="8" y="7">UNDA22    /    AMP    /    A48-01</text>
+ <text x="86" y="6.7">SPREADER RESERVATION    •    mm    •    TOP VIEW</text>
+ <text class="hold" x="171" y="6.7">ENGINEERING HOLD</text>
+ <g transform="translate(10,19)">
+   <rect class="edge" x="0" y="0" width="145" height="92"/>
+   <g class="d"><path d="M0 -1V-6M145 -1V-6M0 -4H67M78 -4H145M-1 0H-5M-1 92H-5M-3 0V42M-3 50V92"/></g>
+   <text x="72.5" y="-3.2" text-anchor="middle">145</text><text x="-3" y="47" text-anchor="middle">92</text>
+   <text class="small" y="-1.5">0, 0    REAR</text>
+   <g class="hole"><circle cx="5" cy="5" r="1.7"/><circle cx="140" cy="5" r="1.7"/><circle cx="140" cy="87" r="1.7"/><circle cx="5" cy="87" r="1.7"/></g>
+   <g class="body">
+    <circle cx="23" cy="21" r="6.25"/><circle cx="23" cy="37" r="6.25"/><circle cx="123" cy="21" r="6.25"/><circle cx="123" cy="37" r="6.25"/>
+    <rect x="34" y="13" width="18" height="10"/><rect x="54" y="13" width="18" height="10"/><rect x="74" y="13" width="18" height="10"/><rect x="94" y="13" width="18" height="10"/>
+    <rect x="34.8" y="25.3" width="16.4" height="15.4"/><rect x="54.8" y="25.3" width="16.4" height="15.4"/><rect x="74.8" y="25.3" width="16.4" height="15.4"/><rect x="94.8" y="25.3" width="16.4" height="15.4"/>
+    <rect x="25.8" y="80.6" width="32.4" height="6.8"/><rect x="126" y="53" width="12" height="12"/>
+   </g>
+   <use href="#jack" x="53" y="6"/><use href="#jack" x="93" y="6"/><use href="#jack" x="128" y="6"/>
+   <g text-anchor="middle"><text x="53" y="9">J3</text><text x="93" y="9">J4</text><text x="128" y="9">J1</text><text x="42" y="85">J2    42, 84</text><text x="73" y="19">C29 – C32</text><text x="43" y="34">L1</text><text x="63" y="34">L2</text><text x="83" y="34">L3</text><text x="103" y="34">L4</text><text x="23" y="22">C1</text><text x="23" y="38">C2</text><text x="123" y="22">C3</text><text x="123" y="38">C4</text><text x="132" y="60">L5</text></g>
+   <rect class="zone" x="45" y="45" width="56" height="22" rx="1"/>
+   <path class="fine" d="M73 42V71M42 56H105"/>
+   <rect class="edge" x="66" y="52.95" width="14" height="6.1"/>
+   <rect class="seat" x="70" y="54.4" width="6" height="3.2" rx=".2"/>
+   <use href="#seat" x="50" y="56"/><use href="#seat" x="96" y="56"/>
+   <text class="key" x="56" y="49.5">56 × 22     /     Z ≥ 4.0</text>
+   <text x="48" y="62.5">H5</text><text x="94" y="62.5">H6</text><text x="66" y="62.5">U1   73, 56</text>
+   <path class="d" d="M50 68V74M96 68V74M50 72H69M77 72H96M102 45H108M102 67H108M106 45V53M106 59V67"/>
+   <text x="73" y="73" text-anchor="middle">46</text><text x="106" y="57" text-anchor="middle">22</text>
+   <text x="8" y="56" class="key">A48    /    PLAN   1:1</text>
+   <text x="8" y="61" class="small">X right, Y toward front</text>
+   <text x="8" y="66" class="small">Z from board top</text>
+   <text x="73" y="88">FRONT</text>
+ </g>
+ <g transform="translate(161 20)">
+  <text class="key">Reservation</text>
+  <text y="5">X 45–101     Y 45–67</text>
+  <text y="10">Top at Z 23.8</text>
+  <text y="15">Lid allocation Z 24.4</text>
+  <text y="20">Nominal gap 0.6</text>
+  <text class="key" y="29">Ground bonds</text>
+  <text y="34">H5    50, 56</text><text y="39">H6    96, 56</text>
+  <text y="44">Ø3.4 plated   /   Ø7 land</text>
+  <text y="49">Ø6.5 seats maximum</text>
+  <text class="key" y="58">Tray mounting</text>
+  <text y="63">4 × Ø3.4 unplated</text>
+  <text y="68">5 inset from each edge</text>
+  <text class="key" y="77">Tall parts</text>
+  <text y="82">C1–4    Z ≤ 22 budget</text>
+  <text y="87">L1–4    Z ≤ 10 budget</text>
+ </g>
+ <path class="d" d="M8 115H202"/>
+ <g transform="translate(10 118)">
+  <text class="key" y="2.7">CONTACT SECTION     /     enlarged     /     concept only</text>
+  <rect x="1" y="22" width="62" height="2" class="body"/>
+  <rect x="11" y="18.4" width="42" height="3.6" fill="#31465a"/>
+  <path class="zone" d="M1 6H63V10H41V18.25H23V10H1Z"/>
+  <rect x="23" y="18.25" width="18" height=".15" fill="#c4642f"/>
+  <text class="small" x="26" y="14.5">6 × 3.2</text>
+  <text class="small" x="68" y="8.8">Plate underside 4.0</text>
+  <text class="small" x="68" y="13.4">Boss face 1.25</text>
+  <text class="small" x="68" y="18">Package top 1.0–1.2</text>
+  <text class="small" x="68" y="22.6">PCB top 0</text>
+  <text class="hold" x="108" y="3">THERMAL PATH UNRESOLVED</text>
+  <text x="108" y="9">Nominal chip gap 0.05–0.25 before tolerances.</text>
+  <text x="108" y="14">Check preload, electrical bond, leads and lid flatness.</text>
+  <text x="108" y="19">Only the two bonds and U1 boss may enter below Z 4.</text>
+  <text x="108" y="24">2026-12-18     /     A48-01     /     CERN-OHL-P-2.0</text>
+ </g>
+</svg>

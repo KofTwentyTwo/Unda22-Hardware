@@ -1,0 +1,51 @@
+Unda22 AmpInput A1 / small signal left path at electrical full level
+* 2026-12-18. CERN-OHL-P-2.0. Both channels have the same ratios.
+* 2 Vrms Thevenin source. AGND, MID and BIAS12 are ideal AC ground.
+* Upper segment 1 milliohm approximates the clockwise end stop.
+Vline src 0 DC 0 ac 2
+Rsrc src L_CW 100
+Ctv L_CW 0 10p
+Rupper L_CW L_W 1m
+Rlower L_W 0 10k
+Charness L_W 0 200p
+R11 L_W 0 100k
+R12 L_W L_ATT 15.4k
+C11 L_ATT L_AC 1u
+R13 L_AC 0 23.7k
+C12 L_AC 0 47p
+* Generic 100 dB, 40 MHz one-pole voltage amplifiers. No slew or limits.
+.subckt linear p m out
+Eop a 0 p m 100k
+Rdom a d 1k
+Cdom d 0 397.887n
+Ebuf out 0 d 0 1
+.ends
+XU1A L_AC L_BUF L_BUF linear
+R14 L_BUF L_INV 10k
+R15 L_INV L_NEG 10k
+XU1B 0 L_INV L_NEG linear
+R16 L_BUF lp 47
+R17 L_NEG lm 47
+* Per leg of A48 J2, including an assumed 100 pF harness.
+.subckt stage jack die
+Cwire jack 0 100p
+Rbleed jack 0 100k
+Cac jack after 10u
+Rrf after die 100
+Crf die 0 100p
+Rdie die 0 20k
+.ends
+Xstagep lp ap stage
+Xstagem lm am stage
+.control
+set wr_singlescale
+set wr_vecnames
+ac dec 30 10 100000
+let jack_rms = mag(v(lp)-v(lm))
+let die_rms = mag(v(ap)-v(am))
+let source_ohm = mag(v(L_CW)/i(Vline))
+let drive_rms = mag(v(L_BUF)-v(L_NEG))
+wrdata response.dat jack_rms die_rms source_ohm drive_rms
+quit
+.endc
+.end

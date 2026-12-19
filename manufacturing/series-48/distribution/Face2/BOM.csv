@@ -1,0 +1,28 @@
+Reference,Power1,Power2,Value,Manufacturer,MPN,Footprint,Specification,Source
+D1,DNP,FIT,RED,Kingbright,APT2012SURCK,LED0805,"630 nm, cathode left",https://www.kingbrightusa.com/images/catalog/SPEC/APT2012SURCK.pdf
+D2,DNP,FIT,RED,Kingbright,APT2012SURCK,LED0805,"630 nm, cathode left",https://www.kingbrightusa.com/images/catalog/SPEC/APT2012SURCK.pdf
+D3,DNP,FIT,RED,Kingbright,APT2012SURCK,LED0805,"630 nm, cathode left",https://www.kingbrightusa.com/images/catalog/SPEC/APT2012SURCK.pdf
+D4,DNP,FIT,RED,Kingbright,APT2012SURCK,LED0805,"630 nm, cathode left",https://www.kingbrightusa.com/images/catalog/SPEC/APT2012SURCK.pdf
+D5,DNP,FIT,RED,Kingbright,APT2012SURCK,LED0805,"630 nm, cathode left",https://www.kingbrightusa.com/images/catalog/SPEC/APT2012SURCK.pdf
+Q1,DNP,FIT,PMV16XN,Nexperia,"PMV16XN,215",SOT23,20 V N-FET,https://assets.nexperia.com/documents/data-sheet/PMV16XN.pdf
+Q2,DNP,FIT,PMV16XN,Nexperia,"PMV16XN,215",SOT23,20 V N-FET,https://assets.nexperia.com/documents/data-sheet/PMV16XN.pdf
+Q3,DNP,FIT,PMV16XN,Nexperia,"PMV16XN,215",SOT23,20 V N-FET,https://assets.nexperia.com/documents/data-sheet/PMV16XN.pdf
+Q4,DNP,FIT,PMV16XN,Nexperia,"PMV16XN,215",SOT23,20 V N-FET,https://assets.nexperia.com/documents/data-sheet/PMV16XN.pdf
+Q5,DNP,FIT,PMV16XN,Nexperia,"PMV16XN,215",SOT23,20 V N-FET,https://assets.nexperia.com/documents/data-sheet/PMV16XN.pdf
+R1,DNP,FIT,1k5,Yageo,RC0603FR-071K5L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071K5L
+R2,DNP,FIT,470k,Yageo,RC0603FR-07470KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07470KL
+R3,DNP,FIT,1k5,Yageo,RC0603FR-071K5L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071K5L
+R4,DNP,FIT,470k,Yageo,RC0603FR-07470KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07470KL
+R5,DNP,FIT,1k5,Yageo,RC0603FR-071K5L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071K5L
+R6,DNP,FIT,470k,Yageo,RC0603FR-07470KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07470KL
+R7,DNP,FIT,1k5,Yageo,RC0603FR-071K5L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071K5L
+R8,DNP,FIT,470k,Yageo,RC0603FR-07470KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07470KL
+R9,DNP,FIT,1k5,Yageo,RC0603FR-071K5L,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071K5L
+R10,DNP,FIT,470k,Yageo,RC0603FR-07470KL,R0603,1% 100 mW,https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07470KL
+SW1,DNP,FIT,STANDBY,Alps Alpine,SKRAAME010,Switch,"B01 1.96 N, 0.5 mm travel",https://tech.alpsalpine.com/e/products/detail/SKRAAME010/
+W1,DNP,FIT,J4,Unda22,SD1-W3,Cable,Direct solder 24 AWG rear. Match J4.1/2/4.,
+W2,DNP,FIT,PG,Unda22,SD1-W1,Wire,Direct solder 24 AWG rear. Match J11.3.,
+W3,DNP,FIT,PG,Unda22,SD1-W1,Wire,Direct solder 24 AWG rear. Match J21.3.,
+W4,DNP,FIT,PG,Unda22,SD1-W1,Wire,Direct solder 24 AWG rear. Match J31.3.,
+W5,DNP,FIT,PG,Unda22,SD1-W1,Wire,Direct solder 24 AWG rear. Match J41.3.,
+W6,DNP,FIT,PG,Unda22,SD1-W1,Wire,Direct solder 24 AWG rear. Match J51.3.,

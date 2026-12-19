@@ -110,6 +110,17 @@ firmware is portable logic only. A production review also needs applicable marke
 requirements, a tested first article, safety and EMC evidence, a verified supplier
 build, measured acceptance limits, lot traceability, packaging and service procedures.
 
+## Series 48 integration
+
+[Series 48 revision 01](../manufacturing/series-48/README.md) adds eleven routed
+projects and reuses the LevelCard. The 48 V entry, bridge and amplifier form a
+separate electrical system. Never connect them to BENCH-01 or POWER-01. Power 1
+and Power 2 use the same small-output board with different populations. The
+original Core and VU boards still need their own current limits and sequencing.
+The [review record](../manufacturing/series-48/review.md) tracks failed and
+unverified requirements. No procurement, fabrication or power approval follows
+from passing the source checks.
+
 ## Repository scope
 
 Unda22-Hardware is public. This engineering preview stays in the Internal

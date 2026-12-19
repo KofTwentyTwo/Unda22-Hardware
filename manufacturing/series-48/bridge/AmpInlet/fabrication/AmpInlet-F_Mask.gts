@@ -1,0 +1,42 @@
+%TF.GenerationSoftware,KiCad,Pcbnew,9.0.8+dfsg-1*%
+%TF.CreationDate,2026-12-18T18:10:04-06:00*%
+%TF.ProjectId,AmpInlet,416d7049-6e6c-4657-942e-6b696361645f,01*%
+%TF.SameCoordinates,Original*%
+%TF.FileFunction,Soldermask,Top*%
+%TF.FilePolarity,Negative*%
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-18 18:10:04*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+%ADD10C,3.400000*%
+%ADD11C,4.600000*%
+G04 APERTURE END LIST*
+D10*
+%TO.C,J1*%
+X18500000Y-12000000D03*
+X23500000Y-12000000D03*
+%TD*%
+D11*
+%TO.C,W1*%
+X9000000Y-12000000D03*
+%TD*%
+%TO.C,W2*%
+X33000000Y-12000000D03*
+%TD*%
+D10*
+%TO.C,H1*%
+X4500000Y-4500000D03*
+%TD*%
+%TO.C,H2*%
+X37500000Y-4500000D03*
+%TD*%
+%TO.C,H3*%
+X4500000Y-19500000D03*
+%TD*%
+%TO.C,H4*%
+X37500000Y-19500000D03*
+%TD*%
+M02*

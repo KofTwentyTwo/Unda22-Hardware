@@ -1,0 +1,48 @@
+Unda22 A48-01 | linear differential model at J2, no semiconductor or feedback model
+* 1 Vrms differential small-signal normalization. PGND is AC zero.
+VleftA sourceA 0 DC 0 AC 0.5 0
+VleftB sourceB 0 DC 0 AC 0.5 180
+RsrcA sourceA lina 47
+RsrcB sourceB linb 47
+R7 lina 0 100k
+R8 linb 0 100k
+C21 lina aca 10u
+C22 linb acb 10u
+R11 aca ina 100
+R12 acb inb 100
+C25 ina 0 100p
+C26 inb 0 100p
+RinA ina 0 20k
+RinB inb 0 20k
+* TI inverting gain 21.5 dB. Each half-bridge uses a stiff voltage source.
+EhalfA driveA 0 0 ina 11.885022274
+EhalfB driveB 0 0 inb 11.885022274
+* 100 mOhm cold FET plus 9 mOhm inductor. Film ESR assumption 4.8 mOhm.
+RpathA driveA swa 0.109
+RpathB driveB swb 0.109
+L1 swa leftminus 10u
+L2 swb leftplus 10u
+C29 leftminus esra 1u
+C30 leftplus esrb 1u
+ResrA esra 0 .0048
+ResrB esrb 0 .0048
+C33 leftminus 0 1n
+C34 leftplus 0 1n
+C37 leftminus za 10n
+C38 leftplus zb 10n
+R15 za 0 3.3
+R16 zb 0 3.3
+Rload leftplus leftminus 4
+.control
+set wr_singlescale
+set wr_vecnames
+foreach load 4 8 1e9
+  alter rload = $load
+  ac dec 120 10 1Meg
+  let gain = db(v(leftplus)-v(leftminus))
+  let phase = ph(v(leftplus)-v(leftminus))
+  wrdata load{$load}.dat gain phase
+end
+quit
+.endc
+.end

@@ -1,0 +1,11 @@
+Reference,Quantity,Value,Manufacturer,MPN,Land,Mount,Specification,Pin map in order,Source
+H1,1,M2,,,M2,bare,NPTH,,
+H2,1,M2,,,M2,bare,NPTH,,
+H3,1,M2,,,M2,bare,NPTH,,
+H4,1,M2,,,M2,bare,NPTH,,
+SW1,1,MUTE,Alps Alpine,SKRAAME010,SKRA3,SMT,1.96 N 0.5 mm top actuation / drawing 3,1=KEY_N 2=KEY_N 3=AGND 4=AGND,https://tech.alpsalpine.com/e/products/detail/SKRAAME010/
+W1,1,PANEL,Unda22,W-PANEL-8,Wire8,manual,Rear lead entry / 24 AWG direct solder,1=KEY_N 2=AGND 3=LOOP 4=LOOP 5=MUTE_A 6=RUN_A 7=HOLD_A 8=WARN_A,
+D1,1,MUTE,Kingbright,APT2012SURCK,LED2012,SMT,Red indicator / pin 1 cathode,1=AGND 2=MUTE_A,https://www.kingbrightusa.com/images/catalog/SPEC/APT2012SURCK.pdf
+D2,1,RUN,Kingbright,APT2012SURCK,LED2012,SMT,Red indicator / pin 1 cathode,1=AGND 2=RUN_A,https://www.kingbrightusa.com/images/catalog/SPEC/APT2012SURCK.pdf
+D3,1,HOLD,Kingbright,APT2012SURCK,LED2012,SMT,Red indicator / pin 1 cathode,1=AGND 2=HOLD_A,https://www.kingbrightusa.com/images/catalog/SPEC/APT2012SURCK.pdf
+D4,1,WARN,Kingbright,APT2012SURCK,LED2012,SMT,Red indicator / pin 1 cathode,1=AGND 2=WARN_A,https://www.kingbrightusa.com/images/catalog/SPEC/APT2012SURCK.pdf

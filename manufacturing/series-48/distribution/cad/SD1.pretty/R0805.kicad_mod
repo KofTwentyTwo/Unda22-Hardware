@@ -1,0 +1,8 @@
+(footprint "R0805"(version 20240108)(generator "pcbnew")(layer "F.Cu")
+(property "Reference" "REF**"(at 0 0 0)(layer "F.Fab")(effects(font(size .65 .65)(thickness .1))))
+(property "Value" "R0805"(at 0 1.3 0)(layer "F.Fab")(effects(font(size .7 .7)(thickness .1))(hide yes)))
+(attr smd)
+(fp_rect(start -1 -0.625)(end 1 0.625)(stroke(width .05)(type solid))(fill none)(layer "F.Fab"))
+(fp_rect(start -1.7 -0.9)(end 1.7 0.9)(stroke(width .05)(type solid))(fill none)(layer "F.CrtYd"))
+(pad "1" smd rect(at -1 0 0)(size 1 1.4)(layers "F.Cu" "F.Mask" "F.Paste"))
+(pad "2" smd rect(at 1 0 0)(size 1 1.4)(layers "F.Cu" "F.Mask" "F.Paste")))

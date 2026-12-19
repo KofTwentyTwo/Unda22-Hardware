@@ -1,0 +1,2 @@
+(footprint "PROBE"(version 20240108)(generator "pcbnew")(layer "F.Cu")(property "Reference" "REF**"(at 0 0 0)(layer "F.Fab")(effects(font(size 0.55 0.55))))(property "Value" "PROBE"(at 0 1.27 0)(layer "F.Fab")(effects(font(size 1 1))(hide yes)))(attr smd exclude_from_pos_files exclude_from_bom)(fp_circle(center 0 0)(end 1.0 0)(stroke(width .05)(type solid))(fill none)(layer "F.CrtYd"))(fp_circle(center 0 0)(end 0.7 0)(stroke(width .05)(type solid))(fill none)(layer "F.Fab"))
+(pad "1" smd circle(at 0.00000 0.00000 0)(size 1.40000 1.40000)(layers "F.Cu" "F.Mask")))

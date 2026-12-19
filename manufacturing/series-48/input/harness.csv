@@ -1,0 +1,18 @@
+Assembly,Reference,Quantity,Manufacturer,Part number,Connection,Trial routing and disposition
+All,XL,1,REAN,NYS367-9,J1.1 center J1.2 sleeve,White at rear-view X176. Gauge hole stack before fitting
+All,XR,1,REAN,NYS367-2,J1.3 center J1.4 sleeve,Red at rear-view X196. Gauge hole stack before fitting
+All,P1,1,JST,XHP-4,J1,Two separate signal and return pairs. Cable and shield bonding pending EMC
+All,P2A P2B,2,JST,XHP-12,AmpInput J2 to A48 J2,One complete interboard lead straight through. Count once across both kits
+All,P3,1,JST,XHP-8,AmpInput J3 to AmpPanel W1,1 to 1 through 8 to 8. Individual leads enter W1 from rear
+All,P4,1,JST,XHP-6,AmpInput J4 to LevelCard W1-W6,1 to W1 through 6 to W6
+All,Contacts1-42,42,JST,SXH-001T-P0.6,P1 P2A P2B P3 P4,4 + 24 + 8 + 6 crimps
+All,Leads1-30,30,Alpha Wire,3050 BK005,P1 P2 P3 P4,24 AWG numbered cut lengths. Final lengths routing and jacket acceptance pending
+Standalone only,P5,1,JST,XHP-2,AmpInput J5,Retained coded loopback. For standalone assembly only
+Standalone only,Contacts43-44,2,JST,SXH-001T-P0.6,P5,Pin 1 short to pin 2 within controlled harness
+Standalone only,Lead31,1,Alpha Wire,3050 BK005,P5,One 24 AWG loop marked LOCAL
+Power 2 only,P5A P5B,2,JST,XHP-2,AmpInput J5 to Distribution J5,Separate two wires 1 to 1 collector and 2 to 2 emitter. No connection to branch return
+Power 2 only,Contacts43-46,4,JST,SXH-001T-P0.6,P5A P5B,Use isolated permit pair only
+Power 2 only,Leads31-32,2,Alpha Wire,3050 BK005,P5A P5B,24 AWG twisted pair marked PERMIT. Through-dock routing and retention pending
+All,RV1 assembly,1,Unda22,LevelCard 01,J4,Use LevelCard BOM including Alps Alpine RK09712200HA. No second pot
+All,Grip and key,1,Unda22,K01 and B01 hardware,See shared mechanical controls,Use common dial hub spacer guide follower and hardware. SW1 purchased only with AmpPanel
+All,Optical set,1,Unda22,Amp-baffle and status.svg,AmpPanel D1-D4,One 1 mm diffuser and black graphic mask. Optical stack materials bond and retention open

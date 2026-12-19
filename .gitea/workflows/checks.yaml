@@ -43,6 +43,12 @@ jobs:
         python3 -m unittest discover -s manufacturing/power-path/inspection
         python3 -m unittest discover -s manufacturing/power-path/checks
         python3 manufacturing/power-path/checks/kit.py --build
+        python3 -m unittest discover -s manufacturing/series-48/input
+        python3 -m unittest discover -s manufacturing/series-48/amp
+        python3 -m unittest discover -s manufacturing/series-48/distribution
+        python3 -m unittest discover -s manufacturing/series-48/damping
+        python3 -m unittest discover -s manufacturing/series-48/checks
+        python3 manufacturing/series-48/checks/kit.py
         work=$(mktemp -d)
         cc -std=c11 -Wall -Wextra -Werror -fanalyzer firmware/common/panel.c firmware/tests/panel_test.c -o "$work/panel"
         "$work/panel"

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>SupplyPort.kicad_sch</source>
+    <date>2026-12-18T18:10:15-0600</date>
+    <tool>Eeschema 9.0.8+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Unda22 / SupplyPort</title>
+        <company/>
+        <rev>01</rev>
+        <date/>
+        <source>SupplyPort.kicad_sch</source>
+        <comment number="1" value="ENGINEERING HOLD - NO ORDER OR POWER"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="H1">
+      <value>M3 clearance</value>
+      <footprint>Primary48:Fix_0</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Primary48:Fix_0</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="Fix_0" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SupplyPort.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb9f0ffb-d606-5a29-ae06-df42946e57dc</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>M3 clearance</value>
+      <footprint>Primary48:Fix_0</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Primary48:Fix_0</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="Fix_0" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SupplyPort.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>16af841e-dbd3-501b-827a-8395d6e246c1</tstamps>
+    </comp>
+    <comp ref="H3">
+      <value>M3 clearance</value>
+      <footprint>Primary48:Fix_0</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Primary48:Fix_0</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="Fix_0" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SupplyPort.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7478caa2-a2eb-522d-8861-5a2e6f2f7b66</tstamps>
+    </comp>
+    <comp ref="H4">
+      <value>M3 clearance</value>
+      <footprint>Primary48:Fix_0</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Primary48:Fix_0</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="Fix_0" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SupplyPort.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7deddc4a-c633-5a9e-b8dd-08bdd1419093</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>XT30UPB-F</value>
+      <footprint>Primary48:XT30F_0</footprint>
+      <fields>
+        <field name="MPN">XT30UPB-F</field>
+        <field name="Footprint">Primary48:XT30F_0</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="XT30F_0" description=""/>
+      <property name="MPN" value="XT30UPB-F"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SupplyPort.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>11cff3f1-8a80-5acd-b6ad-22a269fd29d8</tstamps>
+    </comp>
+    <comp ref="W1">
+      <value>RETURN</value>
+      <footprint>Primary48:Tab_0</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Primary48:Tab_0</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="Tab_0" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SupplyPort.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb70b7b9-c7d5-5f58-89d1-c064b0a8cf93</tstamps>
+    </comp>
+    <comp ref="W2">
+      <value>DC48</value>
+      <footprint>Primary48:Tab_0</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Primary48:Tab_0</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Primary48" part="Tab_0" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="SupplyPort.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1af3b807-d0bf-5daa-ac33-b11e4edd98ba</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Primary48" part="Fix_0">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">Fix_0</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="Primary48" part="Tab_0">
+      <fields>
+        <field name="Reference">W</field>
+        <field name="Value">Tab_0</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Primary48" part="XT30F_0">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">XT30F_0</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="RTN" type="passive"/>
+        <pin num="2" name="DC" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Primary48">
+      <uri>Primary48.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/BUS48" class="Default">
+      <node ref="J1" pin="2" pinfunction="DC" pintype="passive"/>
+      <node ref="W2" pin="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/RTN" class="Default">
+      <node ref="J1" pin="1" pinfunction="RTN" pintype="passive"/>
+      <node ref="W1" pin="1" pintype="passive"/>
+    </net>
+  </nets>
+</export>

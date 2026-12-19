@@ -1,0 +1,17 @@
+Function,Low,High,Units
+UV_fall,39.989213,41.617843,V
+UV_rise,41.613174,44.241971,V
+OV_rise,50.700892,52.767095,V
+OCP_forward_normal,19.607843,30.612245,A
+OCP_forward_at_zero,14.705882,35.714286,A
+OCP_reverse_magnitude,0.490196,2.551020,A
+Ramp_estimate,0.488400,1.619433,V/ms
+Charge_plus_start,0,4.382905,A
+Stored_energy,0,2.166223,J
+Discharge_50.4_to_1,0,31.737771,s
+Undocked_50.4_to_1,0,94.632189,s
+Undocked_single_open,0,189.264379,s
+Q3_loss_10A,0.480000,1.000000,W
+Q3_drop_17A,0.081600,0.170000,V
+Stage_heat_8ohm,22.222222,35.294118,W
+Stage_heat_4ohm,44.827586,52.941176,W
