@@ -25,3 +25,5 @@ Thumbs.db
 .coverage
 htmlcov/
 /media/film/assets/*.stl
+
+/website/downloads/1.0.0/Unda22-stable*

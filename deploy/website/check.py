@@ -8,8 +8,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from packages import DEST, verify
+
 SITE = Path(__file__).resolve().parents[2] / "website"
-MEDIA = ("assets/hardware.mp4", "assets/rear-dock.mp4", "assets/blue-hour.mp3", "downloads/blue-hour-24bit.flac")
+MEDIA = ("assets/flow.mp4", "assets/hardware.mp4", "assets/rear-dock.mp4", "assets/blue-hour.mp3", "downloads/blue-hour-24bit.flac")
 EXPECTED_ARCHIVES = 6
 OK = 200
 PARTIAL = 206
@@ -48,14 +50,20 @@ class Index(HTMLParser):
 
 def inventory() -> list[str]:
    """Require complete downloads, scripts, assets, and valid fragment targets."""
-   doc = Index()
-   doc.feed((SITE / "index.html").read_text(encoding="utf-8"))
-   doc.close()
-   if doc.fragments - doc.ids:
-      raise ValueError(f"Unknown anchor {doc.fragments - doc.ids}")
+   for line in (DEST / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines():
+      digest, name = line.split()
+      verify(DEST / name, digest)
+   local = set()
+   for page in ("index.html", "download.html", "hardware.html"):
+      doc = Index()
+      doc.feed((SITE / page).read_text(encoding="utf-8"))
+      doc.close()
+      if doc.fragments - doc.ids:
+         raise ValueError(f"Unknown anchor in {page}: {doc.fragments - doc.ids}")
+      local.update(doc.local)
    if len(list((SITE / "downloads").glob("*.zip"))) != EXPECTED_ARCHIVES:
       raise ValueError("Run tools/build_downloads.py before checking the site")
-   for name in doc.local:
+   for name in local:
       asset = SITE / name
       if not asset.resolve().is_relative_to(SITE) or not asset.is_file() or asset.stat().st_size == 0:
          raise ValueError(f"Missing or unsafe asset {name}")
@@ -72,7 +80,8 @@ def online(origin: str, files: list[str]) -> None:
    try:
       for path in files:
          data = (SITE / path).read_bytes()
-         conn.request("GET", "/" if path == "index.html" else "/" + path)
+         route = {"index.html": "/", "hardware.html": "/hardware", "download.html": "/download"}
+         conn.request("GET", route.get(path, "/" + path))
          response = conn.getresponse()
          if response.status != OK or hashlib.sha256(response.read()).digest() != hashlib.sha256(data).digest():
             raise ValueError(f"Wrong content or status for {path}")

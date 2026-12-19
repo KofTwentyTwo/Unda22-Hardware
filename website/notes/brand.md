@@ -20,7 +20,7 @@ The kick lands twice a second. Listen to the bass swell back into the gap. At 0:
 
 Blue Hour is our first composition for Unda22, an open-source Windows player for long stretches of work. The player makes the music locally. Choose **Stay here** to let a groove develop, or **Move on** to hear a new direction at the next musical turn. You can close the window and keep listening.
 
-The three-minute study is a recording. Listen here, save the 24-bit master or visit [Windows releases](https://git.kof22.com/KofTwentyTwo/Unda22/releases). Mac, iOS and Android are coming soon.
+The three-minute study is a recording. Listen here, save the 24-bit master or visit [Windows releases](https://git.kof22.com/KofTwentyTwo/Unda22/releases/tag/v1.0.0).
 
 **Play the recording** &nbsp; **Download FLAC** &nbsp; **Windows downloads**
 

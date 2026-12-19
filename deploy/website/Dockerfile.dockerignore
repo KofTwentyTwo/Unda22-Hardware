@@ -17,7 +17,9 @@
 !tools/check_u_case.py
 !website/*.js
 !website/*.css
-!website/index.html
+!website/*.html
+!deploy/website/packages.py
+!website/downloads/1.0.0/SHA256SUMS.txt
 !website/assets/**
 !website/brand/**
 !website/downloads/*.pdf

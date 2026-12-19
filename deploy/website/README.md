@@ -2,8 +2,7 @@
 
 The image serves the public [website](../../website/index.html), the music,
 film, fonts and six generated download archives. It requires no database,
-write access to the site, credentials or background jobs. The existing
-`noindex` directive stays in place for the pitch. Hardware release controls
+write access to the site, credentials or background jobs. Windows packages are fetched from the tagged release and verified against pinned SHA-256 values. Only the hardware preview requests no indexing. Hardware release controls
 remain independent of publishing this site.
 
 ## Build and inspect
@@ -14,6 +13,7 @@ copy to the server. Both stages use pinned images. The web process runs
 as 65532, listens on 8080 and uses only a temporary directory.
 
 ~~~sh
+python3 deploy/website/packages.py
 python3 tools/build_downloads.py
 python3 deploy/website/check.py
 docker build -f deploy/website/Dockerfile -t unda22-website:review .
