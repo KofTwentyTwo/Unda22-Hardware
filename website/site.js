@@ -15,9 +15,6 @@
     $('#alignment-note').hidden=!straight;
   };
   $('#fitdiagram').innerHTML='<svg aria-hidden="true" viewBox="-4 -1 252 140" fill="none" stroke="currentColor" stroke-width=".6"><rect x="0" y="19" width="218" height="44.2" rx="1"/><rect x="0" y="63.45" width="108" height="44.2" rx="1"/><rect x="110" y="63.45" width="108" height="44.2" rx="1"/><path stroke-width=".38" d="M0 1v16M218 1v16M0 8h94m30 0h94M-2 10l4-4m214 4 4-4M0 107v17m108-17v17m2-17v17m108-17v17M0 117h40m28 0h40m2 0h40m28 0h40M-2 119l4-4m104 4 4-4m-2 4 4-4m104 4 4-4M221 19h17m-17 44.2h17m-6-44.2v12m0 20v12.2m-2-42.2 4-4m-4 48.2 4-4"/><g font-family="Scale,monospace" font-size="7.1" text-anchor="middle" fill="currentColor" stroke="none"><text x="109" y="10.6">218</text><text x="54" y="119.5">108</text><text x="164" y="119.5">108</text><text x="232" y="43.3">44.2</text><text x="109" y="42">Player</text><text x="54" y="86">VU</text><text x="164" y="86">Core</text></g></svg>';
-  // RMS envelope from the first three seconds of the Blue Hour study.
-  const envelope=[2,2,2,3,4,3,4,5,5,5,6,7,7,8,6,19,16,15,12,9,10,10,9,9,10,9,9,9,9,7,18,13,15,11,11,11,8,7,8,9,8,8,7,8,6,20,18,11,13,12,9,9,9,10,9,9,10,9,9,7,20,18,14,14,10,10,9,9,9,9,9,10,8,9,6,18,14,16,11,11,12,9,9,8,9,9,8,8,7,6];
-  $('.soundline').innerHTML='<svg viewBox="0 0 270 44" preserveAspectRatio="none" stroke="currentColor" stroke-width="1.9">'+envelope.map((amp,i)=>'<path d="M'+(3*i+1)+' '+(22-amp)+'v'+amp*2+'"/>').join('')+'</svg>';
   const button=$('#navbtn'), nav=$('#nav');
   function menu(show){
     nav.classList.toggle('visible',show);
@@ -43,60 +40,16 @@
   new ResizeObserver(highlight).observe(document.body);
   highlight();
 
-  // The three transports share one recording. A click is always needed for the first play.
-  const deck=window.undaPlayer, track=deck?.audio;
-  const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-  const cues=all('[data-cue]');
-  function transport(){
-    const playing=!track.paused&&!track.ended, t=track.currentTime;
-    const label=playing?'Pause Blue Hour':(t>0&&!track.ended?'Resume Blue Hour':'Play Blue Hour');
-    const hero=$('#hero-play'),mini=$('.miniplayer');
-    const glyph=playing?'#i-pause':'#i-play';
-    if(hero.querySelector('use').getAttribute('href')!==glyph){
-      for(const use of all('[data-play] use'))use.setAttribute('href',glyph);
-    }
-    hero.setAttribute('aria-label',label);
-    $('#duration').textContent=t>0&&!track.ended?clock(t):'3:12';$('.soundline').style.setProperty('--played',(t/192*100)+'%');
-    mini.setAttribute('aria-label',label);
-    mini.hidden=!playing&&(t===0||track.ended);
-    $('#clock').textContent=clock(t);
-    cues.forEach((cue,i)=>{
-      const from=Number(cue.dataset.cue),to=Number(cues[i+1]?.dataset.cue||192);
-      if(t>=from&&t<to&&t>0)cue.setAttribute('aria-current','true');else cue.removeAttribute('aria-current');
-      cue.style.setProperty('--progress',Math.min(1,Math.max(0,(t-from)/(to-from))));
-    });
-  }
-  if(track){
-    ['play','pause','ended','timeupdate','seeked'].forEach(ev=>track.addEventListener(ev,transport));
-    all('[data-play]').forEach(b=>b.onclick=()=>track.paused?deck.play():deck.pause());
-    cues.forEach(b=>b.onclick=()=>{deck.seek(Number(b.dataset.cue));deck.play()});
-    track.addEventListener('error',()=>{
-      $('#duration').textContent='Audio unavailable';
-      hero.disabled=true;
-      hero.setAttribute('aria-label','Recording unavailable');
-    });
-    transport();
-  } else {
-    all('[data-play],[data-cue]').forEach(b=>b.onclick=()=>{location.href='assets/blue-hour.mp3'});
-  }
-  all('[data-app]').forEach(b=>b.onclick=()=>$('#windows').showModal());
   if(location.protocol==='file:'){
-    for(const [url,label] of [['.flac','Open 24-bit FLAC'],['.mp4','Open film file']]){
-      const a=document.querySelector('a[download][href$="'+url+'"]');
-      a.removeAttribute('download');
-      for(const text of a.childNodes)if(text.nodeType===3&&text.textContent.trim())text.textContent=' '+label+' ';
-    }
+    const link=document.querySelector('#film a[download]');
+    link?.removeAttribute('download');
   }
   const film=$('#film'), movie=$('#concept-film');
   $('#watch-film').onclick=()=>{
-    deck?.pause();
     $('#dock-clip')?.pause();
-    if(track){movie.muted=track.muted;movie.volume=track.volume}
     film.showModal();
     movie.play().catch(()=>{}); // Native controls remain available when autoplay is restricted.
   };
-  movie.addEventListener('play',()=>deck?.pause());
-  track?.addEventListener('play',()=>movie.pause());
   film.addEventListener('close',()=>movie.pause());
   all('dialog').forEach(d=>{
     d.querySelector('[data-close]').onclick=()=>d.close();
