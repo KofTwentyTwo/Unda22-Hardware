@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ee">
+<title>Music and flow — Unda22 listening room</title>
+<meta name="description" content="Listen to Blue Hour in short passages. Explore rhythm, amplitude modulation and the research on music while coding.">
+<link rel="canonical" href="https://unda22.com/flow">
+<meta property="og:title" content="Music and flow — Unda22 listening room">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unda22.com/flow">
+<meta property="og:image" content="https://unda22.com/assets/flow.jpg">
+<meta property="og:image:alt" content="Music and flow — Unda22 listening room. An amber eclipse over water.">
+<link rel="icon" href="assets/unda22.svg" type="image/svg+xml">
+<link rel="stylesheet" href="player.css">
+<link rel="stylesheet" href="launch.css">
+<script defer src="player.js"></script>
+<script defer src="flow.js"></script>
+<link rel="stylesheet" href="flow.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <a href="index.html" class="logo" aria-label="Unda22 home"><svg aria-hidden="true" viewBox="84 80 344 344"><path fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M130 253A126 126 0 1 1 382 253M109 288C193 288 214 232 284 253C326 267 340 288 403 288M165 337C249 337 263 295 347 330M221 379L291 365"/></svg><span>Unda22</span></a>
+  <nav aria-label="Main">
+    <a href="index.html#software">Software</a>
+    <a href="flow.html" aria-current="page">Music &amp; flow</a>
+    <a href="hardware.html">Hardware</a>
+    <a href="download.html">Download</a>
+  </nav>
+</header>
+<main id="content">
+  <section class="hero" id="listen">
+    <div>
+      <p class="label">Music &amp; flow &nbsp; / &nbsp; Listening room</p>
+      <h1>One beat.<br><em>Three ways in.</em></h1>
+      <p class="intro">How much can a track change before it pulls you out of the code? Start with sixteen seconds of Blue Hour. Follow a different sound each time.</p>
+      <ol class="takes">
+        <li><span>0:00</span><div><strong>Follow the bass</strong>Count four kicks on D, then hear the bass step down to C♯. The pulse stays put.</div></li>
+        <li><span>0:00</span><div><strong>Listen for the gap</strong>Follow the bright pluck this time. Near 0:16 the echo takes the place of a fresh note.</div></li>
+        <li><span>1:20</span><div><strong>Catch the lift</strong>The pluck comes in earlier. A higher pad and extra hi-hat strokes make space feel smaller.</div></li>
+      </ol>
+      <p class="fine" id="take-status" role="status">Use the player to hear the whole recording.</p>
+    </div>
+    <figure>
+      <div data-unda-player><audio controls preload="none" src="assets/blue-hour.mp3"></audio></div>
+      <figcaption>Blue Hour &nbsp; / &nbsp; 3:12 recording <a href="downloads/blue-hour-24bit.flac" download>24-bit FLAC ↓</a></figcaption>
+    </figure>
+  </section>
+  <nav class="chapters" aria-label="In this listening room">
+    <a href="#work">01 &nbsp; Coding</a><a href="#groove">02 &nbsp; Rhythm</a><a href="#pulse">03 &nbsp; The signal</a><a href="#claims">04 &nbsp; Headphones</a><a href="#next">05 &nbsp; Studio</a>
+  </nav>
+  <section class="split" id="work">
+    <div>
+      <p class="label">01 &nbsp; / &nbsp; Music at work</p>
+      <h2>Renaming a method.<br>Tracing a deadlock.</h2>
+      <p class="intro">The beat that carries you through the first job might get in the way of the second.</p>
+      <p>When you’re holding a call stack in your head, a voice can compete for the same attention. A <a href="https://doi.org/10.1177/20592043221134392">review of 154 experiments</a> found many tasks where music made little difference, and more risk of interference with language, memory and difficult work. Lyrics were particularly distracting.</p>
+      <p>That’s why Blue Hour is instrumental. You can glance at the DJ notes when you want to, or pause the music when the problem needs silence.</p>
+    </div>
+    <div class="evidence">
+      <h3>What did developers notice?</h3>
+      <p>In <a href="https://ieeexplore.ieee.org/abstract/document/8669868">two surveys of 2,242 developers</a>, people often chose music while coding or doing repetitive work. A preference tells us where to start looking.</p>
+      <p>When <a href="https://doi.org/10.1177/0305735605050650">56 developers went without music</a>, their mood and ratings of work quality fell. The weeks followed a fixed order, so the work itself could have changed too.</p>
+      <p>A <a href="https://repository.lib.ncsu.edu/server/api/core/bitstreams/1a33f0a9-1595-4cc8-b6d6-8974be863ccf/content#page=55">small study of remote programming pairs</a> found lower reported workload with instrumental music. It didn’t establish that people got more done.</p>
+      <details><summary>How is flow different from attention?</summary>
+        <p>Flow describes feeling absorbed in what you’re doing. Sustained attention is the ability to keep responding accurately over time. Either can change independently of whether the code passes review.</p>
+        <p><a href="https://pubmed.ncbi.nlm.nih.gov/32748062/">Forty students</a> reported less mind-wandering with music they liked, with no reliable improvement in reaction time. In a <a href="https://www.mdpi.com/2076-328X/15/4/416">digit recall study</a>, high-energy dance music fared poorly for reported flow. Tempo, dynamics and rhythm changed together. Neither task was programming.</p>
+      </details>
+    </div>
+  </section>
+  <section class="split" id="groove">
+    <div>
+      <p class="label">02 &nbsp; / &nbsp; The rhythm</p>
+      <h2>What fits between<br>two kicks?</h2>
+      <p>At 120 BPM the kick lands every half second. Divide that gap into four equal parts and you get eight positions per second. A musician calls those sixteenth notes.</p>
+      <p>Try a different tempo in the diagram. Then move the amber accents halfway between the kicks. You can make the rhythm feel busier without playing faster. Accenting an unexpected part of the beat is called syncopation.</p>
+      <p><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0094446">Listeners in a groove study</a> particularly enjoyed moderate syncopation. The study measured pleasure and the urge to move. We’d still want to hear how those same rhythms feel during a code review.</p>
+    </div>
+    <figure class="instrument">
+      <p class="label">One bar &nbsp; / &nbsp; 4 beats</p>
+      <div class="grid-demo" aria-hidden="true"></div>
+      <output id="duration">120 BPM · 500 ms per kick · 2 seconds per bar</output>
+      <div class="selectors" hidden>
+        <fieldset><legend>Tempo</legend><button aria-pressed="false">112</button><button aria-pressed="true">120</button><button aria-pressed="false">128</button></fieldset>
+        <fieldset><legend>Accents</legend><button aria-pressed="true">On beat</button><button aria-pressed="false">Offbeat</button></fieldset>
+      </div>
+      <figcaption>Timing diagram only. The recording stays at 120 BPM.</figcaption>
+    </figure>
+  </section>
+  <section class="split" id="pulse">
+    <div>
+      <p class="label">03 &nbsp; / &nbsp; Inside the signal</p>
+      <h2>Where does <em>16 Hz</em><br>come from?</h2>
+      <p>A kick hits fast and fades. Repeat that shape twice a second and a whole family of frequencies helps describe its edges. The eighth multiple of 2 Hz is 16 Hz. We can measure it in the changing level of Blue Hour without adding a separate tone.</p>
+      <p>The graph shows how strongly the sound level rises and falls at each rate. Switch to the upper frequencies and notice how strongly the faster pulses stand out. The reference level changes with the filter, so a higher percentage doesn’t mean louder treble.</p>
+      <details><summary>How we measured Blue Hour</summary>
+        <p>We measured three 64-second openings from the development engine (revision 3, content 2, seeds 22, 508 and 2026). These separate renders share percussion. They don’t tell us how an entire session behaves or how a listener feels.</p>
+        <p>Each 5 ms slice of stereo 24-bit PCM at 96 kHz gave one root-mean-square level. We measured the amplitude of each Fourier component of that envelope relative to its mean. The upper band used two 2 kHz high-pass filters. The chart averages the three percentages at each rate. The bars don’t have to total 100%.</p>
+        <a href="https://git.kof22.com/KofTwentyTwo/Unda22/issues/216">See the measurement plan ↗</a>
+      </details>
+    </div>
+    <figure class="instrument">
+      <p class="label">Blue Hour &nbsp; / &nbsp; Envelope amplitude</p>
+      <fieldset id="band" hidden><legend>Signal</legend><button aria-pressed="true">Full mix</button><button aria-pressed="false">Upper band</button></fieldset>
+      <div id="levels">
+        <label>2 Hz <meter min="0" max="100" value="29.79"></meter><span>29.79%</span></label>
+        <label>4 Hz <meter min="0" max="100" value="19.48"></meter><span>19.48%</span></label>
+        <label>8 Hz <meter min="0" max="100" value="12.37"></meter><span>12.37%</span></label>
+        <label>16 Hz <meter min="0" max="100" value="7.05"></meter><span>7.05%</span></label>
+        <label>32 Hz <meter min="0" max="100" value="5.76"></meter><span>5.76%</span></label>
+      </div>
+      <figcaption id="reference" aria-live="polite">Relative to the full mix’s average envelope level.</figcaption>
+    </figure>
+  </section>
+  <section class="split" id="claims">
+    <div>
+      <p class="label">04 &nbsp; / &nbsp; Beyond the numbers</p>
+      <h2>What’s actually<br>oscillating?</h2>
+      <p class="intro">A pitch, a pulse and a sample rate can all be expressed in hertz. Each counts a different event.</p>
+      <p>Play a sustained note. Move the volume up and down 16 times per second. The note keeps its pitch while its level changes. That’s amplitude modulation. It works over speakers as well as headphones.</p>
+      <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11499863/">A study comparing 8, 16 and 32 Hz</a> found a pattern favoring 16 Hz for some participants over time. It depended on self-reported attention difficulties. The <a href="https://www.nature.com/articles/s42003-026-10015-3">conflict disclosure</a> describes ties to Brain.fm. That’s a reason to test independently before drawing conclusions about coding.</p>
+    </div>
+    <div class="evidence">
+      <details open><summary>40 Hz and headphones</summary>
+        <p>Send 400 Hz to one ear and 440 Hz to the other. You may perceive a 40 Hz binaural beat. Combine the same tones in one channel and the waves physically reinforce and cancel each other. That’s monaural beating.</p>
+        <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10198548/">EEG findings are inconsistent</a>. In <a href="https://pubmed.ncbi.nlm.nih.gov/39910150/">an 80-person study</a>, one combination improved overall performance while vigilance still declined over time. Blue Hour needs no special headphones.</p>
+      </details>
+      <details><summary>432, 440 and 528 Hz</summary><p>Blue Hour tunes A4 to 440 Hz. Switching to 432 lowers every note tuned from that reference. A <a href="https://pubmed.ncbi.nlm.nih.gov/31031095/">small tuning study</a> asked about the listening experience. Paying closer attention to a recording might be the last thing you want during debugging. We found no convincing coding evidence for retuning or adding a 528 Hz tone.</p></details>
+      <details><summary>48 and 96 kHz</summary><p>The desktop engine generates 96,000 samples per second per channel by default. You can choose 48,000 to reduce CPU use. Both carry the same notes at the same tempo. Your audio device may mix at a different rate.</p></details>
+    </div>
+  </section>
+  <section class="split" id="next">
+    <div>
+      <p class="label">05 &nbsp; / &nbsp; Studio 2.0 research</p>
+      <h2>What should<br>change next?</h2>
+      <p>Our first experiment would keep the beat, pitches and timing intact. After 32 to 64 bars, a rounder synth would gradually take the pluck’s part. Could you hear the handoff if you listened for it and miss it entirely while you worked?</p>
+      <p>A separate test would compare an untouched passage with a gentle 8 or 16 Hz pulse on just one sustained synth. We’d match loudness and listen for buzz or fatigue. Neither experiment runs in this recording.</p>
+      <a href="https://git.kof22.com/KofTwentyTwo/Unda22/issues/221">Follow the listening studies ↗</a>
+    </div>
+    <div class="evidence">
+      <h3>Try it during your next build</h3>
+      <p>Pick a familiar task. Try Blue Hour, music you already like and silence on comparable work. Leave the questions until a natural break.</p>
+      <ol><li>When did you settle in, if at all?</li><li>What made you notice the music again?</li><li>Would you choose it for this task tomorrow?</li></ol>
+      <p>Check mistakes and rework separately. Keep your answers to yourself if you like. This page records none of them. The Windows player follows your choices during a session. Learning between sessions remains a <a href="https://git.kof22.com/KofTwentyTwo/Unda22/issues/60">separate privacy decision</a>.</p>
+      <a href="download.html">Get the Windows player →</a>
+      <p class="fine"><a href="https://www.kof22.com/projects/unda22/updates/music-and-flow">Read James’s full research article ↗</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Unda22 &nbsp; · &nbsp; <a href="https://kof22.com/about">James Maes</a></span>
+  <a href="https://git.kof22.com/KofTwentyTwo/Unda22">Source code ↗</a>
+  <a href="https://git.kof22.com/KofTwentyTwo/Unda22/issues/new">Report an issue ↗</a>
+  <a href="https://mastodon.social/@koftwentytwo" rel="me">Mastodon ↗</a>
+</footer>
+</body>
+</html>

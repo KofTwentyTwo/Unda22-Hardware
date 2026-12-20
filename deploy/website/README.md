@@ -34,6 +34,13 @@ Run this comparison with the builder's Python and compression library if a
 local ZIP implementation produces different compressed bytes. Check the
 individual entries against their bundled hashes before accepting any change.
 
+## Listening room browser checks
+
+Run `node deploy/website/listening.cjs` with Playwright Core on NODE_PATH and
+a matching Chromium on CHROME_PATH. It checks the local HTML files at seven
+widths and exercises keyboard playback, seeking and the rhythm and signal
+controls. Set ORIGIN to a running site URL to check the deployed routes.
+
 ## Deploy
 
 Publish a reviewed image under an immutable revision tag, verify the registry

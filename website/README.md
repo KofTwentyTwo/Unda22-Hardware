@@ -8,6 +8,8 @@ See [site deployment](../deploy/website/README.md) for the read-only image and v
 
 Play the 3:12 **Blue Hour** study, jump between listening notes and switch among the eclipse, spectrum and stereo VU displays. The web player plays a recording. The [open-source app](https://git.kof22.com/KofTwentyTwo/Unda22) composes locally. The [24-bit FLAC](downloads/blue-hour-24bit.flac) is included for listening away from the browser.
 
+The [listening room](flow.html) pairs short passages with a rhythm diagram, envelope measurements and the sources behind the desktop studies. Serve it at /flow or open it locally.
+
 ## Try a layout
 
 Open the [hardware engineering preview](hardware.html).
