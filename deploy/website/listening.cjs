@@ -12,8 +12,14 @@ const { resolve } = require('node:path');
     const url = name => process.env.ORIGIN ? process.env.ORIGIN + '/' + name : pathToFileURL(resolve('website',name)).href;
     for (const name of ['index.html','download.html','flow.html']) {
       await page.goto(url(name));
+      const promise = page.locator('.promise');
+      assert.deepEqual(await promise.locator('li').allTextContents(),
+        ['100% Local', '100% Open source', '100% Free', '100% Private']);
+      assert.match(await promise.innerText(), /without using a network connection/);
       for (const width of [320,375,640,768,931,1280,1920]) {
         await page.setViewportSize({width,height:780});
+        const bounds = await promise.boundingBox();
+        assert.ok(bounds && bounds.y + bounds.height <= 780, name + ' promise below fold at ' + width);
         const spill = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         assert.ok(spill <= 1, name+' width '+width+' overflow '+spill);
       }

@@ -61,3 +61,14 @@ footer span{margin-right:auto}
   footer span{width:100%}
   figcaption{font-size:11px}
 }
+
+.promise{border-block:var(--line);padding:16px 0;margin:22px 0}
+.promise ul{display:grid;grid-template-columns:1fr 1.36fr 1fr 1fr;list-style:none;padding:0;margin:0;font-size:clamp(14px,1.1vw,17px);font-weight:600;line-height:1.4}
+.promise li+li{border-left:var(--line);padding-left:clamp(10px,1.25vw,22px)}
+.promise strong{display:block;font-size:clamp(22px,2.1vw,32px);letter-spacing:-.045em;line-height:1.15;color:var(--rust)}
+.promise p:not(.label){margin:12px 0 0;font-size:.91rem;max-width:54ch}
+@media(max-width:440px){
+  .promise ul{grid-template-columns:1fr 1fr;gap:12px 0}
+  .promise li:nth-child(3){border:0;padding:0}
+  .promise li:nth-child(even){padding-left:18px}
+}
