@@ -20,6 +20,7 @@
 !website/*.html
 !deploy/website/packages.py
 !website/downloads/1.0.0/SHA256SUMS.txt
+!website/downloads/1.0.2/SHA256SUMS.txt
 !website/assets/**
 !website/brand/**
 !website/downloads/*.pdf

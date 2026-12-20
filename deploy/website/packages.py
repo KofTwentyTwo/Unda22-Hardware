@@ -6,8 +6,21 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-DEST = Path(__file__).resolve().parents[2] / "website/downloads/1.0.0"
-SOURCE = "https://git.kof22.com/KofTwentyTwo/Unda22/releases/download/v1.0.0/"
+DOWNLOADS = Path(__file__).resolve().parents[2] / "website/downloads"
+VERSIONS = ("1.0.0", "1.0.2")
+PACKAGES = {"Unda22-stable-Setup.exe", "Unda22-stable.msi", "Unda22-stable-Portable.zip"}
+
+
+def packages():
+   """Keep old installer links valid and require all three files in each manifest."""
+   for version in VERSIONS:
+      dest = DOWNLOADS / version
+      lines = (dest / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines()
+      entries = [line.split() for line in lines]
+      if len(entries) != len(PACKAGES) or {name for _, name in entries} != PACKAGES:
+         raise ValueError(f"Unexpected package list for {version}")
+      for digest, name in entries:
+         yield dest / name, digest, f"https://git.kof22.com/KofTwentyTwo/Unda22/releases/download/v{version}/{name}"
 
 
 def verify(path: Path, expected: str) -> None:
@@ -19,17 +32,13 @@ def verify(path: Path, expected: str) -> None:
 
 def stage() -> None:
    """Reuse verified local copies and atomically install new ones."""
-   for line in (DEST / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines():
-      digest, name = line.split()
-      if name != Path(name).name or not name.startswith("Unda22-stable"):
-         raise ValueError("Invalid package name")
-      target = DEST / name
+   for target, digest, url in packages():
       if target.exists():
          verify(target, digest)
          continue
-      with tempfile.TemporaryDirectory(dir=DEST) as folder:
-         part = Path(folder) / name
-         with urllib.request.urlopen(SOURCE + name, timeout=120) as response, part.open("wb") as out:
+      with tempfile.TemporaryDirectory(dir=target.parent) as folder:
+         part = Path(folder) / target.name
+         with urllib.request.urlopen(url, timeout=120) as response, part.open("wb") as out:
             shutil.copyfileobj(response, out)
          verify(part, digest)
          part.replace(target)

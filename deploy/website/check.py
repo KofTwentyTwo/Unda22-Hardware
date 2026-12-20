@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from packages import DEST, verify
+from packages import packages, verify
 
 SITE = Path(__file__).resolve().parents[2] / "website"
 MEDIA = ("assets/flow.mp4", "assets/hardware.mp4", "assets/rear-dock.mp4", "assets/blue-hour.mp3", "downloads/blue-hour-24bit.flac")
@@ -50,9 +50,8 @@ class Index(HTMLParser):
 
 def inventory() -> list[str]:
    """Require complete downloads, scripts, assets, and valid fragment targets."""
-   for line in (DEST / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines():
-      digest, name = line.split()
-      verify(DEST / name, digest)
+   for target, digest, _ in packages():
+      verify(target, digest)
    local = set()
    for page in ("index.html", "download.html", "hardware.html"):
       doc = Index()
