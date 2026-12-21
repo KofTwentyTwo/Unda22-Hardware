@@ -72,3 +72,8 @@ footer span{margin-right:auto}
   .promise li:nth-child(3){border:0;padding:0}
   .promise li:nth-child(even){padding-left:18px}
 }
+
+.demo-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
+footer .hunt{display:inline-flex;align-items:center;gap:.6em;border:1px solid currentColor;border-radius:9px;padding:.55em .8em;text-decoration:none;font-size:.85rem}
+.hunt span{display:grid;place-items:center;border-radius:50%;width:1.6em;height:1.6em;background:#bd391c;color:white;font-weight:700}
+.hunt:hover,.hunt:focus-visible{text-decoration:underline}
