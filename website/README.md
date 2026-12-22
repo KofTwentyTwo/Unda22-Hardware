@@ -1,6 +1,6 @@
 # Unda22 · Windows player and hardware preview
 
-From a source checkout run `python deploy/website/packages.py` and `python tools/build_downloads.py` at the repository root first. In the prepared website folder open [index.html](index.html) in a modern browser. The website, audio, fonts, drawings and desk planner work locally. No server or installation is required. [Windows downloads](download.html) are served directly from the site. The [release](https://git.kof22.com/KofTwentyTwo/Unda22/releases/tag/v1.1.0) is the upstream source.
+From a source checkout run `python deploy/website/packages.py` and `python tools/build_downloads.py` at the repository root first. In the prepared website folder open [index.html](index.html) in a modern browser. The website, audio, fonts, drawings and desk planner work locally. No server or installation is required. [Windows downloads](download.html) are served directly from the site. The [release](https://git.kof22.com/KofTwentyTwo/Unda22/releases/tag/v1.1.1) is the upstream source.
 
 See [site deployment](../deploy/website/README.md) for the read-only image and verification steps.
 

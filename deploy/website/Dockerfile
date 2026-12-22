@@ -4,6 +4,7 @@ COPY deploy/website/packages.py deploy/website/
 COPY website/downloads/1.0.0/SHA256SUMS.txt website/downloads/1.0.0/
 COPY website/downloads/1.0.2/SHA256SUMS.txt website/downloads/1.0.2/
 COPY website/downloads/1.1.0/SHA256SUMS.txt website/downloads/1.1.0/
+COPY website/downloads/1.1.1/SHA256SUMS.txt website/downloads/1.1.1/
 RUN python -B deploy/website/packages.py
 COPY . .
 RUN python -B tools/build_downloads.py && python -B deploy/website/check.py
