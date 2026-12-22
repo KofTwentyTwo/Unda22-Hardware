@@ -53,7 +53,7 @@ def inventory() -> list[str]:
    for target, digest, _ in packages():
       verify(target, digest)
    local = set()
-   for page in ("index.html", "flow.html", "download.html", "hardware.html"):
+   for page in ("index.html", "flow.html", "download.html", "hardware.html", "privacy.html", "support.html"):
       doc = Index()
       doc.feed((SITE / page).read_text(encoding="utf-8"))
       doc.close()
@@ -86,7 +86,8 @@ def online(origin: str, files: list[str]) -> None:
    try:
       for path in files:
          data = (SITE / path).read_bytes()
-         route = {"index.html": "/", "flow.html": "/flow", "hardware.html": "/hardware", "download.html": "/download"}
+         route = {"index.html": "/", "flow.html": "/flow", "hardware.html": "/hardware", "download.html": "/download",
+                  "privacy.html": "/privacy", "support.html": "/support"}
          conn.request("GET", route.get(path, "/" + path))
          response = conn.getresponse()
          if response.status != OK or hashlib.sha256(response.read()).digest() != hashlib.sha256(data).digest():
