@@ -7,7 +7,7 @@ import urllib.request
 from pathlib import Path
 
 DOWNLOADS = Path(__file__).resolve().parents[2] / "website/downloads"
-VERSIONS = ("1.0.0", "1.0.2", "1.1.0", "1.1.1")
+VERSIONS = ("1.0.0", "1.0.2", "1.1.0", "1.1.1", "1.2.1")
 PACKAGES = {"Unda22-stable-Setup.exe", "Unda22-stable.msi", "Unda22-stable-Portable.zip"}
 
 
